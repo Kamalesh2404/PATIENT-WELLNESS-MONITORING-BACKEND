@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class PwmsBackendApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(PwmsBackendApplication.class, args);
 	}
 
