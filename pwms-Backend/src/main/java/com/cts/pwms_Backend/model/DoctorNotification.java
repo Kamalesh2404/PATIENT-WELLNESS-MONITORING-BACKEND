@@ -14,7 +14,7 @@ public class DoctorNotification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String id;
+    private int id;
 
     private String doctorId;
     private String description;

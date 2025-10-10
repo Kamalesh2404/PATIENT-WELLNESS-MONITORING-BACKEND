@@ -14,7 +14,7 @@ public class WellnessPlan {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String id;
+    private int id;
 
     private String planName;
     private int days;
