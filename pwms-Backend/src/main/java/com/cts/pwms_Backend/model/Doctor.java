@@ -1,27 +1,44 @@
+
+
 package com.cts.pwms_Backend.model;
 
+
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
 
+
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
 @Getter
 @Setter
 public class Doctor {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
     private int id;
 
-    private String fname;
-    private String lname;
+    private String firstname;
+
+    private String lastname;
     private int totalExperience;
-    private String mobile;
+    private Long mobile;
     private String password;
 
-//    @OneToMany(mappedBy = "doctor")
-//    private List<Patient> patients;
+    @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
+    private List<Patient> patient;
+
+    @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
+    private List<DoctorNotification> doctorNotification;
+
+
+
+
+
 
 }

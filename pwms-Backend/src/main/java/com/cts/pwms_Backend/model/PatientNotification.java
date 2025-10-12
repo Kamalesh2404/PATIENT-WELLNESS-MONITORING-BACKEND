@@ -1,9 +1,6 @@
 package com.cts.pwms_Backend.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,8 +13,13 @@ public class PatientNotification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private String patientId;
+
     private String description;
     private boolean isSeen;
+
+    @ManyToOne
+    @JoinColumn(name="patient_id")
+    private Patient patient;
+
 
 }

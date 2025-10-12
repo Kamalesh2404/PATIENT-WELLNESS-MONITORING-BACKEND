@@ -14,11 +14,16 @@ public class Request {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private String patientId;
+
     private String requestDescription;
     private boolean isAccepted;
 
     @Enumerated(EnumType.STRING)
     private Category Category;
+
+    @ManyToOne
+    @JoinColumn(name="patient_id")
+    private Patient patient;
+
 
 }
