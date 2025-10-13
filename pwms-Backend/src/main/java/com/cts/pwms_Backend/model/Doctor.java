@@ -1,7 +1,4 @@
-
-
 package com.cts.pwms_Backend.model;
-
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

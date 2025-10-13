@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface PatientNotificationDao extends JpaRepository<PatientNotification, Integer> {
-    List<PatientNotification> findByPatientId(String patientId);
+    List<PatientNotification> findByPatientId(int patientId);
 }

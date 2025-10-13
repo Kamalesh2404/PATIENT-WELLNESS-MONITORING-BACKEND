@@ -1,5 +1,9 @@
 package com.cts.pwms_Backend.model;
 
+import jakarta.persistence.*;
+
+import java.time.LocalDate;
+
 @Entity
 public class WellnessPlanAssign {
     @Id

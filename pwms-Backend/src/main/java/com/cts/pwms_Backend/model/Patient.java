@@ -20,7 +20,7 @@ public class Patient {
     private String fname;
     private String lname;
     private int age;
-    private String mobile;
+    private Long mobile;
     private String password;
     private String medicalHistory;
     @ManyToOne
@@ -37,9 +37,8 @@ public class Patient {
     @JoinColumn(name = "planName")
     private WellnessPlan wellnessPlan;
 
-
-    @OneToOne(mappedBy = "patient")
+    @ManyToOne
+    @JoinColumn(name = "tracker_id")
     private Tracker tracker;
-
 
 }

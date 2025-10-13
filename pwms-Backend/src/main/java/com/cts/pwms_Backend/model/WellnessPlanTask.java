@@ -1,5 +1,7 @@
 package com.cts.pwms_Backend.model;
 
+import jakarta.persistence.*;
+
 @Entity
 public class WellnessPlanTask {
     @Id

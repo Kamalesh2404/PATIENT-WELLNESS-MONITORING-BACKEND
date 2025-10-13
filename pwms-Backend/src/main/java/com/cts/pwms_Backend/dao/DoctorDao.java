@@ -4,5 +4,5 @@ import com.cts.pwms_Backend.model.Doctor;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface DoctorDao extends JpaRepository<Doctor, Integer> {
-    Doctor findByMobile(String mobile);
+    Doctor findByMobile(Long mobile);
 }

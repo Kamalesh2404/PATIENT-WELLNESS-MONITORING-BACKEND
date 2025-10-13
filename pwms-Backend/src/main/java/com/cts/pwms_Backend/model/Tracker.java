@@ -9,11 +9,9 @@ import lombok.Setter;
 @Setter
 public class Tracker {
 
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
 
     @OneToOne
     @JoinColumn(name = "patient_id")
