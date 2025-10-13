@@ -33,10 +33,6 @@ public class Patient {
     @OneToMany(mappedBy="patient",cascade=CascadeType.ALL)
     private List<PatientNotification> patientNotification;
 
-    @ManyToOne
-    @JoinColumn(name = "planName")
-    private WellnessPlan wellnessPlan;
-
 
     @OneToOne(mappedBy = "patient")
     private Tracker tracker;
