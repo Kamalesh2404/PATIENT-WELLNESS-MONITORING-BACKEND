@@ -1,5 +1,10 @@
 package com.cts.pwms_Backend.dao;
 
-public interface PatientNotificationDao{
+import com.cts.pwms_Backend.model.PatientNotification;
+import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
+public interface PatientNotificationDao extends JpaRepository<PatientNotification, Integer> {
+    List<PatientNotification> findByPatientId(String patientId);
 }
