@@ -22,8 +22,7 @@ public class WellnessPlan {
     private String planName;
     private int days;
 
-    @OneToMany(mappedBy="wellnessPlan", cascade = CascadeType.ALL)
-    private List<Patient> patient;
+
 
 
 }

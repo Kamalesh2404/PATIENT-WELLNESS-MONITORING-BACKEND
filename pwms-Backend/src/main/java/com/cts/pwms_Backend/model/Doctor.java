@@ -20,12 +20,13 @@ public class Doctor {
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private int id;
 
-    private String firstname;
+    private String fname;
 
-    private String lastname;
+    private String lname;
     private int totalExperience;
     private Long mobile;
     private String password;
+    private String department;
 
     @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
     private List<Patient> patient;
