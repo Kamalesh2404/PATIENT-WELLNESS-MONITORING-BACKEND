@@ -19,4 +19,5 @@ public class WellnessPlanAssign {
     private WellnessPlan wellnessPlan;
 
     private LocalDate assignedDate;
+
 }

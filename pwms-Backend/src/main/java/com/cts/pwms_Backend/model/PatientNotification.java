@@ -13,13 +13,11 @@ public class PatientNotification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-
     private String description;
     private boolean isSeen;
 
     @ManyToOne
-    @JoinColumn(name="patient_id")
+    @JoinColumn(name="patient_id", nullable=false)
     private Patient patient;
-
 
 }

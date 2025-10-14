@@ -17,12 +17,14 @@ public class Patient {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String fname;
     private String lname;
     private int age;
     private Long mobile;
     private String password;
     private String medicalHistory;
+
     @ManyToOne
     @JoinColumn(name="doctor_id")
     private Doctor doctor;
@@ -33,11 +35,7 @@ public class Patient {
     @OneToMany(mappedBy="patient",cascade=CascadeType.ALL)
     private List<PatientNotification> patientNotification;
 
-    @ManyToOne
-    @JoinColumn(name = "planName")
-    private WellnessPlan wellnessPlan;
-
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "tracker_id")
     private Tracker tracker;
 
