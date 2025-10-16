@@ -9,8 +9,7 @@ public class WellnessPlanTask {
     private int id;
 
     private String taskName;
-    private String description;
-    private boolean isCompleted;
+//    private String description;
 
     @ManyToOne
     @JoinColumn(name = "wellness_plan_day_id")

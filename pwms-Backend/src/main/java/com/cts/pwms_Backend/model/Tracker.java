@@ -14,8 +14,13 @@ public class Tracker {
     private int id;
 
     @OneToOne
+    @JoinColumn(name = "task_id")
+    private WellnessPlanTask wellnessPlanTask;
+
+    @OneToOne
     @JoinColumn(name = "patient_id")
     private Patient patient;
 
+    private boolean isCompleted;
 
 }

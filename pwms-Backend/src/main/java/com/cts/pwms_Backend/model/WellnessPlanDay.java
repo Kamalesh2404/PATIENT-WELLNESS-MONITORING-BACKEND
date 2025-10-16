@@ -17,5 +17,5 @@ public class WellnessPlanDay {
     private WellnessPlan wellnessPlan;
 
     @OneToMany(mappedBy = "wellnessPlanDay", cascade = CascadeType.ALL)
-    private List<WellnessPlanTask> tasks;
+    private List<WellnessPlanTask> task;
 }
