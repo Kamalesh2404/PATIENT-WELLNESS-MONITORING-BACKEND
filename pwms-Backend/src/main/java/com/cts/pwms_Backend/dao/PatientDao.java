@@ -1,8 +1,12 @@
 package com.cts.pwms_Backend.dao;
 
+import com.cts.pwms_Backend.model.Doctor;
 import com.cts.pwms_Backend.model.Patient;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface PatientDao extends JpaRepository<Patient, Integer> {
-    Patient findByMobile(Long mobile);
+import java.util.Optional;
+
+public interface PatientDao extends JpaRepository<Patient, Long> {
+    Optional<Patient> findByMobileAndPassword(Long mobile, String password);
+//    Patient findByMobile(Long mobile);
 }
