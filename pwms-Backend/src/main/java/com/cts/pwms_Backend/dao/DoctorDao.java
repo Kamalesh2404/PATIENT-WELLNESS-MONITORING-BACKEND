@@ -3,6 +3,10 @@ package com.cts.pwms_Backend.dao;
 import com.cts.pwms_Backend.model.Doctor;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface DoctorDao extends JpaRepository<Doctor, Integer> {
-    Doctor findByMobile(Long mobile);
+import java.util.Optional;
+
+public interface DoctorDao extends JpaRepository<Doctor, Long> {
+    Optional<Doctor> findByMobileAndPassword(Long mobile, String password);
+
+//    Doctor findByMobile(Long mobile);
 }
