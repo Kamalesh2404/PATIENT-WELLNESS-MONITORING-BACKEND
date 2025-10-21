@@ -3,13 +3,11 @@ package com.cts.pwms_Backend.controller;
 import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.model.Doctor;
 import com.cts.pwms_Backend.model.Patient;
-import com.cts.pwms_Backend.service.AuthService;
 import com.cts.pwms_Backend.serviceImplementation.AuthServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/auth")
@@ -18,9 +16,9 @@ public class AuthController {
     @Autowired
     private AuthServiceImpl authService;
 
-//    Doctor-SingUP
+//    Doctor-SignUP
     @PostMapping("/doctor-register")
-    public DoctorSingUpResponseDto registerDoctor(@RequestBody DoctorSingUpRequestDto doctorSingUpRequestDto){
+    public DoctorSignUpResponseDto registerDoctor(@RequestBody DoctorSignUpRequestDto doctorSingUpRequestDto){
         return authService.registerDoctor(doctorSingUpRequestDto);
     }
 
@@ -42,10 +40,10 @@ public class AuthController {
     public List<Doctor> getAllDoctorDetails() {
         return authService.getAllDoctorDetails();
     }
-//    Patient-SingUp
+//    Patient-SignUp
 
     @PostMapping("/register-patient")
-    public PatientSingUpResponseDto registerPatient(@RequestBody PatientSingUpRequestDto patientSingUpRequestDto){
+    public PatientSignUpResponseDto registerPatient(@RequestBody PatientSignUpRequestDto patientSingUpRequestDto){
         return authService.registerPatient(patientSingUpRequestDto);
     }
 
