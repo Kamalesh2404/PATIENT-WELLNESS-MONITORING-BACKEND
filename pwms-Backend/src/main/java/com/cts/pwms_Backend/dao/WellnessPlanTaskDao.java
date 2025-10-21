@@ -5,5 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface WellnessPlanTaskDao extends JpaRepository<WellnessPlanTask, Integer> {
-    List<WellnessPlanTask> findByWellnessPlanDayId(int dayId);
+//    List<WellnessPlanTask> findByWellnessPlanDayId(int dayId);
 }

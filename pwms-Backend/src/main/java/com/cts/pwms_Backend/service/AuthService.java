@@ -1,14 +1,11 @@
 package com.cts.pwms_Backend.service;
 
 import com.cts.pwms_Backend.dto.*;
-import com.cts.pwms_Backend.model.Doctor;
 
 public interface AuthService {
 
-
-
-    DoctorSingUpResponseDto registerDoctor(DoctorSingUpRequestDto doctorSingUpRequestDto);
+    DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto doctorSingUpRequestDto);
     DoctorLoginResponseDto loginDoctor(DoctorLoginRequestDto doctorLoginRequestDto);
-    PatientSingUpResponseDto registerPatient(PatientSingUpRequestDto patientSingUpRequestDto);
+    PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto patientSingUpRequestDto);
     PatientLoginResponseDto loginPatient(PatientLoginRequestDto patientLoginRequestDto);
 }

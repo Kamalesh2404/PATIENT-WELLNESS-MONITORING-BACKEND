@@ -41,7 +41,7 @@ public class AuthServiceImpl implements AuthService {
         return patientdao.findAll();
     }
     @Override
-    public DoctorSingUpResponseDto registerDoctor(DoctorSingUpRequestDto req){
+    public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
 
 
@@ -50,15 +50,17 @@ public class AuthServiceImpl implements AuthService {
                 .lname(req.lname())
                 .totalExperience(req.totalExperience())
                 .mobile(req.mobile())
+                .password(req.password())
                 .build();
         Doctor savedDoctor=doctordao.save(dt);
 
-        return DoctorSingUpResponseDto.builder()
+        return DoctorSignUpResponseDto.builder()
 
                 .fname(savedDoctor.getFname())
                 .lname(savedDoctor.getLname())
                 .totalExperience(savedDoctor.getTotalExperience())
                 .mobile((savedDoctor.getMobile()))
+
                 .build();
 
     }
@@ -75,22 +77,25 @@ public class AuthServiceImpl implements AuthService {
                 .mobile(doctor.getMobile())
                 .build();
     }
-    public PatientSingUpResponseDto registerPatient(PatientSingUpRequestDto requests){
+    public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests){
 
         Patient pt=Patient.builder()
                 .fname(requests.fname())
                 .lname(requests.lname())
                 .age(requests.age())
                 .mobile(requests.mobile())
+                .password(requests.password())
                 .medicalHistory(requests.medicalHistory())
                 .build();
         Patient savePatient=patientdao.save(pt);
 
-        return PatientSingUpResponseDto.builder()
+        return PatientSignUpResponseDto.builder()
+                .patientId(savePatient.getId())
                 .fname(savePatient.getFname())
                 .lname(savePatient.getLname())
                 .age(savePatient.getAge())
                 .mobile(savePatient.getMobile())
+
                 .medicalHistory(savePatient.getMedicalHistory())
                 .build();
     }

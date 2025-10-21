@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
-public interface PatientDao extends JpaRepository<Patient, Long> {
+public interface PatientDao extends JpaRepository<Patient, Integer> {
     Optional<Patient> findByMobileAndPassword(Long mobile, String password);
 //    Patient findByMobile(Long mobile);
 }
