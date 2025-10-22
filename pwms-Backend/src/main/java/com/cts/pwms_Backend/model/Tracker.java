@@ -11,14 +11,13 @@ public class Tracker {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     @OneToOne
     @JoinColumn(name = "task_id")
     private WellnessPlanTask wellnessPlanTask;
 
-    @OneToOne
-    @JoinColumn(name = "patient_id")
+    @OneToOne(mappedBy = "tracker")
     private Patient patient;
 
     private boolean isCompleted;

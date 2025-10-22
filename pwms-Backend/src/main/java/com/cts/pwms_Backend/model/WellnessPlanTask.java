@@ -1,5 +1,6 @@
 package com.cts.pwms_Backend.model;
 
+import com.cts.pwms_Backend.enums.TaskStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -8,10 +9,14 @@ import lombok.Data;
 public class WellnessPlanTask {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String taskName;
 //    private String description;
+
+    @Enumerated(EnumType.STRING)
+    private TaskStatus status;
+
 
     private int dayNumber;
 

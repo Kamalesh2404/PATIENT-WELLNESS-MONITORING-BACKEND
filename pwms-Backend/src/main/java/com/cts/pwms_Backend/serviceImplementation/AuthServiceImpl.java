@@ -14,45 +14,47 @@ import java.util.List;
 import java.util.Optional;
 
 
-
 @Service
 public class AuthServiceImpl implements AuthService {
 
     @Autowired
-    private DoctorDao doctordao;
+    private DoctorDao doctorDao;
     @Autowired
-    private PatientDao patientdao;
+    private PatientDao patientDao;
 
     public List<Doctor> getAllDoctors() {
 
-        return doctordao.findAll();
+        return doctorDao.findAll();
     }
-    public List<Doctor> getAllDoctorDetails(){
 
-        return doctordao.findAll();
+    public List<Doctor> getAllDoctorDetails() {
+
+        return doctorDao.findAll();
     }
-    public List<Patient> getAllPatient(){
-        return patientdao.findAll();
+
+    public List<Patient> getAllPatient() {
+        return patientDao.findAll();
 
 
     }
-    public List<Patient> getAllPatientDetails(){
 
-        return patientdao.findAll();
+    public List<Patient> getAllPatientDetails() {
+
+        return patientDao.findAll();
     }
+
     @Override
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
 
-
-        Doctor dt=Doctor.builder()
+        Doctor dt = Doctor.builder()
                 .fname(req.fname())
                 .lname(req.lname())
                 .totalExperience(req.totalExperience())
                 .mobile(req.mobile())
                 .password(req.password())
                 .build();
-        Doctor savedDoctor=doctordao.save(dt);
+        Doctor savedDoctor = doctorDao.save(dt);
 
         return DoctorSignUpResponseDto.builder()
 
@@ -64,8 +66,9 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
     }
+
     public DoctorLoginResponseDto loginDoctor(DoctorLoginRequestDto request) {
-        Optional<Doctor> doctorOpt = doctordao.findByMobileAndPassword(request.mobile(), request.password());
+        Optional<Doctor> doctorOpt = doctorDao.findByMobileAndPassword(request.mobile(), request.password());
 
         if (doctorOpt.isEmpty()) {
             throw new RuntimeException("Invalid mobile number or password");
@@ -79,7 +82,7 @@ public class AuthServiceImpl implements AuthService {
     }
     public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests){
 
-        Patient pt=Patient.builder()
+        Patient pt = Patient.builder()
                 .fname(requests.fname())
                 .lname(requests.lname())
                 .age(requests.age())
@@ -87,7 +90,7 @@ public class AuthServiceImpl implements AuthService {
                 .password(requests.password())
                 .medicalHistory(requests.medicalHistory())
                 .build();
-        Patient savePatient=patientdao.save(pt);
+        Patient savePatient = patientDao.save(pt);
 
         return PatientSignUpResponseDto.builder()
                 .patientId(savePatient.getId())
@@ -99,8 +102,9 @@ public class AuthServiceImpl implements AuthService {
                 .medicalHistory(savePatient.getMedicalHistory())
                 .build();
     }
+
     public PatientLoginResponseDto loginPatient(PatientLoginRequestDto request) {
-        Optional<Patient> patientOpt = patientdao.findByMobileAndPassword(request.mobile(), request.password());
+        Optional<Patient> patientOpt = patientDao.findByMobileAndPassword(request.mobile(), request.password());
 
         if (patientOpt.isEmpty()) {
             throw new RuntimeException("Invalid mobile number or password");
@@ -114,9 +118,13 @@ public class AuthServiceImpl implements AuthService {
     }
 
 
-
-
-
-
-
+    public String changeDoctorPassword(ChangePasswordRequestDto changePasswordRequestDto) {
+        Long doctorMobile = changePasswordRequestDto.mobile();
+        Optional<Doctor> doctorOpt = doctorDao.findByMobile(doctorMobile);
+        doctorOpt.orElseThrow();
+        Doctor doctor = doctorOpt.get();
+        doctor.setPassword(changePasswordRequestDto.newPassword());
+        doctorDao.save(doctor);
+        return "New Password Saved Successfully!";
+    }
 }

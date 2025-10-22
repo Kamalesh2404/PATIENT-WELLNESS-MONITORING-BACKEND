@@ -10,11 +10,9 @@ import java.time.LocalDate;
 public class WellnessPlanAssign {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private int planId;
-
-    private int patientId;
 
     @ManyToOne
     @JoinColumn(name = "patient_id")
@@ -25,5 +23,4 @@ public class WellnessPlanAssign {
     private WellnessPlan wellnessPlan;
 
     private LocalDate assignedDate;
-
 }

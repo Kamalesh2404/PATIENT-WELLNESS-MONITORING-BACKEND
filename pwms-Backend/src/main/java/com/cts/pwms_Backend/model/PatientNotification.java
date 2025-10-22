@@ -11,7 +11,7 @@ public class PatientNotification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String description;
     private boolean isSeen;
