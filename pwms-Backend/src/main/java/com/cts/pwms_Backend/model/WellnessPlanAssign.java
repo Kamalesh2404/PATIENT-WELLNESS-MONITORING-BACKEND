@@ -12,10 +12,6 @@ public class WellnessPlanAssign {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private int planId;
-
-    private int patientId;
-
     @ManyToOne
     @JoinColumn(name = "patient_id")
     private Patient patient;

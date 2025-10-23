@@ -40,15 +40,9 @@ public class DoctorController {
 
     @PostMapping("/assign-plan")
     public WellnessPlanAssign assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
-        return wellnessPlanService.assignWellnessPlan(assignPlanRequestDto);
+        return doctorService.assignWellnessPlan(assignPlanRequestDto);
     }
 
-
-//
-//@PostMapping("/assign-plan")
-//public WellnessPlanAssign assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
-//    return wellnessPlanService.assignWellnessPlan(assignPlanRequestDto);
-//}
 
 
 

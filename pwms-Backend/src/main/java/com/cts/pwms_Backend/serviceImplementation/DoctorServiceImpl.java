@@ -1,7 +1,11 @@
 package com.cts.pwms_Backend.serviceImplementation;
 
 import com.cts.pwms_Backend.dao.PatientDao;
+import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
+import com.cts.pwms_Backend.dao.WellnessPlanDao;
+import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
+import com.cts.pwms_Backend.exception.AssignPlanNotFoundException;
 import com.cts.pwms_Backend.exception.PatientNotFoundException;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.model.WellnessPlan;
@@ -18,7 +22,12 @@ public class DoctorServiceImpl implements DoctorService {
     private WellnessPlanServiceImpl wellnessPlanService;
 
     @Autowired
+    private WellnessPlanAssignDao wellnessPlanAssignDao;
+
+    @Autowired
     private PatientDao patientDao;
+    @Autowired
+    private WellnessPlanDao wellnessPlanDao;
 
     @Override
     public WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto)  {
@@ -29,10 +38,26 @@ public class DoctorServiceImpl implements DoctorService {
 
         return wellnessPlanService.assignWellnessPlan(createdPlan, checkPatientOpt.get());
     }
-    public WellnessPlanAssign assignWellnessPlan(WellnessPlanAssign wellnessPlanAssign) {
-        return wellnessPlanService.assignWellnessPlan(
-                wellnessPlanAssign.getWellnessPlan(),
-                wellnessPlanAssign.getPatient()
-        );
+
+
+    @Override
+    public WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
+
+        Patient patient = patientDao.findById(assignPlanRequestDto.patientId())
+                .orElseThrow(() -> {
+                    return new PatientNotFoundException("Patient Not Found");
+                });
+
+        WellnessPlan planToAssign = wellnessPlanDao.findById(assignPlanRequestDto.planId())
+                .orElseThrow(() -> {return new AssignPlanNotFoundException("Wellness Plan Not Found");});
+
+
+        return wellnessPlanService.assignWellnessPlan(planToAssign, patient);
     }
+
+
+
+
+
 }
+
