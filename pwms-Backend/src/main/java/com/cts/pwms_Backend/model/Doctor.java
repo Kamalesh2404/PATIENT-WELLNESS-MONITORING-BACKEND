@@ -35,4 +35,7 @@ public class Doctor {
     @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
     private List<DoctorNotification> doctorNotification;
 
+    public Category getCategory() {
+        return department;
+    }
 }

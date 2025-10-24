@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/doctor")
 @RequiredArgsConstructor
-
 public class DoctorController {
 
     private final DoctorService doctorService;
@@ -47,5 +46,11 @@ public class DoctorController {
 //    public WellnessPlanAssign assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
 //        return wellnessPlanService.assignWellnessPlan(assignPlanRequestDto);
 //    }
+
+    @GetMapping("/dashboard/{doctorId}")
+    public ResponseEntity<DoctorDashboardResponseDto> getDashboard(@PathVariable int doctorId) {
+        DoctorDashboardResponseDto dashboard = doctorService.getDoctorDashboardData(doctorId);
+        return ResponseEntity.ok(dashboard);
+    }
 
 }

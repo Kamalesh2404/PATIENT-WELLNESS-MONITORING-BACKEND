@@ -1,20 +1,20 @@
 package com.cts.pwms_Backend.serviceImplementation;
 
-import com.cts.pwms_Backend.dao.PatientDao;
-import com.cts.pwms_Backend.dao.WellnessPlanDao;
+import com.cts.pwms_Backend.dao.*;
+import com.cts.pwms_Backend.dto.DoctorDashboardResponseDto;
 import com.cts.pwms_Backend.dto.PatientAdherenceResponseDto;
 import com.cts.pwms_Backend.enums.TaskStatus;
-import com.cts.pwms_Backend.model.Patient;
-import com.cts.pwms_Backend.model.WellnessPlanTask;
+import com.cts.pwms_Backend.exception.DoctorNotFoundException;
+import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
 import com.cts.pwms_Backend.exception.PatientNotFoundException;
-import com.cts.pwms_Backend.model.WellnessPlan;
-import com.cts.pwms_Backend.model.WellnessPlanAssign;
 import com.cts.pwms_Backend.service.DoctorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.Optional;
 
@@ -118,4 +118,42 @@ public class DoctorServiceImpl implements DoctorService {
                 .trackerArray(trackerArray)
                 .build();
     }
+
+
+    @Autowired
+    private RequestDao requestDao;
+
+    @Autowired
+    private DoctorDao doctorDao;
+
+    @Override
+    public DoctorDashboardResponseDto getDoctorDashboardData(int doctorId) {
+        Doctor doctor = doctorDao.findById(doctorId)
+                .orElseThrow(() -> new DoctorNotFoundException("Doctor not found"));
+
+        List<Patient> allPatients = patientDao.findByDoctorId(doctorId);
+
+        List<Patient> assigned = new ArrayList<>();
+        List<Patient> unassigned = new ArrayList<>();
+
+        for (Patient patient : allPatients) {
+            List<WellnessPlanAssign> assignments = patient.getWellnessPlanAssign();
+            if (assignments != null && !assignments.isEmpty()) {
+                assigned.add(patient);
+            } else {
+                unassigned.add(patient);
+            }
+        }
+
+        List<Request> matchingRequests = requestDao.findAll().stream()
+                .filter(req -> req.getCategory() == doctor.getCategory())
+                .collect(Collectors.toList());
+
+        return DoctorDashboardResponseDto.builder()
+                .assignedPatients(assigned)
+                .unassignedPatients(unassigned)
+                .matchingRequests(matchingRequests)
+                .build();
+    }
+
 }
