@@ -1,8 +1,12 @@
 package com.cts.pwms_Backend.controller;
 
+import com.cts.pwms_Backend.Exception.PatientNotFoundException;
+import com.cts.pwms_Backend.Exception.ResourceNotFoundException;
 import com.cts.pwms_Backend.dto.ErrorResponse;
+
 import com.cts.pwms_Backend.exception.AssignPlanNotFoundException;
 import com.cts.pwms_Backend.exception.PatientNotFoundException;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -34,5 +38,16 @@ public class GlobalExceptionHandler {
 
 
 
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFound(ResourceNotFoundException ex){
+        ErrorResponse errorResponse = new ErrorResponse(
+                ex.getMessage(),
+                HttpStatus.NOT_FOUND.value(),
+                LocalDateTime.now()
+
+        );
+        return new ResponseEntity<>(errorResponse,HttpStatus.NOT_FOUND);
+    }
 
 }

@@ -73,4 +73,10 @@ public class WellnessPlanServiceImpl implements TrackerService {
 
 
     };
+
+    public WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
+        return null;
+    }
+
+
 }
