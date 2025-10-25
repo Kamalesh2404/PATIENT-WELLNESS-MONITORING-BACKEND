@@ -63,4 +63,10 @@ public class WellnessPlanServiceImpl implements TrackerService {
         return wellnessPlanAssignDao.save(wellnessPlanAssignRecord);
 
     };
+
+    public WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
+        return null;
+    }
+
+
 }

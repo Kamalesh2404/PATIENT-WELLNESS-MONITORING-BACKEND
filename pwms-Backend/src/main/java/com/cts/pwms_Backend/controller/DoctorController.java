@@ -1,8 +1,6 @@
 package com.cts.pwms_Backend.controller;
 
-import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
-import com.cts.pwms_Backend.dto.AssignPlanResponseDto;
-import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
+import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.model.WellnessPlan;
 import com.cts.pwms_Backend.model.WellnessPlanAssign;
@@ -10,12 +8,7 @@ import com.cts.pwms_Backend.service.WellnessPlanService;
 import com.cts.pwms_Backend.serviceImplementation.DoctorServiceImpl;
 import com.cts.pwms_Backend.serviceImplementation.WellnessPlanServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-
+import org.springframework.web.bind.annotation.*;
 
 
 @RestController
@@ -41,6 +34,11 @@ public class DoctorController {
     @PostMapping("/assign-plan")
     public WellnessPlanAssign assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
         return wellnessPlanService.assignWellnessPlan(assignPlanRequestDto);
+    }
+
+    @PutMapping("profile/edit")
+    public DoctorSignUpResponseDto editProfile(@RequestBody DoctorEditProfileRequestDto editProfileRequestDto){
+        return doctorService.editProfile(editProfileRequestDto.id(),editProfileRequestDto.mobile());
     }
 
 
