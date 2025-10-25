@@ -4,8 +4,8 @@ import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
 import com.cts.pwms_Backend.dao.WellnessPlanDao;
 import com.cts.pwms_Backend.dao.WellnessPlanTaskDao;
-import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
+import com.cts.pwms_Backend.exception.AssignPlanNotFoundException;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.model.WellnessPlan;
 import com.cts.pwms_Backend.model.WellnessPlanAssign;
@@ -53,14 +53,24 @@ public class WellnessPlanServiceImpl implements TrackerService {
     }
 
     public WellnessPlanAssign assignWellnessPlan(WellnessPlan wellnessPlanToAssign, Patient patient){
-
-
         WellnessPlanAssign wellnessPlanAssignRecord = new WellnessPlanAssign();
         wellnessPlanAssignRecord.setAssignedDate(LocalDate.now());
         wellnessPlanAssignRecord.setWellnessPlan(wellnessPlanToAssign);
         wellnessPlanAssignRecord.setPatient(patient);
-
         return wellnessPlanAssignDao.save(wellnessPlanAssignRecord);
+
+
+//       try{
+//           WellnessPlanAssign wellnessPlanAssignRecord = new WellnessPlanAssign();
+//           wellnessPlanAssignRecord.setAssignedDate(LocalDate.now());
+//           wellnessPlanAssignRecord.setWellnessPlan(wellnessPlanToAssign);
+//           wellnessPlanAssignRecord.setPatient(patient);
+//           return wellnessPlanAssignDao.save(wellnessPlanAssignRecord);
+//       } catch (Exception e) {
+//           throw new AssignPlanNotFoundException("Error occured while assigning a plan");
+//       }
+
+
 
     };
 

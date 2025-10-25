@@ -33,7 +33,7 @@ public class DoctorController {
 
     @PostMapping("/assign-plan")
     public WellnessPlanAssign assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
-        return wellnessPlanService.assignWellnessPlan(assignPlanRequestDto);
+        return doctorService.assignWellnessPlan(assignPlanRequestDto);
     }
 
     @PutMapping("profile/edit")
@@ -41,12 +41,6 @@ public class DoctorController {
         return doctorService.editProfile(editProfileRequestDto.id(),editProfileRequestDto.mobile());
     }
 
-
-//
-//@PostMapping("/assign-plan")
-//public WellnessPlanAssign assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
-//    return wellnessPlanService.assignWellnessPlan(assignPlanRequestDto);
-//}
 
 
 

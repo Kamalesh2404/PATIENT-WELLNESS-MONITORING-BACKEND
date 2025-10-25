@@ -4,10 +4,14 @@ import com.cts.pwms_Backend.Exception.PatientNotFoundException;
 import com.cts.pwms_Backend.Exception.ResourceNotFoundException;
 import com.cts.pwms_Backend.dao.DoctorDao;
 import com.cts.pwms_Backend.dao.PatientDao;
+import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
+import com.cts.pwms_Backend.dao.WellnessPlanDao;
+import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
 
 import com.cts.pwms_Backend.dto.DoctorSignUpResponseDto;
 import com.cts.pwms_Backend.model.Doctor;
+
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.model.WellnessPlan;
 import com.cts.pwms_Backend.model.WellnessPlanAssign;
@@ -24,7 +28,12 @@ public class DoctorServiceImpl implements DoctorService {
     private WellnessPlanServiceImpl wellnessPlanService;
 
     @Autowired
+    private WellnessPlanAssignDao wellnessPlanAssignDao;
+
+    @Autowired
     private PatientDao patientDao;
+    @Autowired
+    private WellnessPlanDao wellnessPlanDao;
 
     @Autowired
     private DoctorDao doctorDao;
@@ -40,13 +49,6 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
 
-
-    public WellnessPlanAssign assignWellnessPlan(WellnessPlanAssign wellnessPlanAssign) {
-        return wellnessPlanService.assignWellnessPlan(
-                wellnessPlanAssign.getWellnessPlan(),
-                wellnessPlanAssign.getPatient()
-        );
-    }
     public DoctorSignUpResponseDto editProfile(int id, Long mobile) {
 
         Doctor doctor = doctorDao.findById(id)
@@ -66,5 +68,6 @@ public class DoctorServiceImpl implements DoctorService {
 
 
     }
+
 
 

@@ -40,7 +40,8 @@ public class AuthController {
     public List<Doctor> getAllDoctorDetails() {
         return authService.getAllDoctorDetails();
     }
-//    Patient-SignUp
+
+    //    Patient-SignUp
 
     @PostMapping("/register-patient")
     public PatientSignUpResponseDto registerPatient(@RequestBody PatientSignUpRequestDto patientSingUpRequestDto){
