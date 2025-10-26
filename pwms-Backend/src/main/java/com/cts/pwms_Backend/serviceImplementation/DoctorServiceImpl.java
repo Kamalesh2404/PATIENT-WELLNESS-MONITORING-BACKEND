@@ -1,7 +1,7 @@
 package com.cts.pwms_Backend.serviceImplementation;
 
-import com.cts.pwms_Backend.Exception.PatientNotFoundException;
-import com.cts.pwms_Backend.Exception.ResourceNotFoundException;
+import com.cts.pwms_Backend.exception.PatientNotFoundException;
+import com.cts.pwms_Backend.exception.ResourceNotFoundException;
 import com.cts.pwms_Backend.dao.DoctorDao;
 import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
@@ -66,8 +66,13 @@ public class DoctorServiceImpl implements DoctorService {
             );
         }
 
-
+    @Override
+    public WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
+        return null;
     }
+
+
+}
 
 
 

@@ -17,9 +17,9 @@ public class PatientController {
     @Autowired
     private PatientServiceImpl patientService;
 
-    @GetMapping("/dashboard")
-    private PatientDashboardDto getPatientDashboardDetails(){
-        return
+    @GetMapping("{id}/dashboard")
+    private PatientDashboardDto getPatientDashboardDetails(@PathVariable int id){
+        return patientService.getPatientDashboardDetails(id);
     }
     @PutMapping("/profile/edit")
     private PatientDto editProfile(@RequestBody PatientEditProfileRequestDto requestDto){

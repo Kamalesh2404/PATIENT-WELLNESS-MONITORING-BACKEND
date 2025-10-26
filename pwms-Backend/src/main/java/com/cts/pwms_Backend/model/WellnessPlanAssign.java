@@ -20,6 +20,9 @@ public class WellnessPlanAssign {
     @JoinColumn(name = "wellness_plan_id")
     private WellnessPlan wellnessPlan;
 
+    @ManyToOne
+    @JoinColumn(name="doctor_id")
+    private Doctor doctor;
     private LocalDate assignedDate;
 
 }

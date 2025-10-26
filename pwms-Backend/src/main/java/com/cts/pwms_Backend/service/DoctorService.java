@@ -16,4 +16,6 @@ public interface DoctorService {
 
     WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) throws Exception;
     DoctorSignUpResponseDto editProfile(int id,Long mobile);
+
+    WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto);
 }

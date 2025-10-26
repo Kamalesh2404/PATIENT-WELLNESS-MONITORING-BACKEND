@@ -1,11 +1,10 @@
 package com.cts.pwms_Backend.controller;
 
-import com.cts.pwms_Backend.Exception.PatientNotFoundException;
-import com.cts.pwms_Backend.Exception.ResourceNotFoundException;
+import com.cts.pwms_Backend.exception.PatientNotFoundException;
+import com.cts.pwms_Backend.exception.ResourceNotFoundException;
 import com.cts.pwms_Backend.dto.ErrorResponse;
 
 import com.cts.pwms_Backend.exception.AssignPlanNotFoundException;
-import com.cts.pwms_Backend.exception.PatientNotFoundException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

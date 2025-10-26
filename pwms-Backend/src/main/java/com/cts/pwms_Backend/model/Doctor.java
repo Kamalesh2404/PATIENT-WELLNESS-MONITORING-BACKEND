@@ -34,4 +34,6 @@ public class Doctor {
     @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
     private List<DoctorNotification> doctorNotification;
 
+    @OneToMany(mappedBy = "doctor",cascade = CascadeType.ALL )
+    private List<WellnessPlanAssign> wellnessPlanAssign;
 }
