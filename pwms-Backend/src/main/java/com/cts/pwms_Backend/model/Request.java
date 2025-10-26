@@ -12,7 +12,7 @@ public class Request {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String requestDescription;
     private boolean isAccepted;

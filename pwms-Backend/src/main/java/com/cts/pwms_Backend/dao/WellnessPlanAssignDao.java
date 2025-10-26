@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface WellnessPlanAssignDao extends JpaRepository<WellnessPlanAssign, Integer> {
     List<WellnessPlanAssign> findByPatientId(int patientId);
+
 }

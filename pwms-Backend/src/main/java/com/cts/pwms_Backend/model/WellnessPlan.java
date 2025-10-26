@@ -17,11 +17,11 @@ public class WellnessPlan {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String planName;
 
-    private int days;
+    private int days; //total number of days
 
     @OneToMany(mappedBy = "wellnessPlan")
     private List<WellnessPlanTask> wellnessPlanTasks;
