@@ -4,7 +4,7 @@ import com.cts.pwms_Backend.dao.DoctorDao;
 import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
 import com.cts.pwms_Backend.dao.WellnessPlanTaskDao;
 import com.cts.pwms_Backend.dto.*;
-import com.cts.pwms_Backend.exception.ResourceNotFoundException;
+
 import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.projection.DoctorSummary;
