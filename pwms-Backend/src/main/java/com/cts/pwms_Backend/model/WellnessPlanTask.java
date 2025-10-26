@@ -1,5 +1,7 @@
 package com.cts.pwms_Backend.model;
 
+import com.cts.pwms_Backend.enums.TaskStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -19,5 +21,8 @@ public class WellnessPlanTask {
 
     @ManyToOne
     @JoinColumn(name = "wellness_plan_id")
+    @JsonIgnore
     private WellnessPlan wellnessPlan;
+
+
 }

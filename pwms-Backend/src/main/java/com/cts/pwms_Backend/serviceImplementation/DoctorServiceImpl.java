@@ -1,22 +1,15 @@
 package com.cts.pwms_Backend.serviceImplementation;
 
-import com.cts.pwms_Backend.Exception.PatientNotFoundException;
-import com.cts.pwms_Backend.Exception.ResourceNotFoundException;
-import com.cts.pwms_Backend.dao.DoctorDao;
 import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
 import com.cts.pwms_Backend.dao.WellnessPlanDao;
 import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
-
-import com.cts.pwms_Backend.dto.DoctorSignUpResponseDto;
-import com.cts.pwms_Backend.model.Doctor;
-
+import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.model.WellnessPlan;
 import com.cts.pwms_Backend.model.WellnessPlanAssign;
 import com.cts.pwms_Backend.service.DoctorService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -35,39 +28,36 @@ public class DoctorServiceImpl implements DoctorService {
     @Autowired
     private WellnessPlanDao wellnessPlanDao;
 
-    @Autowired
-    private DoctorDao doctorDao;
-
     @Override
     public WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto)  {
         Optional<Patient> checkPatientOpt = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId());
 
-        checkPatientOpt.orElseThrow(()-> new PatientNotFoundException("Patient Not Found"));
+        checkPatientOpt.orElseThrow(()->
+                new EntityNotFoundException("Patient Not Found"));
         WellnessPlan createdPlan = wellnessPlanService.createWellnessPlan(createAndAssignWellnessPlanRequestDto);
 
         return wellnessPlanService.assignWellnessPlan(createdPlan, checkPatientOpt.get());
     }
 
 
-    public DoctorSignUpResponseDto editProfile(int id, Long mobile) {
+    @Override
+    public WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
 
-        Doctor doctor = doctorDao.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Doctor not found with ID: " + id));
+        Patient patient = patientDao.findById(assignPlanRequestDto.patientId())
+                .orElseThrow(() -> {
+                    return new EntityNotFoundException("Patient Not Found");
+                });
 
-        doctor.setMobile(mobile);
-            doctor = doctorDao.save(doctor);
-
-            return new DoctorSignUpResponseDto(
-                    doctor.getId(),
-                    doctor.getFname(),
-                    doctor.getLname(),
-                    doctor.getTotalExperience(),
-                    doctor.getMobile()
-            );
-        }
+        WellnessPlan planToAssign = wellnessPlanDao.findById(assignPlanRequestDto.planId())
+                .orElseThrow(() -> {return new EntityNotFoundException("Wellness Plan Not Found");});
 
 
+        return wellnessPlanService.assignWellnessPlan(planToAssign, patient);
     }
 
 
+
+
+
+}
 

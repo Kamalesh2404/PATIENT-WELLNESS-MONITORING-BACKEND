@@ -3,6 +3,7 @@ package com.cts.pwms_Backend.serviceImplementation;
 import com.cts.pwms_Backend.dao.DoctorDao;
 import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.dto.*;
+import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.Doctor;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.service.AuthService;
@@ -43,6 +44,10 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
+        if(req.fname()==null || req.fname().isEmpty()){
+            throw new EntityNotFoundException("First name is required");
+        }
+
 
 
         Doctor dt=Doctor.builder()
@@ -55,7 +60,7 @@ public class AuthServiceImpl implements AuthService {
         Doctor savedDoctor=doctordao.save(dt);
 
         return DoctorSignUpResponseDto.builder()
-
+                .doctorId(savedDoctor.getId())
                 .fname(savedDoctor.getFname())
                 .lname(savedDoctor.getLname())
                 .totalExperience(savedDoctor.getTotalExperience())
@@ -68,7 +73,7 @@ public class AuthServiceImpl implements AuthService {
         Optional<Doctor> doctorOpt = doctordao.findByMobileAndPassword(request.mobile(), request.password());
 
         if (doctorOpt.isEmpty()) {
-            throw new RuntimeException("Invalid mobile number or password");
+            throw new EntityNotFoundException("Invalid mobile number or password");
         }
 
         Doctor doctor = doctorOpt.get();
@@ -78,6 +83,10 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
     public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests){
+        if(requests.fname()==null || requests.fname().isEmpty()){
+            throw new EntityNotFoundException("First name is required");
+        }
+
 
         Patient pt=Patient.builder()
                 .fname(requests.fname())
@@ -103,7 +112,7 @@ public class AuthServiceImpl implements AuthService {
         Optional<Patient> patientOpt = patientdao.findByMobileAndPassword(request.mobile(), request.password());
 
         if (patientOpt.isEmpty()) {
-            throw new RuntimeException("Invalid mobile number or password");
+            throw new EntityNotFoundException("Invalid mobile number or password");
         }
 
         Patient patient = patientOpt.get();

@@ -25,6 +25,7 @@ public class AuthController {
 
     @GetMapping("/doctor-all")
     public List<Doctor> getAllDoctors() {
+
         return authService.getAllDoctors();
     }
 
@@ -36,10 +37,6 @@ public class AuthController {
         return authService.loginDoctor(request);
     }
 
-    @GetMapping("/Doctor-details")
-    public List<Doctor> getAllDoctorDetails() {
-        return authService.getAllDoctorDetails();
-    }
 
     //    Patient-SignUp
 
@@ -49,27 +46,17 @@ public class AuthController {
     }
 
 
-    @GetMapping("/all-detail")
-    public List<Patient> getAllPatient(){
-        return authService.getAllPatient();
-    }
+
 //   Patient-Login
     @PostMapping("/Login-patient")
     public PatientLoginResponseDto loginPatient(@RequestBody PatientLoginRequestDto patientLoginRequestDto){
         return authService.loginPatient(patientLoginRequestDto);
     }
+
     @GetMapping("/patient-details")
     public List<Patient> getAllPatientDetails(){
         return authService.getAllPatientDetails();
     }
-
-
-
-
-
-
-
-
 
 
 
