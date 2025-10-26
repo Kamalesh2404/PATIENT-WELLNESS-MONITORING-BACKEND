@@ -44,6 +44,10 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
+        if(req.fname()==null || req.fname().isEmpty()){
+            throw new EntityNotFoundException("First name is required");
+        }
+
 
 
         Doctor dt=Doctor.builder()
@@ -79,6 +83,10 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
     public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests){
+        if(requests.fname()==null || requests.fname().isEmpty()){
+            throw new EntityNotFoundException("First name is required");
+        }
+
 
         Patient pt=Patient.builder()
                 .fname(requests.fname())
