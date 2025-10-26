@@ -33,6 +33,18 @@ public class DoctorController {
 //    @Autowired
 //    private DoctorServiceImpl doctorService;
 
+
+    @PostMapping("/createAndAssignPlan")
+    public WellnessPlanAssign createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto)  {
+
+        return doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
+    }
+
+    @PostMapping("/assign-plan")
+    public WellnessPlanAssign assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
+        return doctorService.assignWellnessPlan(assignPlanRequestDto);
+    }
+
     @Autowired
     private WellnessPlanServiceImpl wellnessPlanService;
 
