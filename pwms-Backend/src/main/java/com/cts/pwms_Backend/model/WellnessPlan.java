@@ -1,6 +1,5 @@
 package com.cts.pwms_Backend.model;
 
-import com.cts.pwms_Backend.Auditing.AuditorBaseClass;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,7 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @Setter
-public class WellnessPlan extends AuditorBaseClass {
+public class WellnessPlan {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
