@@ -35,7 +35,7 @@ public class DoctorController {
 
 
     @PostMapping("/createAndAssignPlan")
-    public WellnessPlanAssign createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto)  {
+    public WellnessPlanAssign createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) throws Exception {
 
         return doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
     }

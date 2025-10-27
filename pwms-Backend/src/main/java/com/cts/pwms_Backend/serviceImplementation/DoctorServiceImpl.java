@@ -66,6 +66,7 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
 
+
     @Override
     public PatientAdherenceResponseDto calculateAdherence(int patientId) {
         Patient patient = patientDao.findById(patientId)
@@ -139,6 +140,7 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Autowired
     private RequestDao requestDao;
+
 
     @Override
     public DoctorDashboardResponseDto getDoctorDashboardData(int doctorId) {
