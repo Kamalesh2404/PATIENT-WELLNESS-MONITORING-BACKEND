@@ -6,6 +6,7 @@ import com.cts.pwms_Backend.dao.WellnessPlanTaskDao;
 import com.cts.pwms_Backend.dto.*;
 
 import com.cts.pwms_Backend.dao.PatientDao;
+import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.projection.DoctorSummary;
 import lombok.extern.slf4j.Slf4j;
@@ -36,7 +37,7 @@ public class PatientServiceImpl  {
     public PatientDto editProfile(int id, String s) {
 
         Patient patient = patientDao.findById(id)
-                .orElseThrow(()->  new ResourceNotFoundException("No patient with id of "+id));
+                .orElseThrow(()->  new EntityNotFoundException("No patient with id of "+id));
 
         patient.setMedicalHistory(s);
         Patient patient1 = patientDao.save(patient);
@@ -54,8 +55,8 @@ public class PatientServiceImpl  {
 
     public PatientDashboardDto getPatientDashboardDetails(int id) {
 
-        WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id)
-                .orElseThrow(()-> new ResourceNotFoundException("Patient not found"));
+        WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id);
+
 
         Doctor doctor = wellnessPlanAssign.getDoctor();
         DoctorDto doctorDto= new DoctorDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getMobile());
