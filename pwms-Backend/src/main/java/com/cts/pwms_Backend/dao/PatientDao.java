@@ -8,5 +8,5 @@ import java.util.Optional;
 
 public interface PatientDao extends JpaRepository<Patient, Integer> {
     Optional<Patient> findByMobileAndPassword(Long mobile, String password);
-//    Patient findByMobile(Long mobile);
+    Optional<Patient> findByMobile(Long mobile);
 }

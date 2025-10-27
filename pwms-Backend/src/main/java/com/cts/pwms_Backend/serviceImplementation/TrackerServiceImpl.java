@@ -3,6 +3,7 @@ package com.cts.pwms_Backend.serviceImplementation;
 import com.cts.pwms_Backend.dao.TrackerDao;
 import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
 import com.cts.pwms_Backend.dto.TaskStatusResponseDto;
+import com.cts.pwms_Backend.enums.ErrorConstant;
 import com.cts.pwms_Backend.enums.TaskStatus;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.Tracker;
@@ -34,6 +35,7 @@ public class TrackerServiceImpl implements TrackerService {
 
     @Override
     public List<Tracker> getTrackersByPatientId(int patientId) {
+
         return trackerDao.findByPatientId(patientId);
     }
 
@@ -41,7 +43,7 @@ public class TrackerServiceImpl implements TrackerService {
     public List<TaskStatusResponseDto> getTaskStatusesForAssignment(int assignId) {
 
         WellnessPlanAssign assignment = wellnessPlanAssignDao.findById(assignId)
-                .orElseThrow(() -> new EntityNotFoundException("Wellness Plan Assignment not found with ID: " + assignId));
+                .orElseThrow(() -> new EntityNotFoundException(ErrorConstant.WELLNESSPLAN_ASSIGN_NOT_FOUND_EXCEPTION));
 
         int patientId = assignment.getPatient().getId();
 

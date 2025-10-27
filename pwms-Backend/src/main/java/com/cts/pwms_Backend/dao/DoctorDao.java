@@ -7,6 +7,7 @@ import java.util.Optional;
 
 public interface DoctorDao extends JpaRepository<Doctor, Integer> {
     Optional<Doctor> findByMobileAndPassword(Long mobile, String password);
+    Optional<Doctor> findByMobile(Long mobile);
 
 //    Doctor findByMobile(Long mobile);
 }
