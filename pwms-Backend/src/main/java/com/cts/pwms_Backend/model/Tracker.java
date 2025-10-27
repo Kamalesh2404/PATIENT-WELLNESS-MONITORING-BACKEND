@@ -13,7 +13,7 @@ public class Tracker {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     @Enumerated(EnumType.STRING)
     private TaskStatus taskStatus;
@@ -24,7 +24,11 @@ public class Tracker {
     @ManyToOne
     @JoinColumn(name = "wellness_plan_task_id")
     private WellnessPlanTask wellnessPlanTask;
+  
 
+// <<<<<<< api-Patient_Monitoring
+//     @OneToOne(mappedBy = "tracker")
+// =======
     @ManyToOne
     @JoinColumn(name = "patient_id")
     private Patient patient;

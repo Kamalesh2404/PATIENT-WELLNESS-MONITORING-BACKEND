@@ -3,6 +3,7 @@ package com.cts.pwms_Backend.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.Period;
 import java.util.List;
 @Entity
 @Table(name="patient")
@@ -15,7 +16,7 @@ public class Patient {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String fname;
     private String lname;
@@ -33,6 +34,13 @@ public class Patient {
 
     @OneToMany(mappedBy="patient",cascade=CascadeType.ALL)
     private List<PatientNotification> patientNotification;
+
+//     @OneToOne
+//     @JoinColumn(name = "tracker_id", referencedColumnName = "id")
+//     private Tracker tracker;
+
+    @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
+    private List<WellnessPlanAssign> wellnessPlanAssign;
 
     @OneToMany(mappedBy="patient", cascade=CascadeType.ALL)
    private List<Tracker> trackers;

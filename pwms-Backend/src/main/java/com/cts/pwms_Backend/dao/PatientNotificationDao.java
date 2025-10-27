@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface PatientNotificationDao extends JpaRepository<PatientNotification, Integer> {
     List<PatientNotification> findByPatientId(int patientId);
+
+    List<PatientNotification> findByPatientIdOrderByTimestampDesc(int patientId);
 }

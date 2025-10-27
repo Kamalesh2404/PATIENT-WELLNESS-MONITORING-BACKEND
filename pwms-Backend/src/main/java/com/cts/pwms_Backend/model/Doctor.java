@@ -17,12 +17,13 @@ public class Doctor {
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String fname;
     private String lname;
     private int totalExperience;
     private Long mobile;
+
     private String password;
 
     @Enumerated(EnumType.STRING)
@@ -34,4 +35,7 @@ public class Doctor {
     @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
     private List<DoctorNotification> doctorNotification;
 
+    public Category getCategory() {
+        return department;
+    }
 }

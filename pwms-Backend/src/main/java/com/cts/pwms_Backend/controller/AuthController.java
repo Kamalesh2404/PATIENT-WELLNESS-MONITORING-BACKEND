@@ -80,5 +80,10 @@ public class AuthController {
     }
 
 
+    @PatchMapping("/changedoctorpassword")
+    public String changeDoctorPassword(@RequestBody ChangePasswordRequestDto changePasswordRequestDto){
+        return authService.changeDoctorPassword(changePasswordRequestDto);
+
+    }
 
 }

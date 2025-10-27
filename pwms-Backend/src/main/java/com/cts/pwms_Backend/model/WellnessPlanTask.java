@@ -10,9 +10,13 @@ import lombok.Data;
 public class WellnessPlanTask {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String taskName;
+
+
+    @Enumerated(EnumType.STRING)
+    private TaskStatus status;
 
 
     private int dayNumber;
