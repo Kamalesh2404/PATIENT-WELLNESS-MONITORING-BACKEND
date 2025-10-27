@@ -4,7 +4,9 @@ import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.model.Doctor;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.serviceImplementation.AuthServiceImpl;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,44 +20,63 @@ public class AuthController {
 
 //    Doctor-SignUP
     @PostMapping("/doctor-register")
-    public DoctorSignUpResponseDto registerDoctor(@RequestBody DoctorSignUpRequestDto doctorSingUpRequestDto){
-        return authService.registerDoctor(doctorSingUpRequestDto);
+    public ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> registerDoctor(@Valid @RequestBody DoctorSignUpRequestDto doctorSingUpRequestDto){
+        DoctorSignUpResponseDto doctorSignUpResponseDto=authService.registerDoctor(doctorSingUpRequestDto);
+
+        ApiResponse<DoctorSignUpResponseDto> response=new ApiResponse<>(true,"Doctor Register Successfully",doctorSignUpResponseDto);
+
+        return ResponseEntity.ok(response);
     }
 
 
     @GetMapping("/doctor-all")
-    public List<Doctor> getAllDoctors() {
+    public ResponseEntity<ApiResponse<List<Doctor>>> getAllDoctors() {
 
-        return authService.getAllDoctors();
+        ApiResponse<List<Doctor>> response = new ApiResponse<>(true, "Doctor details fetched Successfully", authService.getAllDoctors());
+
+        return ResponseEntity.ok().body(response);
+
+
     }
-
-
 
 //   Doctor-Login
     @PostMapping("/login-doctor")
-    public DoctorLoginResponseDto loginDoctor(@RequestBody DoctorLoginRequestDto request) {
-        return authService.loginDoctor(request);
+    public ResponseEntity<ApiResponse<DoctorLoginResponseDto>> loginDoctor(@Valid @RequestBody DoctorLoginRequestDto doctorLoginRequestDto) {
+
+        DoctorLoginResponseDto doctorLoginResponseDto=authService.loginDoctor(doctorLoginRequestDto);
+        ApiResponse<DoctorLoginResponseDto> response=new ApiResponse<>(true,"Doctor Login Successfully",doctorLoginResponseDto);
+        return ResponseEntity.ok(response);
     }
 
 
     //    Patient-SignUp
 
     @PostMapping("/register-patient")
-    public PatientSignUpResponseDto registerPatient(@RequestBody PatientSignUpRequestDto patientSingUpRequestDto){
-        return authService.registerPatient(patientSingUpRequestDto);
+    public ResponseEntity<ApiResponse<PatientSignUpResponseDto>> registerPatient(@Valid @RequestBody PatientSignUpRequestDto patientSingUpRequestDto){
+        PatientSignUpResponseDto patientSignUpResponseDto=authService.registerPatient(patientSingUpRequestDto);
+
+        ApiResponse<PatientSignUpResponseDto> response=new ApiResponse<>(true,"Patient Register Successfully",patientSignUpResponseDto);
+        return ResponseEntity.ok(response);
     }
+
 
 
 
 //   Patient-Login
     @PostMapping("/Login-patient")
-    public PatientLoginResponseDto loginPatient(@RequestBody PatientLoginRequestDto patientLoginRequestDto){
-        return authService.loginPatient(patientLoginRequestDto);
+    public ResponseEntity<ApiResponse<PatientLoginResponseDto>> loginPatient(@Valid @RequestBody PatientLoginRequestDto patientLoginRequestDto){
+
+        PatientLoginResponseDto patientLoginResponseDto=authService.loginPatient(patientLoginRequestDto);
+
+        ApiResponse<PatientLoginResponseDto> response = new ApiResponse<>(true, " Patient Login Successfully", patientLoginResponseDto);
+
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/patient-details")
-    public List<Patient> getAllPatientDetails(){
-        return authService.getAllPatientDetails();
+    public ResponseEntity<ApiResponse<List<Patient>>> getAllPatientDetails(){
+        ApiResponse<List<Patient>> response = new ApiResponse<>(true, "Patient Details Fetched  Successfully",authService.getAllPatientDetails());
+        return ResponseEntity.ok().body(response);
     }
 
 

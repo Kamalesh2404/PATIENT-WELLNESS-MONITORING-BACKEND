@@ -10,6 +10,10 @@ import java.util.Optional;
 public interface PatientDao extends JpaRepository<Patient, Integer> {
     Optional<Patient> findByMobileAndPassword(Long mobile, String password);
 
+    Optional<Patient> findByMobile(Long mobile);
+
+
     List<Patient> findByDoctorId(int doctorId);
 //    Patient findByMobile(Long mobile);
+
 }

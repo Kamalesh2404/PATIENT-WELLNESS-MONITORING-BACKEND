@@ -2,8 +2,11 @@ package com.cts.pwms_Backend.controller;
 
 import com.cts.pwms_Backend.dto.ErrorResponse;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
+import com.cts.pwms_Backend.exception.InvalidMobileNumberException;
+import com.cts.pwms_Backend.exception.MobileNumberAlreadyExistException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -14,7 +17,7 @@ public class GlobalExceptionHandler {
 
 
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleResourceNotFound(EntityNotFoundException ap) {
+    public ResponseEntity<ErrorResponse> handleNotFoundException(EntityNotFoundException ap) {
         ErrorResponse errorResponse=new ErrorResponse(
                 ap.getMessage(),
                 HttpStatus.NOT_FOUND.value(),
@@ -22,6 +25,45 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
+    @ExceptionHandler(InvalidMobileNumberException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidMobileNumber(InvalidMobileNumberException in){
+        ErrorResponse errorResponse=new ErrorResponse(
+                in.getMessage(),
+                HttpStatus.UNAUTHORIZED.value(),
+                LocalDateTime.now()
+        );
+
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
+
+    }
+    @ExceptionHandler(MobileNumberAlreadyExistException.class)
+    public ResponseEntity<ErrorResponse> handleMobileNumberExist(MobileNumberAlreadyExistException mn){
+        ErrorResponse errorResponse=new ErrorResponse(
+                mn.getMessage(),
+                HttpStatus.BAD_REQUEST.value(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidationErrors(MethodArgumentNotValidException ex) {
+        String errorMessage = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> error.getField() + ": " + error.getDefaultMessage())
+                .findFirst()
+                .orElse("Validation error");
+
+        ErrorResponse errorResponse = new ErrorResponse(
+                errorMessage, HttpStatus.BAD_REQUEST.value(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+
 
 
 

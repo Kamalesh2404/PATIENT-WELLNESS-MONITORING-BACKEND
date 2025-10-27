@@ -1,8 +1,16 @@
 package com.cts.pwms_Backend.serviceImplementation;
 
+import com.cts.pwms_Backend.dao.PatientDao;
+import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
+import com.cts.pwms_Backend.dao.WellnessPlanDao;
+import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
+import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
+import com.cts.pwms_Backend.enums.ErrorConstant;
+
 import com.cts.pwms_Backend.dao.*;
 import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.enums.TaskStatus;
+
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 
 import com.cts.pwms_Backend.model.*;
@@ -58,6 +66,9 @@ public class DoctorServiceImpl implements DoctorService {
         Optional<Patient> checkPatientOpt = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId());
 
         checkPatientOpt.orElseThrow(()->
+
+                new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION));
+
                 new EntityNotFoundException("Patient Not Found"));
 
         WellnessPlan createdPlan = wellnessPlanService.createWellnessPlan(createAndAssignWellnessPlanRequestDto);
@@ -179,11 +190,11 @@ public class DoctorServiceImpl implements DoctorService {
 
         Patient patient = patientDao.findById(assignPlanRequestDto.patientId())
                 .orElseThrow(() -> {
-                    return new EntityNotFoundException("Patient Not Found");
+                    return new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION);
                 });
 
         WellnessPlan planToAssign = wellnessPlanDao.findById(assignPlanRequestDto.planId())
-                .orElseThrow(() -> {return new EntityNotFoundException("Wellness Plan Not Found");});
+                .orElseThrow(() -> {return new EntityNotFoundException(ErrorConstant.WELLLNESSPLAN_NOT_FOUND_EXCEPTION);});
 
 
         return wellnessPlanService.assignWellnessPlan(planToAssign, patient);
