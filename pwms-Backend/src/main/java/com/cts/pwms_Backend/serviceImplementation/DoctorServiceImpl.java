@@ -12,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Optional;
@@ -55,7 +54,7 @@ public class DoctorServiceImpl implements DoctorService {
 
 
     @Override
-    public WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto)  {
+    public WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
         Optional<Patient> checkPatientOpt = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId());
 
         checkPatientOpt.orElseThrow(()->
@@ -65,7 +64,6 @@ public class DoctorServiceImpl implements DoctorService {
 
         return wellnessPlanService.assignWellnessPlan(createdPlan, checkPatientOpt.get());
     }
-
 
 
 
@@ -142,7 +140,6 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Autowired
     private RequestDao requestDao;
-
 
 
     @Override
