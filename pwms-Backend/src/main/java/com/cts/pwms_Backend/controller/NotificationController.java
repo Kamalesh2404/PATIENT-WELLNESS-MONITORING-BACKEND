@@ -11,40 +11,41 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/v1/notifications")
 public class NotificationController {
 
     private final NotificationService notificationService;
 
-    @PostMapping("/notifications/doctor/{doctorId}")
+    @PostMapping("/doctor/{doctorId}")
     public ResponseEntity<Void> createDoctorNotification(@PathVariable int doctorId, @RequestBody String description) {
         notificationService.createDoctorNotification(doctorId, description);
         return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/notifications/patient/{patientId}")
+    @PostMapping("/patient/{patientId}")
     public ResponseEntity<Void> createPatientNotification(@PathVariable int patientId, @RequestBody String description) {
         notificationService.createPatientNotification(patientId, description);
         return ResponseEntity.ok().build();
     }
 
-    @PutMapping("/notifications/doctor/seen/{notificationId}")
+    @PutMapping("/doctor/seen/{notificationId}")
     public ResponseEntity<Void> markDoctorNotificationAsSeen(@PathVariable int notificationId) {
         notificationService.markDoctorNotificationAsSeen(notificationId);
         return ResponseEntity.ok().build();
     }
 
-    @PutMapping("/notifications/patient/seen/{notificationId}")
+    @PutMapping("/patient/seen/{notificationId}")
     public ResponseEntity<Void> markPatientNotificationAsSeen(@PathVariable int notificationId) {
         notificationService.markPatientNotificationAsSeen(notificationId);
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/notifications/doctor/{doctorId}")
+    @GetMapping("/doctor/{doctorId}")
     public ResponseEntity<List<DoctorNotification>> fetchDoctorNotifications(@PathVariable int doctorId) {
         return ResponseEntity.ok(notificationService.fetchDoctorNotifications(doctorId));
     }
 
-    @GetMapping("/notifications/patient/{patientId}")
+    @GetMapping("/patient/{patientId}")
     public ResponseEntity<List<PatientNotification>> fetchPatientNotifications(@PathVariable int patientId) {
         return ResponseEntity.ok(notificationService.fetchPatientNotifications(patientId));
     }
