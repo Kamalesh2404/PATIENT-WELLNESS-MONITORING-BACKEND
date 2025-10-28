@@ -4,8 +4,7 @@ import com.cts.pwms_Backend.dto.*;
 
 public interface AuthService {
 
-//    String changePassword(ChangePasswordRequestDto changePasswordRequestDto);
-
+    String changePassword(ChangePasswordRequestDto changePasswordRequestDto);
     DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto doctorSignUpRequestDto);
     DoctorLoginResponseDto loginDoctor(DoctorLoginRequestDto doctorLoginRequestDto);
     PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto patientSingUpRequestDto);
