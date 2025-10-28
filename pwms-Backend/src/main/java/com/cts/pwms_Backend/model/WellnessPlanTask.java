@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.List;
+
 @Entity
 @Data
 public class WellnessPlanTask {
@@ -13,11 +15,6 @@ public class WellnessPlanTask {
     private Integer id;
 
     private String taskName;
-
-
-    @Enumerated(EnumType.STRING)
-    private TaskStatus status;
-
 
     private int dayNumber;
 
@@ -28,5 +25,6 @@ public class WellnessPlanTask {
     @JsonIgnore
     private WellnessPlan wellnessPlan;
 
-
+    @OneToMany(mappedBy = "wellnessPlanTask", cascade = CascadeType.ALL)
+    private List<Tracker> trackers;
 }

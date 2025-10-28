@@ -11,6 +11,5 @@ import java.util.Optional;
 @Repository
 public interface WellnessPlanAssignDao extends JpaRepository<WellnessPlanAssign, Integer> {
 
-
     WellnessPlanAssign findByPatientId(int patientId);
 }

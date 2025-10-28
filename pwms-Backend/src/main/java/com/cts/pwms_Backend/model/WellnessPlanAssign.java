@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Data
@@ -11,8 +12,6 @@ public class WellnessPlanAssign {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
-    private int planId;
 
     @ManyToOne
     @JoinColumn(name = "patient_id")
@@ -25,5 +24,9 @@ public class WellnessPlanAssign {
     @ManyToOne
     @JoinColumn(name="doctor_id")
     private Doctor doctor;
+
+    @OneToMany(mappedBy = "wellnessPlanAssign")
+    private List<Tracker> trackers;
+
     private LocalDate assignedDate;
 }

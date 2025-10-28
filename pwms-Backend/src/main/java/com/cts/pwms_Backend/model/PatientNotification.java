@@ -24,7 +24,4 @@ public class PatientNotification {
 
     private LocalDateTime timestamp;
 
-    public void setIsSeen(boolean b) {
-        isSeen = b;
-    }
 }

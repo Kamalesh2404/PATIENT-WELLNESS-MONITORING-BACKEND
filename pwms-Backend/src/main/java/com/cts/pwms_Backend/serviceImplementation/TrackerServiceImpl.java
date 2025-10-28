@@ -36,7 +36,7 @@ public class TrackerServiceImpl implements TrackerService {
     @Override
     public List<Tracker> getTrackersByPatientId(int patientId) {
 
-        return trackerDao.findByPatientId(patientId);
+        return trackerDao.findByWellnessPlanAssign_Patient_Id(patientId);
     }
 
     @Override
@@ -50,7 +50,7 @@ public class TrackerServiceImpl implements TrackerService {
         List<WellnessPlanTask> assignedTasks = assignment.getWellnessPlan().getWellnessPlanTasks();
 
 
-        List<Tracker> patientTrackerRecords = trackerDao.findByPatientId(patientId);
+        List<Tracker> patientTrackerRecords = trackerDao.findByWellnessPlanAssign_Patient_Id(patientId);
 
 
         Map<Integer, TaskStatus> statusMap = patientTrackerRecords.stream()

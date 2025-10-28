@@ -26,4 +26,6 @@ public class WellnessPlan {
     @OneToMany(mappedBy = "wellnessPlan")
     private List<WellnessPlanTask> wellnessPlanTasks;
 
+    @OneToMany(mappedBy = "wellnessPlan")
+    private List<WellnessPlanAssign> wellnessPlanAssigns;
 }

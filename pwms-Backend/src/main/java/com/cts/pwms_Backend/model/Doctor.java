@@ -30,12 +30,12 @@ public class Doctor {
     private Category department;
 
     @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
-    private List<Patient> patient;
+    private List<Patient> patients;
 
     @OneToMany(mappedBy="doctor",cascade=CascadeType.ALL)
-    private List<DoctorNotification> doctorNotification;
+    private List<DoctorNotification> doctorNotifications;
 
-    public Category getCategory() {
-        return department;
-    }
+    @OneToMany(mappedBy = "doctor")
+    private List<WellnessPlanAssign> wellnessPlanAssigns;
+
 }

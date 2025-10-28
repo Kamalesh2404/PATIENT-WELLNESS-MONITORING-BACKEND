@@ -30,18 +30,11 @@ public class Patient {
     private Doctor doctor;
 
     @OneToMany(mappedBy="patient", cascade=CascadeType.ALL)
-    private List<Request> request;
+    private List<Request> requests;
 
     @OneToMany(mappedBy="patient",cascade=CascadeType.ALL)
-    private List<PatientNotification> patientNotification;
-
-//     @OneToOne
-//     @JoinColumn(name = "tracker_id", referencedColumnName = "id")
-//     private Tracker tracker;
+    private List<PatientNotification> patientNotifications;
 
     @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
-    private List<WellnessPlanAssign> wellnessPlanAssign;
-
-    @OneToMany(mappedBy="patient", cascade=CascadeType.ALL)
-   private List<Tracker> trackers;
+    private List<WellnessPlanAssign> wellnessPlanAssigns;
 }

@@ -7,10 +7,5 @@ import java.util.List;
 @Repository
  public interface TrackerDao extends JpaRepository<Tracker, Integer> {
 
-
-    List<Tracker> findByPatientId(int patientId);
-
-
+    List<Tracker> findByWellnessPlanAssign_Patient_Id(int patientId);
 }
-
-

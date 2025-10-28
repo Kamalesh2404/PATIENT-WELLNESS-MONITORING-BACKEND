@@ -35,7 +35,7 @@ public class NotificationServiceImpl implements NotificationService {
         DoctorNotification notification = new DoctorNotification();
         notification.setDoctor(doctorDao.findById(doctorId).orElseThrow());
         notification.setDescription(description);
-        notification.setIsSeen(false);
+        notification.setSeen(false);
         notification.setTimestamp(LocalDateTime.now());
         doctorNotificationDao.save(notification);
     }
@@ -45,7 +45,7 @@ public class NotificationServiceImpl implements NotificationService {
         PatientNotification notification = new PatientNotification();
         notification.setPatient(patientDao.findById(patientId).orElseThrow());
         notification.setDescription(description);
-        notification.setIsSeen(false);
+        notification.setSeen(false);
         notification.setTimestamp(LocalDateTime.now());
         patientNotificationDao.save(notification);
     }
@@ -53,14 +53,14 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public void markDoctorNotificationAsSeen(int notificationId) {
         DoctorNotification notification = doctorNotificationDao.findById(notificationId).orElseThrow();
-        notification.setIsSeen(true);
+        notification.setSeen(true);
         doctorNotificationDao.save(notification);
     }
 
     @Override
     public void markPatientNotificationAsSeen(int notificationId) {
         PatientNotification notification = patientNotificationDao.findById(notificationId).orElseThrow();
-        notification.setIsSeen(true);
+        notification.setSeen(true);
         patientNotificationDao.save(notification);
     }
 

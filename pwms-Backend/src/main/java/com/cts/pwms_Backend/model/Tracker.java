@@ -18,21 +18,13 @@ public class Tracker {
     @Enumerated(EnumType.STRING)
     private TaskStatus taskStatus;
 
-    private String message;
-
-
     @ManyToOne
     @JoinColumn(name = "wellness_plan_task_id")
     private WellnessPlanTask wellnessPlanTask;
-  
 
-// <<<<<<< api-Patient_Monitoring
-//     @OneToOne(mappedBy = "tracker")
-// =======
     @ManyToOne
-    @JoinColumn(name = "patient_id")
-    private Patient patient;
-
-
+    @JoinColumn(name = "wellness_plan_assign_id")
+    private WellnessPlanAssign wellnessPlanAssign;
+  
 
 }
