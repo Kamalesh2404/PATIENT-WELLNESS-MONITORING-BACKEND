@@ -18,6 +18,7 @@ public record DoctorLoginRequestDto(
                 message = "Password must contain at least one uppercase letter, one number, and one special character"
         )
         String password
+
 ) {
 
 

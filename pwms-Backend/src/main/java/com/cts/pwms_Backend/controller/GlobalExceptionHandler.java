@@ -23,18 +23,8 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
-    @ExceptionHandler(InvalidMobileNumberException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidMobileNumber(InvalidMobileNumberException in){
-        ErrorResponse errorResponse=new ErrorResponse(
-                in.getMessage(),
-                HttpStatus.UNAUTHORIZED.value(),
-                LocalDateTime.now()
-        );
 
 
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
-
-    }
 
     @ExceptionHandler(UsernameNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleUsernameNotFoundException(UsernameNotFoundException ex){

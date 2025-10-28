@@ -5,10 +5,7 @@ import com.cts.pwms_Backend.config.JwtService;
 import com.cts.pwms_Backend.dao.DoctorDao;
 import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.dto.*;
-import com.cts.pwms_Backend.enums.ErrorConstant;
 import com.cts.pwms_Backend.exception.InvalidCredentialsException;
-import com.cts.pwms_Backend.exception.InvalidMobileNumberException;
-import com.cts.pwms_Backend.exception.MobileNumberAlreadyExistException;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 
 import com.cts.pwms_Backend.model.Doctor;
@@ -63,9 +60,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
-        if(req.fname()==null || req.fname().isEmpty()){
-            throw new EntityNotFoundException("First name is required");
-        }
+
 
 
         Doctor dt = Doctor.builder()
@@ -112,13 +107,16 @@ public class AuthServiceImpl implements AuthService {
         String jwtToken = jwtService.generateToken(userDetails);
 
         return DoctorLoginResponseDto.builder()
+                .doctorId(doctor.getId())
                 .mobile(doctor.getMobile())
+                .fname(doctor.getFname())
+                .lname(doctor.getLname())
+                .totalExperience(doctor.getTotalExperience())
+                .department(doctor.getDepartment())
+                .token(jwtToken)
                 .build();
     }
     public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests){
-        if(requests.fname()==null || requests.fname().isEmpty()){
-            throw new EntityNotFoundException("First name is required");
-        }
 
 
         Patient pt = Patient.builder()
@@ -164,7 +162,13 @@ public class AuthServiceImpl implements AuthService {
         String jwtToken = jwtService.generateToken(userDetails);
 
         return PatientLoginResponseDto.builder()
+                .patientId(patient.getId())
                 .mobile(patient.getMobile())
+                .fname(patient.getFname())
+                .lname(patient.getLname())
+                .age(patient.getAge())
+                .medicalHistory(patient.getMedicalHistory())
+                .token(jwtToken)
                 .build();
     }
 

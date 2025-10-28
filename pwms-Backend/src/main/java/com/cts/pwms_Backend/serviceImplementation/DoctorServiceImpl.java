@@ -69,6 +69,7 @@ public class DoctorServiceImpl implements DoctorService {
 
         new EntityNotFoundException("Patient Not Found");
 
+
         String description = "A new wellness plan has been created and assigned to you.";
         notificationService.createPatientNotification(createAndAssignWellnessPlanRequestDto.patientId(), description);
 
