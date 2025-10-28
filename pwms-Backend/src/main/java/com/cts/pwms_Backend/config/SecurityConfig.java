@@ -47,6 +47,8 @@ public class SecurityConfig {
                         .permitAll()
                         .requestMatchers("/api/v1/doctor/**").hasRole("DOCTOR")
                         .requestMatchers("/api/v1/patient/**").hasRole("PATIENT")
+                        .requestMatchers("/api/v1/notifications/doctor/**").hasRole("DOCTOR")
+                        .requestMatchers("/api/v1/notifications/patient/**").hasRole("PATIENT")
                         .anyRequest()
                         .authenticated()
                 )
