@@ -69,7 +69,7 @@ public class DoctorServiceImpl implements DoctorService {
 
                 new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION));
 
-                new EntityNotFoundException("Patient Not Found");
+
 
         WellnessPlan createdPlan = wellnessPlanService.createWellnessPlan(createAndAssignWellnessPlanRequestDto);
 

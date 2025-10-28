@@ -1,5 +1,6 @@
 package com.cts.pwms_Backend.dto;
 
+import com.cts.pwms_Backend.enums.Category;
 import jakarta.validation.constraints.*;
 import lombok.Builder;
 
@@ -25,6 +26,11 @@ public record DoctorSignUpRequestDto(
                 regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{6,}$",
                 message = "Password must contain at least one uppercase letter, one number, and one special character"
         )
-        String password
+        String password,
+
+        @NotNull(message = "Department is required")
+        Category department
+
+
 ) {
 }
