@@ -12,8 +12,5 @@ public interface PatientDao extends JpaRepository<Patient, Integer> {
 
     Optional<Patient> findByMobile(Long mobile);
 
-
     List<Patient> findByDoctorId(int doctorId);
-//    Patient findByMobile(Long mobile);
-
 }

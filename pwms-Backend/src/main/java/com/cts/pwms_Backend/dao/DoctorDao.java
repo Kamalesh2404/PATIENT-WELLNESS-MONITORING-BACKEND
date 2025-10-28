@@ -13,8 +13,8 @@ public interface DoctorDao extends JpaRepository<Doctor, Integer> {
     Optional<Doctor> findByMobileAndPassword(Long mobile, String password);
     Optional<Doctor> findByMobile(Long mobile);
 
-    @Query("SELECT d FROM Doctor d WHERE d.mobile=:mobile")
-    Optional<Doctor> findByMobile(@Param("mobile") Long mobile);
+
+
 
 
 //    Doctor findByMobile(Long mobile);

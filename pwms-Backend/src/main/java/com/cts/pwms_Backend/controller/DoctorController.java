@@ -50,11 +50,6 @@ public class DoctorController {
 
         ApiResponse<WellnessPlanAssign> response=new ApiResponse<>(true,"createAndAssignPlan Successfully",wellnessPlanAssign);
 
-
-    public WellnessPlanAssign createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) throws Exception {
-
-
-
         return ResponseEntity.ok(response);
     }
 

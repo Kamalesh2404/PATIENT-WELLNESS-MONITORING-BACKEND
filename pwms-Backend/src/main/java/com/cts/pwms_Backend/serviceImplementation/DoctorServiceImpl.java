@@ -69,7 +69,7 @@ public class DoctorServiceImpl implements DoctorService {
 
                 new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION));
 
-                new EntityNotFoundException("Patient Not Found"));
+                new EntityNotFoundException("Patient Not Found");
 
         WellnessPlan createdPlan = wellnessPlanService.createWellnessPlan(createAndAssignWellnessPlanRequestDto);
 
@@ -83,7 +83,7 @@ public class DoctorServiceImpl implements DoctorService {
         Patient patient = patientDao.findById(patientId)
                 .orElseThrow(() -> new EntityNotFoundException("Patient not found"));
 
-        List<WellnessPlanAssign> assignments = patient.getWellnessPlanAssign();
+        List<WellnessPlanAssign> assignments = patient.getWellnessPlanAssigns();
         if (assignments.isEmpty()) {
             throw new EntityNotFoundException("No wellness plan assigned to this patient");
         }
@@ -114,7 +114,8 @@ public class DoctorServiceImpl implements DoctorService {
             boolean allCompleted = true;
 
             for (int j = 0; j < dayTasks.size(); j++) {
-                TaskStatus status = dayTasks.get(j).getStatus();
+                List<Tracker> trackers = dayTasks.get(j).getTrackers();
+                TaskStatus status = trackers.get(0).getTaskStatus(); // assuming one tracker per task per day
                 trackerArray[dayIndex][j + 1] = status.name();
 
                 switch (status) {
@@ -164,7 +165,7 @@ public class DoctorServiceImpl implements DoctorService {
         List<Patient> unassigned = new ArrayList<>();
 
         for (Patient patient : allPatients) {
-            List<WellnessPlanAssign> assignments = patient.getWellnessPlanAssign();
+            List<WellnessPlanAssign> assignments = patient.getWellnessPlanAssigns();
             if (assignments != null && !assignments.isEmpty()) {
                 assigned.add(patient);
             } else {
@@ -173,7 +174,7 @@ public class DoctorServiceImpl implements DoctorService {
         }
 
         List<Request> matchingRequests = requestDao.findAll().stream()
-                .filter(req -> req.getCategory() == doctor.getCategory())
+                .filter(req -> req.getCategory() == doctor.getDepartment())
                 .collect(Collectors.toList());
 
         return DoctorDashboardResponseDto.builder()

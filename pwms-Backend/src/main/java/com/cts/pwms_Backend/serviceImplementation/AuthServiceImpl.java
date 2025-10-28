@@ -6,6 +6,8 @@ import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.enums.ErrorConstant;
 import com.cts.pwms_Backend.exception.InvalidMobileNumberException;
 import com.cts.pwms_Backend.exception.MobileNumberAlreadyExistException;
+import com.cts.pwms_Backend.exception.EntityNotFoundException;
+
 import com.cts.pwms_Backend.model.Doctor;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.service.AuthService;
@@ -49,10 +51,8 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
-        Optional<Doctor> doc=doctordao.findByMobile(req.mobile());
-        if(doc.isEmpty())
-        {
-            throw new MobileNumberAlreadyExistException(ErrorConstant.Mobile_Number_EXCEPTION);
+        if(req.fname()==null || req.fname().isEmpty()){
+            throw new EntityNotFoundException("First name is required");
         }
 
 
@@ -80,7 +80,7 @@ public class AuthServiceImpl implements AuthService {
         Optional<Doctor> doctorOpt = doctorDao.findByMobileAndPassword(request.mobile(), request.password());
 
         if (doctorOpt.isEmpty()) {
-            throw new InvalidMobileNumberException(ErrorConstant.INVALID_CREDENTIALS);
+            throw new EntityNotFoundException("Invalid mobile number or password");
         }
 
         Doctor doctor = doctorOpt.get();
@@ -90,12 +90,8 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
     public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests){
-        Optional<Patient> pat=patientdao.findByMobile((requests.mobile()));
-
-        if(pat.isEmpty()) {
-            throw new MobileNumberAlreadyExistException(ErrorConstant.Mobile_Number_EXCEPTION);
-
-
+        if(requests.fname()==null || requests.fname().isEmpty()){
+            throw new EntityNotFoundException("First name is required");
         }
 
 
@@ -124,7 +120,7 @@ public class AuthServiceImpl implements AuthService {
         Optional<Patient> patientOpt = patientDao.findByMobileAndPassword(request.mobile(), request.password());
 
         if (patientOpt.isEmpty()) {
-            throw new InvalidMobileNumberException(ErrorConstant.INVALID_CREDENTIALS);
+            throw new EntityNotFoundException("Invalid mobile number or password");
         }
 
         Patient patient = patientOpt.get();
