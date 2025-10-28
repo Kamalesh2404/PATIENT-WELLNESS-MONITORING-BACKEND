@@ -9,7 +9,7 @@ import org.hibernate.mapping.ToOne;
 @Entity
 @Getter
 @Setter
-public class Tracker {
+public class Tracker extends Auditable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
