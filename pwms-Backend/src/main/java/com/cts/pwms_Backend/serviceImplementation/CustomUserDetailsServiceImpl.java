@@ -22,7 +22,7 @@ public class CustomUserDetailsServiceImpl implements CustomUserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        // 'username' is the mobile number in your system
+
         long mobile = Long.parseLong(username);
 
         var doctorOpt = doctorDao.findByMobile(mobile);
