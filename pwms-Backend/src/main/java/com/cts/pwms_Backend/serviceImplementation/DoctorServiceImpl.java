@@ -16,6 +16,7 @@ import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.*;
 
 import com.cts.pwms_Backend.service.DoctorService;
+import com.cts.pwms_Backend.service.NotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -34,6 +35,9 @@ public class DoctorServiceImpl implements DoctorService {
     private WellnessPlanServiceImpl wellnessPlanService;
 
     @Autowired
+    private NotificationService notificationService;
+
+    @Autowired
     private WellnessPlanAssignDao wellnessPlanAssignDao;
 
     @Autowired
@@ -43,21 +47,15 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Autowired
     private DoctorDao doctorDao;
+
     public DoctorSignUpResponseDto editProfile(int id, Long mobile) {
 
-        Doctor doctor = doctorDao.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Doctor not found with ID: " + id));
+        Doctor doctor = doctorDao.findById(id).orElseThrow(() -> new EntityNotFoundException("Doctor not found with ID: " + id));
 
         doctor.setMobile(mobile);
         doctor = doctorDao.save(doctor);
 
-        return new DoctorSignUpResponseDto(
-                doctor.getId(),
-                doctor.getFname(),
-                doctor.getLname(),
-                doctor.getTotalExperience(),
-                doctor.getMobile()
-        );
+        return new DoctorSignUpResponseDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getMobile());
     }
 
 
@@ -65,11 +63,15 @@ public class DoctorServiceImpl implements DoctorService {
     public WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
         Optional<Patient> checkPatientOpt = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId());
 
-        checkPatientOpt.orElseThrow(()->
+        checkPatientOpt.orElseThrow(() ->
 
                 new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION));
 
+        new EntityNotFoundException("Patient Not Found");
 
+
+        String description = "A new wellness plan has been created and assigned to you.";
+        notificationService.createPatientNotification(createAndAssignWellnessPlanRequestDto.patientId(), description);
 
         WellnessPlan createdPlan = wellnessPlanService.createWellnessPlan(createAndAssignWellnessPlanRequestDto);
 
@@ -77,11 +79,9 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
 
-
     @Override
     public PatientAdherenceResponseDto calculateAdherence(int patientId) {
-        Patient patient = patientDao.findById(patientId)
-                .orElseThrow(() -> new EntityNotFoundException("Patient not found"));
+        Patient patient = patientDao.findById(patientId).orElseThrow(() -> new EntityNotFoundException("Patient not found"));
 
         List<WellnessPlanAssign> assignments = patient.getWellnessPlanAssigns();
         if (assignments.isEmpty()) {
@@ -98,8 +98,7 @@ public class DoctorServiceImpl implements DoctorService {
         int notCompleted = 0;
         int notStarted = 0;
 
-        Map<Integer, List<WellnessPlanTask>> tasksByDay = allTasks.stream()
-                .collect(Collectors.groupingBy(WellnessPlanTask::getDayNumber));
+        Map<Integer, List<WellnessPlanTask>> tasksByDay = allTasks.stream().collect(Collectors.groupingBy(WellnessPlanTask::getDayNumber));
 
         String[][] trackerArray = new String[tasksByDay.size()][];
         int dayIndex = 0;
@@ -141,12 +140,7 @@ public class DoctorServiceImpl implements DoctorService {
         int startedTasks = completed + notCompleted;
         float adherence = startedTasks == 0 ? 0f : ((float) completed / startedTasks) * 100;
 
-        return PatientAdherenceResponseDto.builder()
-                .adherencePercent(adherence)
-                .numberOfDaysCompleted(daysCompleted)
-                .totalNumberOfDays(totalDays)
-                .trackerArray(trackerArray)
-                .build();
+        return PatientAdherenceResponseDto.builder().adherencePercent(adherence).numberOfDaysCompleted(daysCompleted).totalNumberOfDays(totalDays).trackerArray(trackerArray).build();
     }
 
 
@@ -156,8 +150,7 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Override
     public DoctorDashboardResponseDto getDoctorDashboardData(int doctorId) {
-        Doctor doctor = doctorDao.findById(doctorId)
-                .orElseThrow(() -> new EntityNotFoundException("Doctor not found"));
+        Doctor doctor = doctorDao.findById(doctorId).orElseThrow(() -> new EntityNotFoundException("Doctor not found"));
 
         List<Patient> allPatients = patientDao.findByDoctorId(doctorId);
 
@@ -173,30 +166,25 @@ public class DoctorServiceImpl implements DoctorService {
             }
         }
 
-        List<Request> matchingRequests = requestDao.findAll().stream()
-                .filter(req -> req.getCategory() == doctor.getDepartment())
-                .collect(Collectors.toList());
+        List<Request> matchingRequests = requestDao.findAll().stream().filter(req -> req.getCategory() == doctor.getDepartment()).collect(Collectors.toList());
 
-        return DoctorDashboardResponseDto.builder()
-                .assignedPatients(assigned)
-                .unassignedPatients(unassigned)
-                .matchingRequests(matchingRequests)
-                .build();
+        return DoctorDashboardResponseDto.builder().assignedPatients(assigned).unassignedPatients(unassigned).matchingRequests(matchingRequests).build();
     }
-
 
 
     @Override
     public WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
 
-        Patient patient = patientDao.findById(assignPlanRequestDto.patientId())
-                .orElseThrow(() -> {
-                    return new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION);
-                });
+        Patient patient = patientDao.findById(assignPlanRequestDto.patientId()).orElseThrow(() -> {
+            return new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION);
+        });
 
-        WellnessPlan planToAssign = wellnessPlanDao.findById(assignPlanRequestDto.planId())
-                .orElseThrow(() -> {return new EntityNotFoundException(ErrorConstant.WELLLNESSPLAN_NOT_FOUND_EXCEPTION);});
+        WellnessPlan planToAssign = wellnessPlanDao.findById(assignPlanRequestDto.planId()).orElseThrow(() -> {
+            return new EntityNotFoundException(ErrorConstant.WELLLNESSPLAN_NOT_FOUND_EXCEPTION);
+        });
 
+        String description = "A wellness plan has been assigned to you.";
+        notificationService.createPatientNotification(assignPlanRequestDto.patientId(), description);
 
         return wellnessPlanService.assignWellnessPlan(planToAssign, patient);
     }
