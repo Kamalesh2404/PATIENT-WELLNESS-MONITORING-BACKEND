@@ -8,7 +8,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-public class Request {
+public class Request extends Auditable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

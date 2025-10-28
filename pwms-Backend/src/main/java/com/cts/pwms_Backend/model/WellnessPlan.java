@@ -13,7 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @Setter
-public class WellnessPlan {
+public class WellnessPlan extends Auditable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

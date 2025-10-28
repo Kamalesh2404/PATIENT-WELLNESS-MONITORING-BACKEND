@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/v1/auth")
 public class AuthController {
 
     @Autowired
@@ -80,9 +80,9 @@ public class AuthController {
     }
 
 
-    @PatchMapping("/changedoctorpassword")
+    @PatchMapping("/changepassword")
     public String changeDoctorPassword(@RequestBody ChangePasswordRequestDto changePasswordRequestDto){
-        return authService.changeDoctorPassword(changePasswordRequestDto);
+        return authService.changePassword(changePasswordRequestDto);
 
     }
 

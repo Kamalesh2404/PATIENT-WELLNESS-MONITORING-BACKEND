@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Entity
 @Getter
 @Setter
-public class DoctorNotification {
+public class DoctorNotification extends Auditable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

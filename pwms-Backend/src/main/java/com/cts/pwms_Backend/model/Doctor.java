@@ -13,7 +13,7 @@ import java.util.List;
 @Getter
 @Setter
 @Builder
-public class Doctor {
+public class Doctor extends Auditable {
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)

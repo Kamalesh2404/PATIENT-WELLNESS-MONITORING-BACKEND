@@ -9,7 +9,7 @@ import java.util.List;
 
 @Entity
 @Data
-public class WellnessPlanTask {
+public class WellnessPlanTask extends Auditable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
