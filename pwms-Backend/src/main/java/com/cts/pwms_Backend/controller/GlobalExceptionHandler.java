@@ -1,10 +1,7 @@
 package com.cts.pwms_Backend.controller;
 
 import com.cts.pwms_Backend.dto.ErrorResponse;
-import com.cts.pwms_Backend.exception.EntityNotFoundException;
-import com.cts.pwms_Backend.exception.InvalidMobileNumberException;
-import com.cts.pwms_Backend.exception.MobileNumberAlreadyExistException;
-import com.cts.pwms_Backend.exception.UsernameNotFoundException;
+import com.cts.pwms_Backend.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -50,6 +47,16 @@ public class GlobalExceptionHandler {
     }
     @ExceptionHandler(MobileNumberAlreadyExistException.class)
     public ResponseEntity<ErrorResponse> handleMobileNumberExist(MobileNumberAlreadyExistException mn){
+        ErrorResponse errorResponse=new ErrorResponse(
+                mn.getMessage(),
+                HttpStatus.BAD_REQUEST.value(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidCredentialsException(InvalidCredentialsException mn){
         ErrorResponse errorResponse=new ErrorResponse(
                 mn.getMessage(),
                 HttpStatus.BAD_REQUEST.value(),
