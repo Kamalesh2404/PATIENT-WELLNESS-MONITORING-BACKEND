@@ -102,7 +102,7 @@ public class AuthServiceImpl implements AuthService {
         CustomUserDetails userDetails = new CustomUserDetails(
                 doctor.getMobile().toString(),
                 doctor.getPassword(),
-                "DOCTOR"
+                "ROLE_DOCTOR"
         );
         String jwtToken = jwtService.generateToken(Map.of("id", doctor.getId()), userDetails);
 
@@ -150,7 +150,7 @@ public class AuthServiceImpl implements AuthService {
         CustomUserDetails userDetails = new CustomUserDetails(
                 patient.getMobile().toString(),
                 patient.getPassword(),
-                "PATIENT"
+                "ROLE_PATIENT"
         );
         String jwtToken = jwtService.generateToken(Map.of("id", patient.getId()), userDetails);
 
