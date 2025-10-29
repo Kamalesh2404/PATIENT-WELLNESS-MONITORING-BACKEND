@@ -27,6 +27,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
 
+
     @ExceptionHandler(InvalidMobileNumberException.class)
     public ResponseEntity<ErrorResponse> handleInvalidMobileNumber(InvalidMobileNumberException ex) {
         ErrorResponse errorResponse = new ErrorResponse(

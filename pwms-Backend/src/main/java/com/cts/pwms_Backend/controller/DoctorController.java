@@ -53,6 +53,13 @@ public class DoctorController {
         return ResponseEntity.ok(response);
     }
 
+    @PutMapping("{id}/edit-profile")
+    private ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> editProfile(@PathVariable int id,@RequestBody DoctorEditProfileRequestDto doctorEditProfileRequestDto){
+        DoctorSignUpResponseDto doctorSignUpResponseDto = doctorService.editProfile(id, doctorEditProfileRequestDto.mobile());
+        ApiResponse<DoctorSignUpResponseDto> response = new ApiResponse<>(true,"Profile Edited",doctorSignUpResponseDto);
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping("/assign-plan")
     public ResponseEntity<ApiResponse<WellnessPlanAssign>> assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
 
