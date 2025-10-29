@@ -8,7 +8,6 @@ import com.cts.pwms_Backend.dto.PatientEditProfileRequestDto;
 import com.cts.pwms_Backend.dto.PatientSignUpResponseDto;
 import com.cts.pwms_Backend.service.PatientService;
 
-import com.cts.pwms_Backend.serviceImplementation.PatientServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 public class PatientController {
 
     @Autowired
-    private PatientServiceImpl patientService;
+    private PatientService patientService;
 
     @GetMapping("{id}/dashboard")
     private PatientDashboardDto getPatientDashboardDetails(@PathVariable int id){
