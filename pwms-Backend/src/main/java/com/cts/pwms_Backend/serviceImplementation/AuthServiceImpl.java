@@ -23,6 +23,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 
@@ -61,9 +62,9 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
+    public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req) {
 
-        if(req.fname()==null || req.fname().isEmpty()){
+        if (req.fname() == null || req.fname().isEmpty()) {
             throw new EntityNotFoundException("First name is required");
         }
 
@@ -95,28 +96,23 @@ public class AuthServiceImpl implements AuthService {
                         request.password()
                 )
         );
-        Optional<Doctor> doctorOpt = doctorDao.findByMobileAndPassword(request.mobile(), request.password());
-
-        if (doctorOpt.isEmpty()) {
-            throw new InvalidCredentialsException("Invalid Mobile");
-        } else if (!passwordEncoder.matches(request.password(), doctorOpt.get().getPassword())) {
-            throw new InvalidCredentialsException("Invalid Password");
-        }
-
+        Optional<Doctor> doctorOpt = doctorDao.findByMobile(request.mobile());
+        doctorOpt.orElseThrow(() -> new EntityNotFoundException("Doctor not found with mobile: " + request.mobile()));
         Doctor doctor = doctorOpt.get();
         CustomUserDetails userDetails = new CustomUserDetails(
                 doctor.getMobile().toString(),
                 doctor.getPassword(),
                 "DOCTOR"
         );
-        String jwtToken = jwtService.generateToken(userDetails);
+        String jwtToken = jwtService.generateToken(Map.of("id", doctor.getId()), userDetails);
 
         return DoctorLoginResponseDto.builder()
                 .mobile(doctor.getMobile())
                 .build();
     }
-    public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests){
-        if(requests.fname()==null || requests.fname().isEmpty()){
+
+    public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests) {
+        if (requests.fname() == null || requests.fname().isEmpty()) {
             throw new EntityNotFoundException("First name is required");
         }
 
@@ -148,20 +144,15 @@ public class AuthServiceImpl implements AuthService {
                         request.password()
                 )
         );
-        Optional<Patient> patientOpt = patientDao.findByMobileAndPassword(request.mobile(), request.password());
-        if (patientOpt.isEmpty()) {
-            throw new InvalidCredentialsException("Invalid Mobile");
-        } else if (!passwordEncoder.matches(request.password(), patientOpt.get().getPassword())) {
-            throw new InvalidCredentialsException("Invalid Password");
-        }
-
+        Optional<Patient> patientOpt = patientDao.findByMobile(request.mobile());
+        patientOpt.orElseThrow(() -> new EntityNotFoundException("Patient not found with mobile: " + request.mobile()));
         Patient patient = patientOpt.get();
         CustomUserDetails userDetails = new CustomUserDetails(
                 patient.getMobile().toString(),
                 patient.getPassword(),
                 "PATIENT"
         );
-        String jwtToken = jwtService.generateToken(userDetails);
+        String jwtToken = jwtService.generateToken(Map.of("id", patient.getId()), userDetails);
 
         return PatientLoginResponseDto.builder()
                 .mobile(patient.getMobile())
