@@ -63,7 +63,6 @@ public class AuthServiceImpl implements AuthService {
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
 
-    public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req) {
 
 
         Doctor dt = Doctor.builder()
@@ -117,7 +116,7 @@ public class AuthServiceImpl implements AuthService {
         );
 
 
-        String jwtToken = jwtService.generateToken(userDetails);
+
 
         String jwtToken = jwtService.generateToken(Map.of("id", doctor.getId()), userDetails);
 
