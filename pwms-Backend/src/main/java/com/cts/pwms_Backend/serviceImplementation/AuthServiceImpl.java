@@ -61,12 +61,11 @@ public class AuthServiceImpl implements AuthService {
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
 
 
-
-
         Doctor dt = Doctor.builder()
                 .fname(req.fname())
                 .lname(req.lname())
                 .totalExperience(req.totalExperience())
+                .department(req.department())
                 .mobile(req.mobile())
                 .password(passwordEncoder.encode(req.password()))
                 .build();
@@ -77,6 +76,7 @@ public class AuthServiceImpl implements AuthService {
                 .fname(savedDoctor.getFname())
                 .lname(savedDoctor.getLname())
                 .totalExperience(savedDoctor.getTotalExperience())
+                .department(savedDoctor.getDepartment())
                 .mobile((savedDoctor.getMobile()))
 
                 .build();
@@ -90,7 +90,9 @@ public class AuthServiceImpl implements AuthService {
                         request.password()
                 )
         );
-        Optional<Doctor> doctorOpt = doctorDao.findByMobileAndPassword(request.mobile(), request.password());
+        Optional<Doctor> doctorOpt = doctorDao.findByMobile(request.mobile());
+
+
 
         if (doctorOpt.isEmpty()) {
             throw new InvalidCredentialsException("Invalid Mobile");
@@ -102,9 +104,11 @@ public class AuthServiceImpl implements AuthService {
         CustomUserDetails userDetails = new CustomUserDetails(
                 doctor.getMobile().toString(),
                 doctor.getPassword(),
-                "DOCTOR"
+                "ROLE_DOCTOR"
         );
+
         String jwtToken = jwtService.generateToken(userDetails);
+
 
         return DoctorLoginResponseDto.builder()
                 .doctorId(doctor.getId())
@@ -146,7 +150,7 @@ public class AuthServiceImpl implements AuthService {
                         request.password()
                 )
         );
-        Optional<Patient> patientOpt = patientDao.findByMobileAndPassword(request.mobile(), request.password());
+        Optional<Patient> patientOpt = patientDao.findByMobile(request.mobile());
         if (patientOpt.isEmpty()) {
             throw new InvalidCredentialsException("Invalid Mobile");
         } else if (!passwordEncoder.matches(request.password(), patientOpt.get().getPassword())) {
@@ -157,7 +161,7 @@ public class AuthServiceImpl implements AuthService {
         CustomUserDetails userDetails = new CustomUserDetails(
                 patient.getMobile().toString(),
                 patient.getPassword(),
-                "PATIENT"
+                "ROLE_PATIENT"
         );
         String jwtToken = jwtService.generateToken(userDetails);
 
