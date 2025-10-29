@@ -9,6 +9,7 @@ import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.projection.DoctorSummary;
+import com.cts.pwms_Backend.service.PatientService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ import java.util.List;
 
 @Slf4j
 @Service
-public class PatientServiceImpl  {
+public class PatientServiceImpl implements PatientService {
 
     @Autowired
     private PatientDao patientDao;

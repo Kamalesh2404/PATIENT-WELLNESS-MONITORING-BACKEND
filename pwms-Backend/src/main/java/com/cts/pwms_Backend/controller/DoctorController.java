@@ -44,19 +44,19 @@ public class DoctorController {
 
     @PostMapping("/createAndAssignPlan")
 
-    public ResponseEntity<ApiResponse<WellnessPlanAssign>> createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto)  {
+    public ResponseEntity<ApiResponse<WellnessPlanAssign>> createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
 
-        WellnessPlanAssign wellnessPlanAssign=doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
+        WellnessPlanAssign wellnessPlanAssign = doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
 
-        ApiResponse<WellnessPlanAssign> response=new ApiResponse<>(true,"createAndAssignPlan Successfully",wellnessPlanAssign);
+        ApiResponse<WellnessPlanAssign> response = new ApiResponse<>(true, "createAndAssignPlan Successfully", wellnessPlanAssign);
 
         return ResponseEntity.ok(response);
     }
 
     @PutMapping("{id}/edit-profile")
-    private ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> editProfile(@PathVariable int id,@RequestBody DoctorEditProfileRequestDto doctorEditProfileRequestDto){
+    private ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> editProfile(@PathVariable int id, @RequestBody DoctorEditProfileRequestDto doctorEditProfileRequestDto) {
         DoctorSignUpResponseDto doctorSignUpResponseDto = doctorService.editProfile(id, doctorEditProfileRequestDto.mobile());
-        ApiResponse<DoctorSignUpResponseDto> response = new ApiResponse<>(true,"Profile Edited",doctorSignUpResponseDto);
+        ApiResponse<DoctorSignUpResponseDto> response = new ApiResponse<>(true, "Profile Edited", doctorSignUpResponseDto);
         return ResponseEntity.ok(response);
     }
 
@@ -74,12 +74,10 @@ public class DoctorController {
         return ResponseEntity.ok(response);
 
 
-
     }
 
     @Autowired
     private WellnessPlanServiceImpl wellnessPlanService;
-
 
 
     @GetMapping("/dashboard/{doctorId}")
@@ -87,12 +85,6 @@ public class DoctorController {
         DoctorDashboardResponseDto dashboard = doctorService.getDoctorDashboardData(doctorId);
         return ResponseEntity.ok(dashboard);
     }
-
-
-
-
-
-
 
 
 }

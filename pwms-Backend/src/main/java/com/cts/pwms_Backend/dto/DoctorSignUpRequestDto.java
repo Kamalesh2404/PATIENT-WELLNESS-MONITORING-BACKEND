@@ -10,7 +10,7 @@ public record DoctorSignUpRequestDto(
         @NotBlank(message = "first name is required")
         String fname,
 
-        @NotBlank(message = "last name is required")
+//        @NotBlank(message = "last name is required")
         String lname,
 
         @NotNull(message = "Experience is required")
