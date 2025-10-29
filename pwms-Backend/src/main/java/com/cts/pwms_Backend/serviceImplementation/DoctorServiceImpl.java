@@ -55,7 +55,7 @@ public class DoctorServiceImpl implements DoctorService {
         doctor.setMobile(mobile);
         doctor = doctorDao.save(doctor);
 
-        return new DoctorSignUpResponseDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getMobile());
+        return new DoctorSignUpResponseDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(),doctor.getDepartment(),doctor.getMobile());
     }
 
 
@@ -67,7 +67,7 @@ public class DoctorServiceImpl implements DoctorService {
 
                 new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION));
 
-        new EntityNotFoundException("Patient Not Found");
+
 
 
         String description = "A new wellness plan has been created and assigned to you.";

@@ -59,12 +59,18 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+
+    public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
+
+
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req) {
+
 
         Doctor dt = Doctor.builder()
                 .fname(req.fname())
                 .lname(req.lname())
                 .totalExperience(req.totalExperience())
+                .department(req.department())
                 .mobile(req.mobile())
                 .password(passwordEncoder.encode(req.password()))
                 .build();
@@ -75,6 +81,7 @@ public class AuthServiceImpl implements AuthService {
                 .fname(savedDoctor.getFname())
                 .lname(savedDoctor.getLname())
                 .totalExperience(savedDoctor.getTotalExperience())
+                .department(savedDoctor.getDepartment())
                 .mobile((savedDoctor.getMobile()))
 
                 .build();
@@ -89,14 +96,31 @@ public class AuthServiceImpl implements AuthService {
                 )
         );
         Optional<Doctor> doctorOpt = doctorDao.findByMobile(request.mobile());
+
+
+
+
+        if (doctorOpt.isEmpty()) {
+            throw new InvalidCredentialsException("Invalid Mobile");
+        } else if (!passwordEncoder.matches(request.password(), doctorOpt.get().getPassword())) {
+            throw new InvalidCredentialsException("Invalid Password");
+        }
+
+
         doctorOpt.orElseThrow(() -> new EntityNotFoundException("Doctor not found with mobile: " + request.mobile()));
+
         Doctor doctor = doctorOpt.get();
         CustomUserDetails userDetails = new CustomUserDetails(
                 doctor.getMobile().toString(),
                 doctor.getPassword(),
                 "ROLE_DOCTOR"
         );
+
+
+        String jwtToken = jwtService.generateToken(userDetails);
+
         String jwtToken = jwtService.generateToken(Map.of("id", doctor.getId()), userDetails);
+
 
         return DoctorLoginResponseDto.builder()
                 .doctorId(doctor.getId())
@@ -143,7 +167,16 @@ public class AuthServiceImpl implements AuthService {
                 )
         );
         Optional<Patient> patientOpt = patientDao.findByMobile(request.mobile());
+
+        if (patientOpt.isEmpty()) {
+            throw new InvalidCredentialsException("Invalid Mobile");
+        } else if (!passwordEncoder.matches(request.password(), patientOpt.get().getPassword())) {
+            throw new InvalidCredentialsException("Invalid Password");
+        }
+
+
         patientOpt.orElseThrow(() -> new EntityNotFoundException("Patient not found with mobile: " + request.mobile()));
+
         Patient patient = patientOpt.get();
         CustomUserDetails userDetails = new CustomUserDetails(
                 patient.getMobile().toString(),
