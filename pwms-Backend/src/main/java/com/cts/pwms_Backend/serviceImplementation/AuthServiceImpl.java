@@ -8,6 +8,7 @@ import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.exception.InvalidCredentialsException;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 
+import com.cts.pwms_Backend.exception.MobileNumberAlreadyExistException;
 import com.cts.pwms_Backend.model.Doctor;
 import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.service.AuthService;
@@ -60,10 +61,15 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
 
-    public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req){
+    public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req) {
 
+        if (patientDao.findByMobile(req.mobile()).isPresent()){
+            throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
+        }
 
-
+        if (doctorDao.findByMobile(req.mobile()).isPresent()){
+            throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
+        }
 
         Doctor dt = Doctor.builder()
                 .fname(req.fname())
@@ -97,8 +103,6 @@ public class AuthServiceImpl implements AuthService {
         Optional<Doctor> doctorOpt = doctorDao.findByMobile(request.mobile());
 
 
-
-
         if (doctorOpt.isEmpty()) {
             throw new InvalidCredentialsException("Invalid Mobile");
         } else if (!passwordEncoder.matches(request.password(), doctorOpt.get().getPassword())) {
@@ -114,8 +118,6 @@ public class AuthServiceImpl implements AuthService {
                 doctor.getPassword(),
                 "ROLE_DOCTOR"
         );
-
-
 
 
         String jwtToken = jwtService.generateToken(Map.of("id", doctor.getId()), userDetails);
@@ -135,8 +137,13 @@ public class AuthServiceImpl implements AuthService {
 
     public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests) {
 
+        if (patientDao.findByMobile(requests.mobile()).isPresent()){
+            throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
+        }
 
-
+        if (doctorDao.findByMobile(requests.mobile()).isPresent()){
+            throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
+        }
 
         Patient pt = Patient.builder()
                 .fname(requests.fname())
