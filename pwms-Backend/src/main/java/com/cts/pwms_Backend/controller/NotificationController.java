@@ -1,6 +1,7 @@
 package com.cts.pwms_Backend.controller;
 
 import com.cts.pwms_Backend.dto.ApiResponse;
+import com.cts.pwms_Backend.dto.NotificationDto;
 import com.cts.pwms_Backend.model.DoctorNotification;
 import com.cts.pwms_Backend.model.PatientNotification;
 import com.cts.pwms_Backend.service.NotificationService;
@@ -52,12 +53,16 @@ public class NotificationController {
     }
 
     @GetMapping("/doctor/{doctorId}")
-    public ResponseEntity<List<DoctorNotification>> fetchDoctorNotifications(@PathVariable int doctorId) {
-        return ResponseEntity.ok(notificationService.fetchDoctorNotifications(doctorId));
+    public ResponseEntity<ApiResponse<List<NotificationDto>>> fetchDoctorNotifications(@PathVariable int doctorId) {
+        List<NotificationDto> notificationDtos = notificationService.fetchDoctorNotifications(doctorId);
+        ApiResponse<List<NotificationDto>> response = new ApiResponse<>(true,"Notifications fetched successfully", notificationDtos);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @GetMapping("/patient/{patientId}")
-    public ResponseEntity<List<PatientNotification>> fetchPatientNotifications(@PathVariable int patientId) {
-        return ResponseEntity.ok(notificationService.fetchPatientNotifications(patientId));
+    public ResponseEntity<ApiResponse<List<NotificationDto>>> fetchPatientNotifications(@PathVariable int patientId) {
+        List<NotificationDto> notificationDtos = notificationService.fetchPatientNotifications(patientId);
+        ApiResponse<List<NotificationDto>> response = new ApiResponse<>(true,"Notifications fetched successfully", notificationDtos);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }
