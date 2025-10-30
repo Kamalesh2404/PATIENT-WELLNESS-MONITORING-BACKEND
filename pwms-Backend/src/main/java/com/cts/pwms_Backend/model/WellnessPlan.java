@@ -1,5 +1,6 @@
 package com.cts.pwms_Backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -27,5 +28,6 @@ public class WellnessPlan extends Auditable {
     private List<WellnessPlanTask> wellnessPlanTasks;
 
     @OneToMany(mappedBy = "wellnessPlan")
+    @JsonIgnore
     private List<WellnessPlanAssign> wellnessPlanAssigns;
 }

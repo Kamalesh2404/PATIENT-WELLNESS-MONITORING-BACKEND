@@ -1,6 +1,7 @@
 package com.cts.pwms_Backend.model;
 
 import com.cts.pwms_Backend.enums.Category;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 

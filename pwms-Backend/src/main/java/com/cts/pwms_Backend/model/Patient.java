@@ -1,5 +1,6 @@
 package com.cts.pwms_Backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -33,6 +34,7 @@ public class Patient extends Auditable {
     private List<Request> requests;
 
     @OneToMany(mappedBy="patient",cascade=CascadeType.ALL)
+    @JsonIgnore
     private List<PatientNotification> patientNotifications;
 
     @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)

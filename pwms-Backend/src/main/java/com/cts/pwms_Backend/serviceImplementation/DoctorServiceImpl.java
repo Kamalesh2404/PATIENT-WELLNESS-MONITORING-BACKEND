@@ -60,7 +60,7 @@ public class DoctorServiceImpl implements DoctorService {
 
 
     @Override
-    public WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
+    public CreateAndAssignWellnessPlanResponseDto createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
         Optional<Patient> checkPatientOpt = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId());
 
         checkPatientOpt.orElseThrow(() ->
@@ -72,7 +72,8 @@ public class DoctorServiceImpl implements DoctorService {
 
         WellnessPlan createdPlan = wellnessPlanService.createWellnessPlan(createAndAssignWellnessPlanRequestDto);
 
-        return wellnessPlanService.assignWellnessPlan(createdPlan, checkPatientOpt.get());
+        return new CreateAndAssignWellnessPlanResponseDto(createdPlan.getDays());
+
     }
 
 
@@ -170,7 +171,7 @@ public class DoctorServiceImpl implements DoctorService {
 
 
     @Override
-    public WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
+    public AssignPlanResponseDto assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
 
         Patient patient = patientDao.findById(assignPlanRequestDto.patientId()).orElseThrow(() -> {
             return new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION);
@@ -183,7 +184,7 @@ public class DoctorServiceImpl implements DoctorService {
         String description = "A wellness plan has been assigned to you.";
         notificationService.createPatientNotification(assignPlanRequestDto.patientId(), description);
 
-        return wellnessPlanService.assignWellnessPlan(planToAssign, patient);
+        return new AssignPlanResponseDto(planToAssign.getPlanName(),planToAssign.getDays());
     }
 
 }
