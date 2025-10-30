@@ -7,6 +7,7 @@ import com.cts.pwms_Backend.dao.WellnessPlanTaskDao;
 import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
 import com.cts.pwms_Backend.dto.WellnessPlanDto;
+import com.cts.pwms_Backend.enums.TaskStatus;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.service.WellnessPlanService;
@@ -161,7 +162,7 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
                         WellnessPlanTask task = dailyTasks.get(i);
                         Tracker tracker = trackerMap.get(task.getId());
 
-                        String statusName = tracker != null ? tracker.getTaskStatus().name() : "PENDING";
+                        String statusName = tracker != null ? tracker.getTaskStatus().name() : "Not_Started";
 
                         dailyStatusArray[i + 1] = statusName;
                     }

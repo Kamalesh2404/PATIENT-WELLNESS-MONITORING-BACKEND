@@ -33,6 +33,9 @@ public class PatientServiceImpl implements PatientService {
     @Autowired
     private WellnessPlanTaskDao wellnessPlanTaskDao;
 
+    @Autowired
+    private WellnessPlanServiceImpl wellnessPlanService;
+
 
     public PatientDto editProfile(int id, String s) {
 
@@ -62,8 +65,9 @@ public class PatientServiceImpl implements PatientService {
         DoctorDto doctorDto = new DoctorDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getMobile());
 
         WellnessPlan wellnessPlan = wellnessPlanAssign.getWellnessPlan();
+        WellnessPlanDto wellnessPlanDto= wellnessPlanService.get2DArrayWellnessPlanById(wellnessPlan.getId());
         List<TaskDto> taskDtos = wellnessPlanTaskDao.findByWellnessPlanId(wellnessPlan.getId());
-        WellnessPlanDto wellnessPlanDto = new WellnessPlanDto(wellnessPlan.getId(), wellnessPlan.getPlanName(), wellnessPlan.getDays(), taskDtos);
+        //WellnessPlanDto wellnessPlanDto = new WellnessPlanDto(wellnessPlan.getId(), wellnessPlan.getPlanName(), wellnessPlan.getDays(), taskDtos);
         return new PatientDashboardDto(doctorDto, wellnessPlanDto);
 
 

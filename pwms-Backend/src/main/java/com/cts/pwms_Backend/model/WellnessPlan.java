@@ -22,7 +22,7 @@ public class WellnessPlan extends Auditable {
 
     private String planName;
 
-    private int days; //total number of days
+    private int days;
 
     @OneToMany(mappedBy = "wellnessPlan")
     private List<WellnessPlanTask> wellnessPlanTasks;

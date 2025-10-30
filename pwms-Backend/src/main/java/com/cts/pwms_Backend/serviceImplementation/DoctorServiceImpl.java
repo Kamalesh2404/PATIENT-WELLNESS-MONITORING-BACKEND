@@ -111,7 +111,7 @@ public class DoctorServiceImpl implements DoctorService {
                     totalTasksDue++;
                     String status = dayEntry[i];
 
-                    if ("COMPLETED".equalsIgnoreCase(status)) {
+                    if ("Completed".equalsIgnoreCase(status)) {
                         totalCompletedTasks++;
                     }
                 }
