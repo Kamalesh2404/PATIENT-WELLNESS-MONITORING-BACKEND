@@ -44,37 +44,25 @@ public class DoctorController {
     }
 
 
-
-@PostMapping("/createAndAssignPlan")
-public ResponseEntity<ApiResponse<CreateAndAssignWellnessPlanResponseDto>> createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
-
-
-    CreateAndAssignWellnessPlanResponseDto responseDto = doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
+    @PostMapping("/createAndAssignPlan")
+    public ResponseEntity<ApiResponse<CreateAndAssignWellnessPlanResponseDto>> createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
+        CreateAndAssignWellnessPlanResponseDto responseDto = doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
 
 
-    ApiResponse<CreateAndAssignWellnessPlanResponseDto> response =
-            new ApiResponse<>(true, "createAndAssignPlan Successfully", responseDto);
+        ApiResponse<CreateAndAssignWellnessPlanResponseDto> response =
+                new ApiResponse<>(true, "createAndAssignPlan Successfully", responseDto);
 
-    return ResponseEntity.ok(response);
-}
-
-
-
-
-    public ResponseEntity<ApiResponse<WellnessPlanAssign>> createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
-
-        WellnessPlanAssign wellnessPlanAssign = doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
-
-        ApiResponse<WellnessPlanAssign> response = new ApiResponse<>(true, "createAndAssignPlan Successfully", wellnessPlanAssign);
-
+        return ResponseEntity.ok(response);
+    }
 
 
     @PutMapping("{id}/edit-profile")
-    private ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> editProfile(@PathVariable int id, @RequestBody DoctorEditProfileRequestDto doctorEditProfileRequestDto) {
+    public ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> editProfile(@PathVariable int id, @RequestBody DoctorEditProfileRequestDto doctorEditProfileRequestDto) {
         DoctorSignUpResponseDto doctorSignUpResponseDto = doctorService.editProfile(id, doctorEditProfileRequestDto.mobile());
         ApiResponse<DoctorSignUpResponseDto> response = new ApiResponse<>(true, "Profile Edited", doctorSignUpResponseDto);
         return ResponseEntity.ok(response);
     }
+
 
     @PostMapping("/assign-plan")
     public ResponseEntity<ApiResponse<AssignPlanResponseDto>> assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
@@ -109,6 +97,7 @@ public ResponseEntity<ApiResponse<CreateAndAssignWellnessPlanResponseDto>> creat
 
         return ResponseEntity.ok(response);
     }
+
 
     @PatchMapping("/plan-requests/accept")
     public ResponseEntity<ApiResponse<RequestDto>> acceptPlanRequest(@RequestBody RequestAcceptDto requestAcceptDto) {
