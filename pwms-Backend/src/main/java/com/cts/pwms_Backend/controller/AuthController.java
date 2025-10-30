@@ -3,8 +3,9 @@ package com.cts.pwms_Backend.controller;
 import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.model.Doctor;
 import com.cts.pwms_Backend.model.Patient;
-import com.cts.pwms_Backend.serviceImplementation.AuthServiceImpl;
+import com.cts.pwms_Backend.service.AuthService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,10 +14,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
-    @Autowired
-    private AuthServiceImpl authService;
+    private final AuthService authService;
 
 //    Doctor-SignUP
     @PostMapping("/doctor-register")

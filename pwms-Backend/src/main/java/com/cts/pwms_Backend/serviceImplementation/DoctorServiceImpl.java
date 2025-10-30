@@ -5,6 +5,7 @@ import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
 import com.cts.pwms_Backend.dao.WellnessPlanDao;
 import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
+import com.cts.pwms_Backend.enums.Category;
 import com.cts.pwms_Backend.enums.ErrorConstant;
 
 import com.cts.pwms_Backend.dao.*;
@@ -55,7 +56,7 @@ public class DoctorServiceImpl implements DoctorService {
         doctor.setMobile(mobile);
         doctor = doctorDao.save(doctor);
 
-        return new DoctorSignUpResponseDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(),doctor.getDepartment(),doctor.getMobile());
+        return new DoctorSignUpResponseDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getDepartment(), doctor.getMobile());
     }
 
 
@@ -169,6 +170,23 @@ public class DoctorServiceImpl implements DoctorService {
         return DoctorDashboardResponseDto.builder().assignedPatients(assigned).unassignedPatients(unassigned).matchingRequests(matchingRequests).build();
     }
 
+    @Override
+    public List<RequestDto> getPendingPlanRequests(Category category) {
+        List<Request> pendingRequests = requestDao.findByCategoryAndIsAcceptedFalse(category);
+        return pendingRequests.stream()
+                .map((request) -> {
+                    return RequestDto.builder()
+                            .category(request.getCategory())
+                            .requestDescription(request.getRequestDescription())
+                            .isAccepted(request.isAccepted())
+                            .patientId(request.getPatient().getId())
+                            .id(request.getId())
+                            .build();
+
+                })
+                .collect(Collectors.toList());
+    }
+
 
     @Override
     public AssignPlanResponseDto assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto) {
@@ -185,6 +203,33 @@ public class DoctorServiceImpl implements DoctorService {
         notificationService.createPatientNotification(assignPlanRequestDto.patientId(), description);
 
         return new AssignPlanResponseDto(planToAssign.getPlanName(),planToAssign.getDays());
+    }
+
+    @Override
+    public RequestDto acceptPlanRequest(RequestAcceptDto requestAcceptDto) {
+
+        Request request = requestDao.findByIdAndIsAcceptedFalse(requestAcceptDto.requestId())
+                .orElseThrow(() -> new EntityNotFoundException("Request not found with id: " + requestAcceptDto.requestId() + " or already accepted"));
+
+        Doctor doctor = doctorDao.findById(requestAcceptDto.doctorId())
+                .orElseThrow(() -> new EntityNotFoundException("Doctor not found with id: " + requestAcceptDto.doctorId()));
+
+        Patient patient = patientDao.findById(request.getPatient().getId())
+                .orElseThrow(() -> new EntityNotFoundException("Patient not found with id: " + request.getPatient().getId()));
+
+        patient.setDoctor(doctor);
+        request.setAccepted(true);
+        Patient savedPatient = patientDao.save(patient);
+        Request savedRequest = requestDao.save(request);
+
+
+        return RequestDto.builder()
+                .isAccepted(savedRequest.isAccepted())
+                .category(savedRequest.getCategory())
+                .requestDescription(savedRequest.getRequestDescription())
+                .id(savedRequest.getId())
+                .patientId(savedPatient.getId())
+                .build();
     }
 
 }

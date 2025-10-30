@@ -7,7 +7,7 @@ public record PatientSignUpRequestDto(
         @NotBlank(message = "first name is required")
         String fname,
 
-        @NotBlank(message = "last name is required")
+//        @NotBlank(message = "last name is required")
         String lname,
 
         @NotNull(message = "Age is required")
@@ -24,7 +24,7 @@ public record PatientSignUpRequestDto(
                 message = "Password must contain at least one uppercase letter, one number, and one special character"
         )
         String password,
-        @NotBlank(message="medicalHistory is required")
+//        @NotBlank(message="medicalHistory is required")
         String medicalHistory
 )
 

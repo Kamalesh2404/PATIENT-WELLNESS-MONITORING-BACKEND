@@ -10,6 +10,7 @@ import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.model.WellnessPlan;
 import com.cts.pwms_Backend.model.WellnessPlanAssign;
 import com.cts.pwms_Backend.model.WellnessPlanTask;
+import com.cts.pwms_Backend.service.WellnessPlanService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

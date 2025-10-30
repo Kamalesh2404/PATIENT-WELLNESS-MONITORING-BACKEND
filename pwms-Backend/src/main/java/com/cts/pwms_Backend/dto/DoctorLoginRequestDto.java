@@ -7,7 +7,6 @@ import lombok.Builder;
 @Builder
 public record DoctorLoginRequestDto(
 
-
         @NotNull(message = "mobile number is required")
         @Digits(integer = 10, fraction = 0, message = "Contact number must be 10 digits")
         Long mobile,

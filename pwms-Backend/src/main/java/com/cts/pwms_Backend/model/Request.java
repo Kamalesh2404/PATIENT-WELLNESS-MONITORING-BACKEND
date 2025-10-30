@@ -2,12 +2,14 @@ package com.cts.pwms_Backend.model;
 
 import com.cts.pwms_Backend.enums.Category;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
+@Builder
 public class Request extends Auditable {
 
     @Id
