@@ -20,5 +20,7 @@ public interface DoctorService {
 
     List<RequestDto> getPendingPlanRequests(Category category);
 
+    RequestDto acceptPlanRequest(RequestAcceptDto requestAcceptDto);
+
 
 }

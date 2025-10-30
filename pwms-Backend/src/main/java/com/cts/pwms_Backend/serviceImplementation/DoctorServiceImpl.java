@@ -204,4 +204,31 @@ public class DoctorServiceImpl implements DoctorService {
         return wellnessPlanService.assignWellnessPlan(planToAssign, patient);
     }
 
+    @Override
+    public RequestDto acceptPlanRequest(RequestAcceptDto requestAcceptDto) {
+
+        Request request = requestDao.findByIdAndIsAcceptedFalse(requestAcceptDto.requestId())
+                .orElseThrow(() -> new EntityNotFoundException("Request not found with id: " + requestAcceptDto.requestId() + " or already accepted"));
+
+        Doctor doctor = doctorDao.findById(requestAcceptDto.doctorId())
+                .orElseThrow(() -> new EntityNotFoundException("Doctor not found with id: " + requestAcceptDto.doctorId()));
+
+        Patient patient = patientDao.findById(request.getPatient().getId())
+                .orElseThrow(() -> new EntityNotFoundException("Patient not found with id: " + request.getPatient().getId()));
+
+        patient.setDoctor(doctor);
+        request.setAccepted(true);
+        Patient savedPatient = patientDao.save(patient);
+        Request savedRequest = requestDao.save(request);
+
+
+        return RequestDto.builder()
+                .isAccepted(savedRequest.isAccepted())
+                .category(savedRequest.getCategory())
+                .requestDescription(savedRequest.getRequestDescription())
+                .id(savedRequest.getId())
+                .patientId(savedPatient.getId())
+                .build();
+    }
+
 }

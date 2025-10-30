@@ -95,5 +95,14 @@ public class DoctorController {
         return ResponseEntity.ok(response);
     }
 
+    @PatchMapping("/plan-requests/accept")
+    public ResponseEntity<ApiResponse<RequestDto>> acceptPlanRequest(@RequestBody RequestAcceptDto requestAcceptDto) {
+
+        RequestDto acceptedRequest = doctorService.acceptPlanRequest(requestAcceptDto);
+        ApiResponse<RequestDto> response = new ApiResponse<>(true, "Plan request accepted successfully!", acceptedRequest);
+
+        return ResponseEntity.ok(response);
+    }
+
 
 }
