@@ -4,8 +4,10 @@ import com.cts.pwms_Backend.dto.ApiResponse;
 
 import com.cts.pwms_Backend.dto.*;
 
+import com.cts.pwms_Backend.enums.Category;
 import com.cts.pwms_Backend.service.DoctorService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,6 +26,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/v1/doctor")
@@ -37,9 +41,6 @@ public class DoctorController {
         PatientAdherenceResponseDto response = doctorService.calculateAdherence(patientId);
         return ResponseEntity.ok(response);
     }
-
-//    @Autowired
-//    private DoctorServiceImpl doctorService;
 
 
     @PostMapping("/createAndAssignPlan")
@@ -84,6 +85,14 @@ public class DoctorController {
     public ResponseEntity<DoctorDashboardResponseDto> getDashboard(@PathVariable int doctorId) {
         DoctorDashboardResponseDto dashboard = doctorService.getDoctorDashboardData(doctorId);
         return ResponseEntity.ok(dashboard);
+    }
+
+    @GetMapping("/plan-requests/{category}")
+    public ResponseEntity<ApiResponse<List<RequestDto>>> getPendingPlanRequests(@PathVariable Category category) {
+        List<RequestDto> requests = doctorService.getPendingPlanRequests(category);
+        ApiResponse<List<RequestDto>> response = new ApiResponse<>(true, "Pending plan requests fetched successfully!", requests);
+
+        return ResponseEntity.ok(response);
     }
 
 

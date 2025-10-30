@@ -5,6 +5,7 @@ import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
 import com.cts.pwms_Backend.dao.WellnessPlanDao;
 import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
+import com.cts.pwms_Backend.enums.Category;
 import com.cts.pwms_Backend.enums.ErrorConstant;
 
 import com.cts.pwms_Backend.dao.*;
@@ -55,7 +56,7 @@ public class DoctorServiceImpl implements DoctorService {
         doctor.setMobile(mobile);
         doctor = doctorDao.save(doctor);
 
-        return new DoctorSignUpResponseDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(),doctor.getDepartment(),doctor.getMobile());
+        return new DoctorSignUpResponseDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getDepartment(), doctor.getMobile());
     }
 
 
@@ -166,6 +167,23 @@ public class DoctorServiceImpl implements DoctorService {
         List<Request> matchingRequests = requestDao.findAll().stream().filter(req -> req.getCategory() == doctor.getDepartment()).collect(Collectors.toList());
 
         return DoctorDashboardResponseDto.builder().assignedPatients(assigned).unassignedPatients(unassigned).matchingRequests(matchingRequests).build();
+    }
+
+    @Override
+    public List<RequestDto> getPendingPlanRequests(Category category) {
+        List<Request> pendingRequests = requestDao.findByCategoryAndIsAcceptedFalse(category);
+        return pendingRequests.stream()
+                .map((request) -> {
+                    return RequestDto.builder()
+                            .category(request.getCategory())
+                            .requestDescription(request.getRequestDescription())
+                            .isAccepted(request.isAccepted())
+                            .patientId(request.getPatient().getId())
+                            .id(request.getId())
+                            .build();
+
+                })
+                .collect(Collectors.toList());
     }
 
 
