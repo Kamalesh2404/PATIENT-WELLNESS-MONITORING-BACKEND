@@ -10,11 +10,11 @@ public interface DoctorService {
 
     PatientAdherenceResponseDto calculateAdherence(int patientId);
 
-    WellnessPlanAssign createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto);
+    CreateAndAssignWellnessPlanResponseDto createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto);
 
     DoctorSignUpResponseDto editProfile(int id, Long mobile);
 
-    WellnessPlanAssign assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto);
+    AssignPlanResponseDto assignWellnessPlan(AssignPlanRequestDto assignPlanRequestDto);
 
     DoctorDashboardResponseDto getDoctorDashboardData(int doctorId);
 

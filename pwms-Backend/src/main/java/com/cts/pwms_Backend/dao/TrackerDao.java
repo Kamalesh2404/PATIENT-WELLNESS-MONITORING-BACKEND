@@ -4,8 +4,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
+
 @Repository
  public interface TrackerDao extends JpaRepository<Tracker, Integer> {
 
     List<Tracker> findByWellnessPlanAssign_Patient_Id(int patientId);
+
+    Optional<Tracker> findById(int trackerId);
 }

@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+
 @Service
 public class WellnessPlanServiceImpl implements WellnessPlanService {
 
@@ -36,6 +37,7 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
     private WellnessPlanAssignDao wellnessPlanAssignDao;
 
     public WellnessPlan createWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto){
+
         String planName = createAndAssignWellnessPlanRequestDto.planName();
         int days = createAndAssignWellnessPlanRequestDto.days();
         WellnessPlan newPlan = new WellnessPlan();
@@ -54,6 +56,8 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
                 wellnessPlanTaskDao.save(newTask);
             }
         }
+
+
         return createdNewPlan;
     }
 

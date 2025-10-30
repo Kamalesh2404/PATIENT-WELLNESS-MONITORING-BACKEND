@@ -1,4 +1,4 @@
 package com.cts.pwms_Backend.dto;
 
-public record AssignPlanResponseDto(int planId,int patientId) {
+public record AssignPlanResponseDto(String planName, int days) {
 }

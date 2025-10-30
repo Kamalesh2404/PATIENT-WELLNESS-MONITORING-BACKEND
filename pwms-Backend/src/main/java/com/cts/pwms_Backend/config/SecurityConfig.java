@@ -49,8 +49,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/patient/**").hasRole("PATIENT")
                         .requestMatchers("/api/v1/notifications/doctor/**").hasRole("DOCTOR")
                         .requestMatchers("/api/v1/notifications/patient/**").hasRole("PATIENT")
-                        .anyRequest()
-                        .authenticated()
+                        .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)

@@ -7,3 +7,4 @@ public record CreateAndAssignWellnessPlanRequestDto(
         int patientId)
 {
 }
+
