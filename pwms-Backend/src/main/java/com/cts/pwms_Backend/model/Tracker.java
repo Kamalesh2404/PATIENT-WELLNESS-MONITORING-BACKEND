@@ -1,14 +1,15 @@
 package com.cts.pwms_Backend.model;
 
 import com.cts.pwms_Backend.enums.TaskStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.mapping.ToOne;
-
-@Entity
 @Getter
 @Setter
+@Entity
 public class Tracker extends Auditable {
 
     @Id
@@ -24,7 +25,13 @@ public class Tracker extends Auditable {
 
     @ManyToOne
     @JoinColumn(name = "wellness_plan_assign_id")
+    @JsonIgnore
     private WellnessPlanAssign wellnessPlanAssign;
-  
+
+
+    public void setStatus(TaskStatus newStatus) {
+        this.taskStatus = newStatus;
+    }
+
 
 }

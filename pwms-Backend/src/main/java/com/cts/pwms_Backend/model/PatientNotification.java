@@ -1,5 +1,6 @@
 package com.cts.pwms_Backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,6 +21,7 @@ public class PatientNotification extends Auditable {
 
     @ManyToOne
     @JoinColumn(name="patient_id", nullable=false)
+    @JsonIgnore
     private Patient patient;
 
     private LocalDateTime timestamp;
