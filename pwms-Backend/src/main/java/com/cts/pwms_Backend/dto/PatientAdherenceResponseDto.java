@@ -5,7 +5,8 @@ import lombok.Builder;
 @Builder
 public record PatientAdherenceResponseDto(
         float adherencePercent,
-        int numberOfDaysCompleted,
+        long numberOfDaysCompleted,
         int totalNumberOfDays,
-        String[][] trackerArray
+        String[][] trackerArray,
+        WellnessPlanDto assignedPlan
 ) {}

@@ -6,6 +6,6 @@ public record WellnessPlanDto(
         int id,
         String planName,
         int days,
-        List<TaskDto> taskDtoList
+        String[][] tasks
 ) {
 }

@@ -1,5 +1,6 @@
 package com.cts.pwms_Backend.service;
 
+import com.cts.pwms_Backend.dto.NotificationDto;
 import com.cts.pwms_Backend.model.DoctorNotification;
 import com.cts.pwms_Backend.model.PatientNotification;
 
@@ -15,7 +16,7 @@ public interface NotificationService {
 
     void markPatientNotificationAsSeen(int notificationId);
 
-    List<DoctorNotification> fetchDoctorNotifications(int doctorId);
+    List<NotificationDto> fetchDoctorNotifications(int doctorId);
 
-    List<PatientNotification> fetchPatientNotifications(int patientId);
+    List<NotificationDto> fetchPatientNotifications(int patientId);
 }

@@ -87,6 +87,7 @@ public class PatientServiceImpl implements PatientService {
                 .isAccepted(savedRequest.isAccepted())
                 .requestDescription(savedRequest.getRequestDescription())
                 .category(savedRequest.getCategory())
+                .id(savedRequest.getId())
                 .build();
     }
 }

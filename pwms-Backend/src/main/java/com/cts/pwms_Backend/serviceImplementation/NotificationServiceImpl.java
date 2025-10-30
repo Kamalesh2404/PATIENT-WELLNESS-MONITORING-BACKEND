@@ -4,6 +4,8 @@ import com.cts.pwms_Backend.dao.DoctorDao;
 import com.cts.pwms_Backend.dao.DoctorNotificationDao;
 import com.cts.pwms_Backend.dao.PatientDao;
 import com.cts.pwms_Backend.dao.PatientNotificationDao;
+import com.cts.pwms_Backend.dto.NotificationDto;
+import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.DoctorNotification;
 import com.cts.pwms_Backend.model.PatientNotification;
 import com.cts.pwms_Backend.service.NotificationService;
@@ -52,25 +54,49 @@ public class NotificationServiceImpl implements NotificationService {
 
     @Override
     public void markDoctorNotificationAsSeen(int notificationId) {
-        DoctorNotification notification = doctorNotificationDao.findById(notificationId).orElseThrow();
+        DoctorNotification notification = doctorNotificationDao.findById(notificationId).orElseThrow(
+                () -> new EntityNotFoundException("Notification not found with ID: " + notificationId)
+        );
         notification.setSeen(true);
         doctorNotificationDao.save(notification);
     }
 
     @Override
     public void markPatientNotificationAsSeen(int notificationId) {
-        PatientNotification notification = patientNotificationDao.findById(notificationId).orElseThrow();
+        PatientNotification notification = patientNotificationDao.findById(notificationId).orElseThrow(
+                () -> new EntityNotFoundException("Notification not found with ID: " + notificationId)
+        );
         notification.setSeen(true);
         patientNotificationDao.save(notification);
     }
 
     @Override
-    public List<DoctorNotification> fetchDoctorNotifications(int doctorId) {
-        return doctorNotificationDao.findByDoctorIdOrderByTimestampDesc(doctorId);
+    public List<NotificationDto> fetchDoctorNotifications(int doctorId) {
+        List<NotificationDto> doctorNotifications = doctorNotificationDao.findByDoctorIdOrderByTimestampDesc(doctorId).stream().map((notification)->{
+            return NotificationDto.builder()
+                    .id(notification.getId())
+                    .isSeen(notification.isSeen())
+                    .userId(notification.getDoctor().getId())
+                    .description(notification.getDescription())
+                    .timeStamp(notification.getTimestamp())
+                    .build();
+        }).toList();
+
+        return doctorNotifications;
     }
 
     @Override
-    public List<PatientNotification> fetchPatientNotifications(int patientId) {
-        return patientNotificationDao.findByPatientIdOrderByTimestampDesc(patientId);
+    public List<NotificationDto> fetchPatientNotifications(int patientId) {
+        List<NotificationDto> patientNotifications = patientNotificationDao.findByPatientIdOrderByTimestampDesc(patientId).stream().map((notification)->{
+            return NotificationDto.builder()
+                    .id(notification.getId())
+                    .isSeen(notification.isSeen())
+                    .userId(notification.getPatient().getId())
+                    .description(notification.getDescription())
+                    .timeStamp(notification.getTimestamp())
+                    .build();
+        }).toList();
+
+        return patientNotifications;
     }
 }

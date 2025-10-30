@@ -38,9 +38,10 @@ public class DoctorController {
     private final DoctorService doctorService;
 
     @GetMapping("/adherence/{patientId}")
-    public ResponseEntity<PatientAdherenceResponseDto> overallAdherenceCalculator(@PathVariable int patientId) {
-        PatientAdherenceResponseDto response = doctorService.calculateAdherence(patientId);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<ApiResponse<PatientAdherenceResponseDto>> overallAdherenceCalculator(@PathVariable int patientId) {
+        PatientAdherenceResponseDto adherenceData = doctorService.calculateAdherence(patientId);
+        ApiResponse<PatientAdherenceResponseDto> response = new ApiResponse<>(true, "Data fetched successfully", adherenceData);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
 
@@ -85,9 +86,12 @@ public class DoctorController {
 
 
     @GetMapping("/dashboard/{doctorId}")
-    public ResponseEntity<DoctorDashboardResponseDto> getDashboard(@PathVariable int doctorId) {
+    public ResponseEntity<ApiResponse<DoctorDashboardResponseDto>> getDashboard(@PathVariable int doctorId) {
         DoctorDashboardResponseDto dashboard = doctorService.getDoctorDashboardData(doctorId);
-        return ResponseEntity.ok(dashboard);
+        ApiResponse<DoctorDashboardResponseDto> response = new ApiResponse<>(true,
+                "Data fetched successfully",
+                dashboard);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @GetMapping("/plan-requests/{category}")

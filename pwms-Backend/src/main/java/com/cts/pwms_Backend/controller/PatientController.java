@@ -24,7 +24,6 @@ public class PatientController {
     @PutMapping("/profile/edit")
     private PatientDto editProfile(@RequestBody PatientEditProfileRequestDto requestDto){
         return patientService.editProfile(requestDto.id(),requestDto.medicalHistory());
-
     }
 
     @PostMapping("/request-plan")

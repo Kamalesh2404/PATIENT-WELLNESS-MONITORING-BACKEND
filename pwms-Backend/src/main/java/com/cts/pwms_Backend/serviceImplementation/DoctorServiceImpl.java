@@ -22,6 +22,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Optional;
@@ -87,59 +89,52 @@ public class DoctorServiceImpl implements DoctorService {
             throw new EntityNotFoundException("No wellness plan assigned to this patient");
         }
 
-        WellnessPlan assignedPlan = assignments.get(assignments.size() - 1).getWellnessPlan();
-        int totalDays = assignedPlan.getDays();
-        int daysCompleted = 0;
+        WellnessPlanAssign assign = assignments.get(assignments.size() - 1);
+        String[][] trackerArray = wellnessPlanService.get2DArrayTaskStatusById(assign.getId());
+        WellnessPlanDto plan = wellnessPlanService.get2DArrayWellnessPlanById(assign.getWellnessPlan().getId());
+        int totalDays = assign.getWellnessPlan().getDays();
+        LocalDate today = LocalDate.now();
+        long completedDays = ChronoUnit.DAYS.between(assign.getAssignedDate(), today);
+        float totalCompletedTasks = 0.0f;
+        float totalTasksDue = 0.0f;
 
-        List<WellnessPlanTask> allTasks = assignedPlan.getWellnessPlanTasks(); // ✅ Get tasks from the plan
+        for (String[] dayEntry : trackerArray) {
+            int dayNumber;
+            try {
+                dayNumber = Integer.parseInt(dayEntry[0]);
+            } catch (NumberFormatException e) {
+                System.err.println("Invalid day number format in tracker array.");
+                continue;
+            }
+            if (dayNumber <= completedDays) {
+                for (int i = 1; i < dayEntry.length; i++) {
+                    totalTasksDue++;
+                    String status = dayEntry[i];
 
-        int completed = 0;
-        int notCompleted = 0;
-        int notStarted = 0;
-
-        Map<Integer, List<WellnessPlanTask>> tasksByDay = allTasks.stream().collect(Collectors.groupingBy(WellnessPlanTask::getDayNumber));
-
-        String[][] trackerArray = new String[tasksByDay.size()][];
-        int dayIndex = 0;
-
-        for (Map.Entry<Integer, List<WellnessPlanTask>> entry : tasksByDay.entrySet()) {
-            int dayNumber = entry.getKey();
-            List<WellnessPlanTask> dayTasks = entry.getValue();
-
-            trackerArray[dayIndex] = new String[dayTasks.size() + 1];
-            trackerArray[dayIndex][0] = String.valueOf(dayNumber);
-
-            boolean allCompleted = true;
-
-            for (int j = 0; j < dayTasks.size(); j++) {
-                List<Tracker> trackers = dayTasks.get(j).getTrackers();
-                TaskStatus status = trackers.get(0).getTaskStatus(); // assuming one tracker per task per day
-                trackerArray[dayIndex][j + 1] = status.name();
-
-                switch (status) {
-                    case Completed -> completed++;
-                    case Not_Completed -> {
-                        notCompleted++;
-                        allCompleted = false;
-                    }
-                    case Not_Started -> {
-                        notStarted++;
-                        allCompleted = false;
+                    if ("COMPLETED".equalsIgnoreCase(status)) {
+                        totalCompletedTasks++;
                     }
                 }
+            } else {
+                break;
             }
-
-            if (allCompleted) {
-                daysCompleted++;
-            }
-
-            dayIndex++;
         }
 
-        int startedTasks = completed + notCompleted;
-        float adherence = startedTasks == 0 ? 0f : ((float) completed / startedTasks) * 100;
+        float adherence;
+        if (totalTasksDue == 0) {
+            adherence = 0.0f;
+        } else {
+            adherence = (totalCompletedTasks / totalTasksDue) * 100.0f;
+        }
 
-        return PatientAdherenceResponseDto.builder().adherencePercent(adherence).numberOfDaysCompleted(daysCompleted).totalNumberOfDays(totalDays).trackerArray(trackerArray).build();
+
+        return PatientAdherenceResponseDto.builder()
+                .adherencePercent(adherence)
+                .numberOfDaysCompleted(completedDays)
+                .totalNumberOfDays(totalDays)
+                .trackerArray(trackerArray)
+                .assignedPlan(plan)
+                .build();
     }
 
 
@@ -150,9 +145,7 @@ public class DoctorServiceImpl implements DoctorService {
     @Override
     public DoctorDashboardResponseDto getDoctorDashboardData(int doctorId) {
         Doctor doctor = doctorDao.findById(doctorId).orElseThrow(() -> new EntityNotFoundException("Doctor not found"));
-
         List<Patient> allPatients = patientDao.findByDoctorId(doctorId);
-
         List<Patient> assigned = new ArrayList<>();
         List<Patient> unassigned = new ArrayList<>();
 
@@ -164,10 +157,30 @@ public class DoctorServiceImpl implements DoctorService {
                 unassigned.add(patient);
             }
         }
+        List<PatientDto> assignedPDto = assigned.stream()
+                .map((patient)->{
+                    return PatientDto.builder()
+                            .age(patient.getAge())
+                            .fname(patient.getFname())
+                            .lname(patient.getLname())
+                            .medicalHistory(patient.getMedicalHistory())
+                            .id(patient.getId())
+                            .mobile(patient.getMobile())
+                            .build();
+                }).toList();
 
-        List<Request> matchingRequests = requestDao.findAll().stream().filter(req -> req.getCategory() == doctor.getDepartment()).collect(Collectors.toList());
-
-        return DoctorDashboardResponseDto.builder().assignedPatients(assigned).unassignedPatients(unassigned).matchingRequests(matchingRequests).build();
+        List<PatientDto> unassignedPDto = unassigned.stream()
+                .map((patient)->{
+                    return PatientDto.builder()
+                            .age(patient.getAge())
+                            .fname(patient.getFname())
+                            .lname(patient.getLname())
+                            .medicalHistory(patient.getMedicalHistory())
+                            .id(patient.getId())
+                            .mobile(patient.getMobile())
+                            .build();
+                }).toList();
+        return DoctorDashboardResponseDto.builder().assignedPatients(assignedPDto).unassignedPatients(unassignedPDto).build();
     }
 
     @Override
