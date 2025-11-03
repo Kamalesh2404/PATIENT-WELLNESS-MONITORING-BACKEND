@@ -16,7 +16,6 @@ public class WellnessPlanAssign extends Auditable {
 
     @ManyToOne
     @JoinColumn(name = "patient_id")
-    @JsonIgnore
     private Patient patient;
 
     @ManyToOne

@@ -22,7 +22,6 @@ public class WellnessPlanTask extends Auditable {
 
     @ManyToOne
     @JoinColumn(name = "wellness_plan_id")
-    @JsonIgnore
     private WellnessPlan wellnessPlan;
 
     @OneToMany(mappedBy = "wellnessPlanTask", cascade = CascadeType.ALL)

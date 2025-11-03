@@ -34,7 +34,6 @@ public class Patient extends Auditable {
     private List<Request> requests;
 
     @OneToMany(mappedBy="patient",cascade=CascadeType.ALL)
-    @JsonIgnore
     private List<PatientNotification> patientNotifications;
 
     @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
