@@ -25,7 +25,6 @@ public class Tracker extends Auditable {
 
     @ManyToOne
     @JoinColumn(name = "wellness_plan_assign_id")
-    @JsonIgnore
     private WellnessPlanAssign wellnessPlanAssign;
 
 

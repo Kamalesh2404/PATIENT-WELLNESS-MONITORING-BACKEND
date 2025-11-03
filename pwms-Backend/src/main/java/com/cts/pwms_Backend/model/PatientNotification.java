@@ -21,7 +21,6 @@ public class PatientNotification extends Auditable {
 
     @ManyToOne
     @JoinColumn(name="patient_id", nullable=false)
-    @JsonIgnore
     private Patient patient;
 
     private LocalDateTime timestamp;
