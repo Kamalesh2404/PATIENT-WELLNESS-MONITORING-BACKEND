@@ -28,6 +28,5 @@ public class WellnessPlan extends Auditable {
     private List<WellnessPlanTask> wellnessPlanTasks;
 
     @OneToMany(mappedBy = "wellnessPlan")
-    @JsonIgnore
     private List<WellnessPlanAssign> wellnessPlanAssigns;
 }
