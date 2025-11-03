@@ -61,7 +61,7 @@ public class AuthController {
 
 
     //   Patient-Login
-    @PostMapping("/Login-patient")
+    @PostMapping("/login-patient")
     public ResponseEntity<ApiResponse<PatientLoginResponseDto>> loginPatient(@Valid @RequestBody PatientLoginRequestDto patientLoginRequestDto) {
 
         PatientLoginResponseDto patientLoginResponseDto = authService.loginPatient(patientLoginRequestDto);

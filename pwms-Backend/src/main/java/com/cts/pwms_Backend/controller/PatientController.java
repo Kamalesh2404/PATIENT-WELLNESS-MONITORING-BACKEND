@@ -26,6 +26,8 @@ public class PatientController {
         return patientService.editProfile(requestDto.id(),requestDto.medicalHistory());
     }
 
+
+
     @PostMapping("/request-plan")
     public ResponseEntity<ApiResponse<RequestDto>> createPlanRequest(
             @RequestBody CreateRequestDto requestDto) {

@@ -3,6 +3,7 @@ package com.cts.pwms_Backend.serviceImplementation;
 import com.cts.pwms_Backend.dao.*;
 import com.cts.pwms_Backend.dto.*;
 
+import com.cts.pwms_Backend.enums.TaskStatus;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.projection.DoctorSummary;
@@ -12,6 +13,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.print.Doc;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
@@ -20,6 +24,9 @@ public class PatientServiceImpl implements PatientService {
 
     @Autowired
     private PatientDao patientDao;
+
+    @Autowired
+    private TrackerDao trackerDao;
 
     @Autowired
     private DoctorDao doctorDao;
@@ -58,19 +65,60 @@ public class PatientServiceImpl implements PatientService {
 
     public PatientDashboardDto getPatientDashboardDetails(int id) {
 
+        Patient patient = patientDao.findById(id).orElseThrow(() -> new EntityNotFoundException("No patient founf with this ID " + id));
         WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id);
-
-
         Doctor doctor = wellnessPlanAssign.getDoctor();
         DoctorDto doctorDto = new DoctorDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getMobile());
 
+        // This part is good
+        if (doctorDto.id() == 0) {
+            return new PatientDashboardDto(null, null, null);
+        }
+        if (wellnessPlanAssign == null) {
+            return new PatientDashboardDto(doctorDto, null, null);
+        }
+
         WellnessPlan wellnessPlan = wellnessPlanAssign.getWellnessPlan();
-        WellnessPlanDto wellnessPlanDto= wellnessPlanService.get2DArrayWellnessPlanById(wellnessPlan.getId());
-        List<TaskDto> taskDtos = wellnessPlanTaskDao.findByWellnessPlanId(wellnessPlan.getId());
-        //WellnessPlanDto wellnessPlanDto = new WellnessPlanDto(wellnessPlan.getId(), wellnessPlan.getPlanName(), wellnessPlan.getDays(), taskDtos);
-        return new PatientDashboardDto(doctorDto, wellnessPlanDto);
+        WellnessPlanDto wellnessPlanDto = wellnessPlanService.get2DArrayWellnessPlanById(wellnessPlan.getId());
 
 
+        LocalDate date = wellnessPlanAssign.getAssignedDate();
+        LocalDate today = LocalDate.now();
+        long daysPassed = ChronoUnit.DAYS.between(date, today);
+        long currentDayNumber = daysPassed + 1;
+
+
+        List<WellnessPlanTask> tasksForToday = wellnessPlanTaskDao.findByWellnessPlanIdAndDayNumber(wellnessPlan.getId(), currentDayNumber);
+
+
+        List<TrackerDTO> trackerDTOList = new ArrayList<>();
+
+
+        for (WellnessPlanTask task : tasksForToday) {
+
+
+            Tracker tracker = trackerDao.findByWellnessPlanTaskId(task.getId());
+
+            TaskStatus taskStatus;
+
+
+            if (tracker == null) {
+
+                taskStatus = TaskStatus.Not_Started;
+            } else {
+                taskStatus = tracker.getTaskStatus();
+            }
+
+            TrackerDTO trackerDto = new TrackerDTO(
+                    task.getId(),
+                    task.getTaskName(),
+                    task.getTaskNumber(),
+                    taskStatus
+            );
+            trackerDTOList.add(trackerDto);
+        }
+
+        return new PatientDashboardDto(doctorDto, wellnessPlanDto, trackerDTOList);
     }
 
 

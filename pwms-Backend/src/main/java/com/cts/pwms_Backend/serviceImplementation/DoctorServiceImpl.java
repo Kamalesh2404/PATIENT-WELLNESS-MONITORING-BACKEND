@@ -24,11 +24,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
-import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
@@ -243,6 +240,34 @@ public class DoctorServiceImpl implements DoctorService {
                 .id(savedRequest.getId())
                 .patientId(savedPatient.getId())
                 .build();
+    }
+
+    @Override
+    public PatientDocDto getPatientById(int id) {
+        Patient patient = patientDao.findById(id).orElseThrow(()-> new EntityNotFoundException("Patient not found with id: " + id));
+        WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id);
+        LocalDate assignedDate = wellnessPlanAssign.getAssignedDate();
+        PatientDto patientDto = PatientDto.builder()
+                .id(patient.getId())
+                .fname(patient.getFname())
+                .lname(patient.getLname())
+                .age(patient.getAge())
+                .mobile(patient.getMobile())
+                .medicalHistory(patient.getMedicalHistory()).build();
+        return new PatientDocDto(patientDto,assignedDate);
+
+    }
+
+    public List<WellnessPlanResponse> getAllPlan() {
+        List<WellnessPlanResponse> wellnessPlans = wellnessPlanDao.findAll().stream().map((plan) -> {
+                    return WellnessPlanResponse.builder()
+                            .id(plan.getId())
+                            .name(plan.getPlanName())
+                            .days(plan.getDays())
+                            .build();
+                }
+        ).toList();
+        return wellnessPlans;
     }
 
 }

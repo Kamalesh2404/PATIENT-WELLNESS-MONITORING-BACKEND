@@ -8,6 +8,7 @@ import com.cts.pwms_Backend.enums.Category;
 import com.cts.pwms_Backend.service.DoctorService;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import lombok.RequiredArgsConstructor;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -57,7 +58,7 @@ public class DoctorController {
     }
 
 
-    @PutMapping("{id}/edit-profile")
+    @PatchMapping("{id}/edit-profile")
     public ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> editProfile(@PathVariable int id, @RequestBody DoctorEditProfileRequestDto doctorEditProfileRequestDto) {
         DoctorSignUpResponseDto doctorSignUpResponseDto = doctorService.editProfile(id, doctorEditProfileRequestDto.mobile());
         ApiResponse<DoctorSignUpResponseDto> response = new ApiResponse<>(true, "Profile Edited", doctorSignUpResponseDto);
@@ -102,6 +103,14 @@ public class DoctorController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("patient-details/{id}")
+    public ResponseEntity<ApiResponse<PatientDocDto>> getPatientById(@PathVariable int id){
+        PatientDocDto patientDto = doctorService.getPatientById(id);
+        ApiResponse<PatientDocDto> response = new ApiResponse<>(true,"Patient detailed fetched successfully",patientDto);
+        return ResponseEntity.ok(response);
+    }
+
+
 
     @PatchMapping("/plan-requests/accept")
     public ResponseEntity<ApiResponse<RequestDto>> acceptPlanRequest(@RequestBody RequestAcceptDto requestAcceptDto) {
@@ -109,6 +118,13 @@ public class DoctorController {
         RequestDto acceptedRequest = doctorService.acceptPlanRequest(requestAcceptDto);
         ApiResponse<RequestDto> response = new ApiResponse<>(true, "Plan request accepted successfully!", acceptedRequest);
 
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/wellness-plans")
+    public ResponseEntity<ApiResponse<List<WellnessPlanResponse>>> getAllPlan(){
+        List<WellnessPlanResponse> wellnessPlanResponse = doctorService.getAllPlan();
+        ApiResponse<List<WellnessPlanResponse>> response = new ApiResponse<>(true,"Wellnessplans are fetched successfully",wellnessPlanResponse);
         return ResponseEntity.ok(response);
     }
 

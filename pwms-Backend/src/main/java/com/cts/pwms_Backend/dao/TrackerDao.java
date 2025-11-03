@@ -12,4 +12,6 @@ import java.util.Optional;
     List<Tracker> findByWellnessPlanAssign_Patient_Id(int patientId);
 
     Optional<Tracker> findById(int trackerId);
+
+    Tracker findByWellnessPlanTaskId(Integer id);
 }

@@ -9,5 +9,7 @@ import java.util.List;
 @Repository
 public interface WellnessPlanTaskDao extends JpaRepository<WellnessPlanTask, Integer> {
     List<TaskDto> findByWellnessPlanId(int id);
+
+    List<WellnessPlanTask> findByWellnessPlanIdAndDayNumber(Integer id, long currentDayNumber);
 //    List<WellnessPlanTask> findByWellnessPlanDayId(int dayId);
 }

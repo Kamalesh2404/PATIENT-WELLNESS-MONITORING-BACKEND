@@ -23,4 +23,7 @@ public interface DoctorService {
     RequestDto acceptPlanRequest(RequestAcceptDto requestAcceptDto);
 
 
+    PatientDocDto getPatientById(int id);
+
+    List<WellnessPlanResponse> getAllPlan();
 }
