@@ -11,4 +11,5 @@ public interface PatientService {
     PatientDto editProfile(int id, String s);
     PatientDashboardDto getPatientDashboardDetails(int id);
     RequestDto createPlanRequest(CreateRequestDto requestDto);
+    RequestDto getUnacceptedRequests(int id);
 }

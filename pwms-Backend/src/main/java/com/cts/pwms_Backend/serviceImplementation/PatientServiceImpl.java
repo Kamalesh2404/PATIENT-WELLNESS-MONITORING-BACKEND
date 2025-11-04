@@ -62,48 +62,56 @@ public class PatientServiceImpl implements PatientService {
 
 
     }
+    public RequestDto getUnacceptedRequests(int id){
+        List<Request> requests = requestDao.findByPatientId(id);
+        if (requests.isEmpty()){
+            throw new EntityNotFoundException("No pending requests found for the patient");
+        }
+        return RequestDto.builder()
+                .patientId(requests.getFirst().getPatient().getId())
+                .id(requests.getFirst().getId())
+                .requestDescription(requests.getFirst().getRequestDescription())
+                .category(requests.getFirst().getCategory())
+                .isAccepted(requests.getFirst().isAccepted())
+                .build();
+    }
 
     public PatientDashboardDto getPatientDashboardDetails(int id) {
-
-        Patient patient = patientDao.findById(id).orElseThrow(() -> new EntityNotFoundException("No patient founf with this ID " + id));
-        WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id);
-        Doctor doctor = wellnessPlanAssign.getDoctor();
-        DoctorDto doctorDto = new DoctorDto(doctor.getId(), doctor.getFname(), doctor.getLname(), doctor.getTotalExperience(), doctor.getMobile());
-
-        // This part is good
-        if (doctorDto.id() == 0) {
+        Patient patient = patientDao.findById(id).orElseThrow(()->new EntityNotFoundException("Patient not found with provided ID"));
+        Doctor doctor = patient.getDoctor();
+        if (doctor == null){
             return new PatientDashboardDto(null, null, null);
         }
+        DoctorDto doctorDto = DoctorDto.builder()
+                .fname(doctor.getFname())
+                .lname(doctor.getLname())
+                .id(doctor.getId())
+                .mobile(doctor.getMobile())
+                .totalExperience(doctor.getTotalExperience())
+                .build();
+        WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id);
         if (wellnessPlanAssign == null) {
             return new PatientDashboardDto(doctorDto, null, null);
         }
-
         WellnessPlan wellnessPlan = wellnessPlanAssign.getWellnessPlan();
+        if (wellnessPlan == null) {
+            return new PatientDashboardDto(doctorDto, null, null);
+        }
         WellnessPlanDto wellnessPlanDto = wellnessPlanService.get2DArrayWellnessPlanById(wellnessPlan.getId());
-
 
         LocalDate date = wellnessPlanAssign.getAssignedDate();
         LocalDate today = LocalDate.now();
         long daysPassed = ChronoUnit.DAYS.between(date, today);
         long currentDayNumber = daysPassed + 1;
 
-
         List<WellnessPlanTask> tasksForToday = wellnessPlanTaskDao.findByWellnessPlanIdAndDayNumber(wellnessPlan.getId(), currentDayNumber);
-
-
         List<TrackerDTO> trackerDTOList = new ArrayList<>();
 
-
         for (WellnessPlanTask task : tasksForToday) {
-
-
             Tracker tracker = trackerDao.findByWellnessPlanTaskId(task.getId());
-
             TaskStatus taskStatus;
 
-
             if (tracker == null) {
-
                 taskStatus = TaskStatus.Not_Started;
             } else {
                 taskStatus = tracker.getTaskStatus();
@@ -118,9 +126,9 @@ public class PatientServiceImpl implements PatientService {
             trackerDTOList.add(trackerDto);
         }
 
+        // Return the full DTO
         return new PatientDashboardDto(doctorDto, wellnessPlanDto, trackerDTOList);
     }
-
 
     @Override
     public RequestDto createPlanRequest(CreateRequestDto requestDto) {

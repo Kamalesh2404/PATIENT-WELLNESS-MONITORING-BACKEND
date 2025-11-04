@@ -18,12 +18,24 @@ public class PatientController {
     private PatientService patientService;
 
     @GetMapping("{id}/dashboard")
-    private PatientDashboardDto getPatientDashboardDetails(@PathVariable int id){
-        return patientService.getPatientDashboardDetails(id);
+    private ResponseEntity<ApiResponse<PatientDashboardDto>> getPatientDashboardDetails(@PathVariable int id){
+        PatientDashboardDto patientData = patientService.getPatientDashboardDetails(id);
+        ApiResponse<PatientDashboardDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
+
+    @GetMapping("/getUnacceptedRequests/{id}")
+    private ResponseEntity<ApiResponse<RequestDto>> getUnacceptedRequests(@PathVariable int id){
+        RequestDto patientData = patientService.getUnacceptedRequests(id);
+        ApiResponse<RequestDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
     @PutMapping("/profile/edit")
-    private PatientDto editProfile(@RequestBody PatientEditProfileRequestDto requestDto){
-        return patientService.editProfile(requestDto.id(),requestDto.medicalHistory());
+    private ResponseEntity<ApiResponse<PatientDto>> editProfile(@RequestBody PatientEditProfileRequestDto requestDto){
+        PatientDto patientData = patientService.editProfile(requestDto.id(),requestDto.medicalHistory());
+        ApiResponse<PatientDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
 
