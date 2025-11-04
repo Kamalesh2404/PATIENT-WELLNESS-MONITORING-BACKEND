@@ -35,9 +35,10 @@ public class TrackerServiceImpl implements TrackerService {
         }
 
         Tracker tracker = trackerOpt.get();
-
+        System.out.println(newStatus);
         tracker.setStatus(newStatus);
-        trackerDao.save(tracker);
+        Tracker updated = trackerDao.save(tracker);
+        System.out.println(updated.getTaskStatus());
 
 
 

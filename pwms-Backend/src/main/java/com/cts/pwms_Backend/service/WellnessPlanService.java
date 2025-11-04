@@ -8,7 +8,7 @@ import com.cts.pwms_Backend.model.WellnessPlanAssign;
 
 public interface WellnessPlanService {
     WellnessPlanAssign assignWellnessPlan(WellnessPlan wellnessPlanToAssign, Patient patient);
-    WellnessPlan createWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto);
+    WellnessPlan createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto);
     WellnessPlanDto get2DArrayWellnessPlanById(int wellnessPlanId);
     String[][] get2DArrayTaskStatusById(int assignId);
 }

@@ -1,9 +1,6 @@
 package com.cts.pwms_Backend.serviceImplementation;
 
-import com.cts.pwms_Backend.dao.PatientDao;
-import com.cts.pwms_Backend.dao.WellnessPlanAssignDao;
-import com.cts.pwms_Backend.dao.WellnessPlanDao;
-import com.cts.pwms_Backend.dao.WellnessPlanTaskDao;
+import com.cts.pwms_Backend.dao.*;
 import com.cts.pwms_Backend.dto.AssignPlanRequestDto;
 import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
 import com.cts.pwms_Backend.dto.WellnessPlanDto;
@@ -30,6 +27,9 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
     private WellnessPlanTaskDao wellnessPlanTaskDao;
 
     @Autowired
+    private TrackerDao trackerDao;
+
+    @Autowired
     private WellnessPlanDao wellnessPlanDao;
     @Autowired
     private PatientDao patientDao;
@@ -37,47 +37,68 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
     @Autowired
     private WellnessPlanAssignDao wellnessPlanAssignDao;
 
-    public WellnessPlan createWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto){
-
+    @Override
+    public WellnessPlan createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto){
+        Patient patient = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId()).orElseThrow(()-> new EntityNotFoundException("Patient not found with the given ID"));
+        Doctor doctor = patient.getDoctor();
         String planName = createAndAssignWellnessPlanRequestDto.planName();
         int days = createAndAssignWellnessPlanRequestDto.days();
         WellnessPlan newPlan = new WellnessPlan();
         newPlan.setPlanName(planName);
         newPlan.setDays(days);
         WellnessPlan createdNewPlan = wellnessPlanDao.save(newPlan);
+
+        WellnessPlanAssign assign = new WellnessPlanAssign();
+        assign.setWellnessPlan(createdNewPlan);
+        assign.setAssignedDate(LocalDate.now());
+        assign.setPatient(patient);
+        assign.setDoctor(doctor);
+        WellnessPlanAssign assigned = wellnessPlanAssignDao.save(assign);
+
         String[][] tasks = createAndAssignWellnessPlanRequestDto.tasks();
-        for (int day = 0; day< tasks.length; day++){
-            int dayNumber = day+1;
-            for (int task = 1; task < tasks[day].length; task++){
+
+        for (int day = 0; day < tasks.length; day++) {
+            int dayNumber = day + 1;
+            for (int task = 0; task < tasks[day].length; task++) {
+                int taskNumber = task + 1;
+
                 WellnessPlanTask newTask = new WellnessPlanTask();
                 newTask.setWellnessPlan(createdNewPlan);
                 newTask.setTaskName(tasks[day][task]);
-                newTask.setTaskNumber(task);
+                newTask.setTaskNumber(taskNumber);
                 newTask.setDayNumber(dayNumber);
-                wellnessPlanTaskDao.save(newTask);
+
+                WellnessPlanTask saved = wellnessPlanTaskDao.save(newTask);
+
+                Tracker newTracker = new Tracker();
+                newTracker.setTaskStatus(TaskStatus.Not_Started);
+                newTracker.setWellnessPlanAssign(assigned);
+                newTracker.setWellnessPlanTask(saved);
+                trackerDao.save(newTracker);
+
             }
         }
-
 
         return createdNewPlan;
     }
 
 
+    @Override
     public WellnessPlanAssign assignWellnessPlan(WellnessPlan wellnessPlanToAssign, Patient patient){
         WellnessPlanAssign wellnessPlanAssignRecord = new WellnessPlanAssign();
         wellnessPlanAssignRecord.setAssignedDate(LocalDate.now());
         wellnessPlanAssignRecord.setWellnessPlan(wellnessPlanToAssign);
         wellnessPlanAssignRecord.setPatient(patient);
-        return wellnessPlanAssignDao.save(wellnessPlanAssignRecord);
-
-
-
-
-
-
-
-
-
+        WellnessPlanAssign assign =wellnessPlanAssignDao.save(wellnessPlanAssignRecord);
+        List<WellnessPlanTask> tasks = wellnessPlanToAssign.getWellnessPlanTasks();
+        for (WellnessPlanTask task:tasks){
+            Tracker newTracker = new Tracker();
+            newTracker.setTaskStatus(TaskStatus.Not_Started);
+            newTracker.setWellnessPlanAssign(assign);
+            newTracker.setWellnessPlanTask(task);
+            trackerDao.save(newTracker);
+        }
+        return assign;
     };
 
     @Transactional

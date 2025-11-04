@@ -8,6 +8,7 @@ import java.util.Optional;
 
 @Repository
  public interface TrackerDao extends JpaRepository<Tracker, Integer> {
+    Tracker findByWellnessPlanAssignIdAndWellnessPlanTaskId(int assignId, int taskId);
 
     List<Tracker> findByWellnessPlanAssign_Patient_Id(int patientId);
 

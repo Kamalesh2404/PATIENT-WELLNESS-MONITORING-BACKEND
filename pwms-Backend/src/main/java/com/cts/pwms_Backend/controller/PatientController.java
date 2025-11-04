@@ -33,7 +33,7 @@ public class PatientController {
 
     @PutMapping("/profile/edit")
     private ResponseEntity<ApiResponse<PatientDto>> editProfile(@RequestBody PatientEditProfileRequestDto requestDto){
-        PatientDto patientData = patientService.editProfile(requestDto.id(),requestDto.medicalHistory());
+        PatientDto patientData = patientService.editProfile(requestDto.id(),requestDto.medicalHistory(), requestDto.mobile());
         ApiResponse<PatientDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }

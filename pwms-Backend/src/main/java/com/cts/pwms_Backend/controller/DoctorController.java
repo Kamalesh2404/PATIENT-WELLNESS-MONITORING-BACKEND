@@ -34,7 +34,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/doctor")
 @RequiredArgsConstructor
-public class DoctorController {
+public class
+DoctorController {
 
     private final DoctorService doctorService;
 
@@ -49,7 +50,6 @@ public class DoctorController {
     @PostMapping("/createAndAssignPlan")
     public ResponseEntity<ApiResponse<CreateAndAssignWellnessPlanResponseDto>> createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
         CreateAndAssignWellnessPlanResponseDto responseDto = doctorService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
-
 
         ApiResponse<CreateAndAssignWellnessPlanResponseDto> response =
                 new ApiResponse<>(true, "createAndAssignPlan Successfully", responseDto);

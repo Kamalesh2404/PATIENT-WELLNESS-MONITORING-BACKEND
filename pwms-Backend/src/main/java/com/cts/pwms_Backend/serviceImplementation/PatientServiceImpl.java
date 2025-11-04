@@ -5,6 +5,7 @@ import com.cts.pwms_Backend.dto.*;
 
 import com.cts.pwms_Backend.enums.TaskStatus;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
+import com.cts.pwms_Backend.exception.MobileNumberAlreadyExistException;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.projection.DoctorSummary;
 import com.cts.pwms_Backend.service.PatientService;
@@ -44,12 +45,20 @@ public class PatientServiceImpl implements PatientService {
     private WellnessPlanServiceImpl wellnessPlanService;
 
 
-    public PatientDto editProfile(int id, String s) {
+    public PatientDto editProfile(int id, String s, Long mobile) {
 
+        if (patientDao.findByMobile(mobile).isPresent()){
+            throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
+        }
+
+        if (doctorDao.findByMobile(mobile).isPresent()){
+            throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
+        }
         Patient patient = patientDao.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("No patient with id of " + id));
 
         patient.setMedicalHistory(s);
+        patient.setMobile(mobile);
         Patient patient1 = patientDao.save(patient);
         return new PatientDto(
                 patient1.getId(),
@@ -108,7 +117,7 @@ public class PatientServiceImpl implements PatientService {
         List<TrackerDTO> trackerDTOList = new ArrayList<>();
 
         for (WellnessPlanTask task : tasksForToday) {
-            Tracker tracker = trackerDao.findByWellnessPlanTaskId(task.getId());
+            Tracker tracker = trackerDao.findByWellnessPlanAssignIdAndWellnessPlanTaskId(wellnessPlanAssign.getId(),task.getId());
             TaskStatus taskStatus;
 
             if (tracker == null) {
