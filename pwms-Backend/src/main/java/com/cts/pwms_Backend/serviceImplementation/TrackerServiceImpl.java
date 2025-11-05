@@ -40,8 +40,6 @@ public class TrackerServiceImpl implements TrackerService {
         Tracker updated = trackerDao.save(tracker);
         System.out.println(updated.getTaskStatus());
 
-
-
         return new TaskStatusResponseDto("Task status updated successfully to " + newStatus);
     }
 

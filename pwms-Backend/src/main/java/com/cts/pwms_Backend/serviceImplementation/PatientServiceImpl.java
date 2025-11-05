@@ -8,6 +8,7 @@ import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.exception.MobileNumberAlreadyExistException;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.projection.DoctorSummary;
+import com.cts.pwms_Backend.service.NotificationService;
 import com.cts.pwms_Backend.service.PatientService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,6 +45,9 @@ public class PatientServiceImpl implements PatientService {
     @Autowired
     private WellnessPlanServiceImpl wellnessPlanService;
 
+    @Autowired
+    private NotificationService notificationService;
+
 
     public PatientDto editProfile(int id, String s, Long mobile) {
 
@@ -60,6 +64,7 @@ public class PatientServiceImpl implements PatientService {
         patient.setMedicalHistory(s);
         patient.setMobile(mobile);
         Patient patient1 = patientDao.save(patient);
+        notificationService.createPatientNotification(patient1.getId(),"Profile updated successfully");
         return new PatientDto(
                 patient1.getId(),
                 patient1.getFname(),
@@ -150,7 +155,7 @@ public class PatientServiceImpl implements PatientService {
                 .patient(patient)
                 .build();
         Request savedRequest = requestDao.save(newRequest);
-
+        notificationService.createPatientNotification(patient.getId(),"New request created.");
         return RequestDto.builder()
                 .patientId(savedRequest.getPatient().getId())
                 .isAccepted(savedRequest.isAccepted())

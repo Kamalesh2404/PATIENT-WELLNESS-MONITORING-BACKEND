@@ -44,6 +44,7 @@ public class NotificationController {
 
     @PatchMapping("/patient/seen/{notificationId}")
     public ResponseEntity<ApiResponse<String>> markPatientNotificationAsSeen(@PathVariable int notificationId) {
+        notificationService.markPatientNotificationAsSeen(notificationId);
         ApiResponse<String> response = new ApiResponse<>(
                 true,
                 "Notification marked as seen with ID: " + notificationId,

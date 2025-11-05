@@ -7,6 +7,7 @@ import com.cts.pwms_Backend.dto.WellnessPlanDto;
 import com.cts.pwms_Backend.enums.TaskStatus;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
 import com.cts.pwms_Backend.model.*;
+import com.cts.pwms_Backend.service.NotificationService;
 import com.cts.pwms_Backend.service.WellnessPlanService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +36,9 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
     private PatientDao patientDao;
 
     @Autowired
+    private NotificationService notificationService;
+
+    @Autowired
     private WellnessPlanAssignDao wellnessPlanAssignDao;
 
     @Override
@@ -54,6 +58,7 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
         assign.setPatient(patient);
         assign.setDoctor(doctor);
         WellnessPlanAssign assigned = wellnessPlanAssignDao.save(assign);
+        notificationService.createDoctorNotification(doctor.getId(), "You assigned a new plan to Patient :"+patient.getFname());
 
         String[][] tasks = createAndAssignWellnessPlanRequestDto.tasks();
 
