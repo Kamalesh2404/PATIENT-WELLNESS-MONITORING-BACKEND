@@ -29,10 +29,9 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
-    @Autowired
-    private DoctorDao doctorDao;
-    @Autowired
-    private PatientDao patientDao;
+
+    private final DoctorDao doctorDao;
+    private final PatientDao patientDao;
 
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
