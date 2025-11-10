@@ -124,7 +124,6 @@ public class PatientServiceImpl implements PatientService {
         for (WellnessPlanTask task : tasksForToday) {
             Tracker tracker = trackerDao.findByWellnessPlanAssignIdAndWellnessPlanTaskId(wellnessPlanAssign.getId(),task.getId());
             TaskStatus taskStatus;
-
             if (tracker == null) {
                 taskStatus = TaskStatus.Not_Started;
             } else {
@@ -132,7 +131,7 @@ public class PatientServiceImpl implements PatientService {
             }
 
             TrackerDTO trackerDto = new TrackerDTO(
-                    task.getId(),
+                    tracker.getId(),
                     task.getTaskName(),
                     task.getTaskNumber(),
                     taskStatus

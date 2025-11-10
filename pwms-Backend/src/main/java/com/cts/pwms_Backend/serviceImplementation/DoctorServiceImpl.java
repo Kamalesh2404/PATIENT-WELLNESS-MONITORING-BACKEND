@@ -50,11 +50,11 @@ public class DoctorServiceImpl implements DoctorService {
     private DoctorDao doctorDao;
 
     public DoctorSignUpResponseDto editProfile(int id, Long mobile) {
-        if (patientDao.findByMobile(mobile).isPresent()){
+        if (patientDao.findByMobile(mobile).isPresent()) {
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
         }
 
-        if (doctorDao.findByMobile(mobile).isPresent()){
+        if (doctorDao.findByMobile(mobile).isPresent()) {
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
         }
 
@@ -108,7 +108,7 @@ public class DoctorServiceImpl implements DoctorService {
                 System.err.println("Invalid day number format in tracker array.");
                 continue;
             }
-            if (dayNumber <= completedDays+1) {
+            if (dayNumber <= completedDays + 1) {
                 for (int i = 1; i < dayEntry.length; i++) {
                     totalTasksDue++;
                     String status = dayEntry[i];
@@ -132,7 +132,7 @@ public class DoctorServiceImpl implements DoctorService {
 
         return PatientAdherenceResponseDto.builder()
                 .adherencePercent(adherence)
-                .numberOfDaysCompleted(completedDays)
+                .numberOfDaysCompleted((completedDays <= totalDays) ? completedDays : totalDays)
                 .totalNumberOfDays(totalDays)
                 .trackerArray(trackerArray)
                 .assignedPlan(plan)
@@ -160,7 +160,7 @@ public class DoctorServiceImpl implements DoctorService {
             }
         }
         List<PatientDto> assignedPDto = assigned.stream()
-                .map((patient)->{
+                .map((patient) -> {
                     return PatientDto.builder()
                             .age(patient.getAge())
                             .fname(patient.getFname())
@@ -172,7 +172,7 @@ public class DoctorServiceImpl implements DoctorService {
                 }).toList();
 
         List<PatientDto> unassignedPDto = unassigned.stream()
-                .map((patient)->{
+                .map((patient) -> {
                     return PatientDto.builder()
                             .age(patient.getAge())
                             .fname(patient.getFname())
@@ -216,7 +216,7 @@ public class DoctorServiceImpl implements DoctorService {
         wellnessPlanService.assignWellnessPlan(planToAssign, patient);
         String description = "A wellness plan has been assigned to you.";
         notificationService.createPatientNotification(assignPlanRequestDto.patientId(), description);
-        return new AssignPlanResponseDto(planToAssign.getPlanName(),planToAssign.getDays());
+        return new AssignPlanResponseDto(planToAssign.getPlanName(), planToAssign.getDays());
     }
 
     @Override
@@ -248,9 +248,9 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Override
     public PatientDocDto getPatientById(int id) {
-        Patient patient = patientDao.findById(id).orElseThrow(()-> new EntityNotFoundException("Patient not found with id: " + id));
+        Patient patient = patientDao.findById(id).orElseThrow(() -> new EntityNotFoundException("Patient not found with id: " + id));
         WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id);
-        if(wellnessPlanAssign == null){
+        if (wellnessPlanAssign == null) {
             PatientDto patientDto = PatientDto.builder()
                     .id(patient.getId())
                     .fname(patient.getFname())
@@ -258,7 +258,7 @@ public class DoctorServiceImpl implements DoctorService {
                     .age(patient.getAge())
                     .mobile(patient.getMobile())
                     .medicalHistory(patient.getMedicalHistory()).build();
-            return new PatientDocDto(patientDto,null);
+            return new PatientDocDto(patientDto, null);
 
         }
         LocalDate assignedDate = wellnessPlanAssign.getAssignedDate();
@@ -269,7 +269,7 @@ public class DoctorServiceImpl implements DoctorService {
                 .age(patient.getAge())
                 .mobile(patient.getMobile())
                 .medicalHistory(patient.getMedicalHistory()).build();
-        return new PatientDocDto(patientDto,assignedDate);
+        return new PatientDocDto(patientDto, assignedDate);
 
     }
 

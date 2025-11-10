@@ -58,7 +58,7 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
         assign.setPatient(patient);
         assign.setDoctor(doctor);
         WellnessPlanAssign assigned = wellnessPlanAssignDao.save(assign);
-        notificationService.createDoctorNotification(doctor.getId(), "You assigned a new plan to Patient :"+patient.getFname());
+        notificationService.createDoctorNotification(doctor.getId(), "You assigned a new plan to Patient : "+patient.getFname());
 
         String[][] tasks = createAndAssignWellnessPlanRequestDto.tasks();
 
