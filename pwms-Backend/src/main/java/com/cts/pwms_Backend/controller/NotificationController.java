@@ -12,6 +12,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controller for notification-related endpoints for doctors and patients.
+ * <p>
+ * Handles API requests for marking notifications as seen and fetching notifications for users.
+ * </p>
+ *
+ *
+ */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/notifications")
@@ -19,18 +27,14 @@ public class NotificationController {
 
     private final NotificationService notificationService;
 
-//    @PostMapping("/doctor/{doctorId}")
-//    public ResponseEntity<Void> createDoctorNotification(@PathVariable int doctorId, @RequestBody String description) {
-//        notificationService.createDoctorNotification(doctorId, description);
-//        return ResponseEntity.ok().build();
-//    }
-//
-//    @PostMapping("/patient/{patientId}")
-//    public ResponseEntity<Void> createPatientNotification(@PathVariable int patientId, @RequestBody String description) {
-//        notificationService.createPatientNotification(patientId, description);
-//        return ResponseEntity.ok().build();
-//    }
 
+
+    /**
+     * Marks a doctor notification as seen.
+     *
+     * @param notificationId the ID of the notification
+     * @return ApiResponse indicating the result of the operation
+     */
     @PatchMapping("/doctor/seen/{notificationId}")
     public ResponseEntity<ApiResponse<String>> markDoctorNotificationAsSeen(@PathVariable int notificationId) {
         notificationService.markDoctorNotificationAsSeen(notificationId);
@@ -42,6 +46,12 @@ public class NotificationController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    /**
+     * Marks a patient notification as seen.
+     *
+     * @param notificationId the ID of the notification
+     * @return ApiResponse indicating the result of the operation
+     */
     @PatchMapping("/patient/seen/{notificationId}")
     public ResponseEntity<ApiResponse<String>> markPatientNotificationAsSeen(@PathVariable int notificationId) {
         notificationService.markPatientNotificationAsSeen(notificationId);
@@ -53,6 +63,12 @@ public class NotificationController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    /**
+     * Fetches all notifications for a doctor.
+     *
+     * @param doctorId the ID of the doctor
+     * @return ApiResponse containing a list of notifications
+     */
     @GetMapping("/doctor/{doctorId}")
     public ResponseEntity<ApiResponse<List<NotificationDto>>> fetchDoctorNotifications(@PathVariable int doctorId) {
         List<NotificationDto> notificationDtos = notificationService.fetchDoctorNotifications(doctorId);
@@ -60,6 +76,12 @@ public class NotificationController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    /**
+     * Fetches all notifications for a patient.
+     *
+     * @param patientId the ID of the patient
+     * @return ApiResponse containing a list of notifications
+     */
     @GetMapping("/patient/{patientId}")
     public ResponseEntity<ApiResponse<List<NotificationDto>>> fetchPatientNotifications(@PathVariable int patientId) {
         List<NotificationDto> notificationDtos = notificationService.fetchPatientNotifications(patientId);

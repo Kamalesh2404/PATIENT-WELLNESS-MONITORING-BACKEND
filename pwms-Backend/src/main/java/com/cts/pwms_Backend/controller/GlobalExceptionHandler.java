@@ -13,10 +13,28 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.time.LocalDateTime;
+/**
+ * Global exception handler for the application.
+ * <p>
+ * Handles and customizes responses for various exceptions thrown by controllers and services.
+ * </p>
+ *
+ * @author Kusuma Kumari Konduru
+ * @since November 10, 2025
+ */
+
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    /**
+     * Handles entity not found exceptions.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with NOT_FOUND status
+     */
+
 
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFoundException(EntityNotFoundException ex) {
@@ -28,7 +46,12 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
 
-
+    /**
+     * Handles username not found exceptions.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with UNAUTHORIZED status
+     */
 
 
     @ExceptionHandler(UsernameNotFoundException.class)
@@ -40,6 +63,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+    /**
+     * Handles internal authentication service exceptions.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with UNAUTHORIZED status
+     */
+
 
     @ExceptionHandler(InternalAuthenticationServiceException.class)
     public ResponseEntity<ErrorResponse> handleInternalAuthenticationServiceException(InternalAuthenticationServiceException ex) {
@@ -50,6 +80,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+    /**
+     * Handles mobile number already exists exceptions.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with CONFLICT status
+     */
+
 
     @ExceptionHandler(MobileNumberAlreadyExistException.class)
     public ResponseEntity<ErrorResponse> handleMobileNumberExist(MobileNumberAlreadyExistException ex) {
@@ -60,6 +97,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse);
     }
+    /**
+     * Handles invalid credentials exceptions.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with UNAUTHORIZED status
+     */
+
 
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleInvalidCredentialsException(InvalidCredentialsException ex) {
@@ -70,6 +114,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+    /**
+     * Handles bad credentials exceptions.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with UNAUTHORIZED status and generic message
+     */
+
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleBadCredentialsException(BadCredentialsException ex) {
@@ -80,6 +131,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+    /**
+     * Handles validation errors for method arguments.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with BAD_REQUEST status and validation message
+     */
+
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationErrors(MethodArgumentNotValidException ex) {
@@ -97,6 +155,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
     }
+    /**
+     * Handles all other unhandled exceptions globally.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with INTERNAL_SERVER_ERROR status and generic message
+     */
+
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGlobalException(Exception ex) {

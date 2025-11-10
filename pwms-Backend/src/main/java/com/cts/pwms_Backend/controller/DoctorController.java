@@ -29,6 +29,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+/**
+ * Controller for doctor-related endpoints, including plan assignment, dashboard, and patient management.
+ * <p>
+ * Handles API requests for doctor operations and delegates business logic to the DoctorService.
+ * </p>
+ *
+ * @since November 10, 2025
+ */
+
 
 
 @RestController
@@ -38,6 +47,12 @@ public class
 DoctorController {
 
     private final DoctorService doctorService;
+    /**
+     * Calculates and retrieves overall adherence data for a patient.
+     *
+     * @param patientId the ID of the patient
+     * @return ApiResponse containing adherence data
+     */
 
     @GetMapping("/adherence/{patientId}")
     public ResponseEntity<ApiResponse<PatientAdherenceResponseDto>> overallAdherenceCalculator(@PathVariable int patientId) {
@@ -45,7 +60,13 @@ DoctorController {
         ApiResponse<PatientAdherenceResponseDto> response = new ApiResponse<>(true, "Data fetched successfully", adherenceData);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
-
+    /**
+     * Creates and assigns a wellness plan to a patient.
+     *
+     * @param createAndAssignWellnessPlanRequestDto the request payload for creating and assigning a plan
+     * @return ApiResponse containing the created and assigned plan details
+     *  @author Kusuma Kumari Konduru
+     */
 
     @PostMapping("/createAndAssignPlan")
     public ResponseEntity<ApiResponse<CreateAndAssignWellnessPlanResponseDto>> createAndAssignWellnessPlan(@RequestBody CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto) {
@@ -57,15 +78,26 @@ DoctorController {
         return ResponseEntity.ok(response);
     }
 
-
+    /**
+     * Edits the profile of a doctor.
+     *
+     * @param id the ID of the doctor
+     * @param doctorEditProfileRequestDto the profile edit request payload
+     * @return ApiResponse containing the updated doctor profile
+     */
     @PatchMapping("{id}/edit-profile")
     public ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> editProfile(@PathVariable int id, @RequestBody DoctorEditProfileRequestDto doctorEditProfileRequestDto) {
         DoctorSignUpResponseDto doctorSignUpResponseDto = doctorService.editProfile(id, doctorEditProfileRequestDto.mobile());
         ApiResponse<DoctorSignUpResponseDto> response = new ApiResponse<>(true, "Profile Edited", doctorSignUpResponseDto);
         return ResponseEntity.ok(response);
     }
-
-
+    /**
+     * Assigns a wellness plan to a patient.
+     *
+     * @param assignPlanRequestDto the plan assignment request payload
+     * @return ApiResponse containing the assignment result
+     * @author Kusuma Kumari Konduru
+     */
     @PostMapping("/assign-plan")
     public ResponseEntity<ApiResponse<AssignPlanResponseDto>> assignWellnessPlan(@RequestBody AssignPlanRequestDto assignPlanRequestDto) {
 
@@ -85,6 +117,12 @@ DoctorController {
     @Autowired
     private WellnessPlanServiceImpl wellnessPlanService;
 
+    /**
+     * Retrieves dashboard data for a doctor.
+     *
+     * @param doctorId the ID of the doctor
+     * @return ApiResponse containing dashboard data
+     */
 
     @GetMapping("/dashboard/{doctorId}")
     public ResponseEntity<ApiResponse<DoctorDashboardResponseDto>> getDashboard(@PathVariable int doctorId) {
@@ -94,7 +132,12 @@ DoctorController {
                 dashboard);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
-
+    /**
+     * Retrieves pending plan requests for a given category.
+     *
+     * @param category the category of plan requests
+     * @return ApiResponse containing a list of pending requests
+     */
     @GetMapping("/plan-requests/{category}")
     public ResponseEntity<ApiResponse<List<RequestDto>>> getPendingPlanRequests(@PathVariable Category category) {
         List<RequestDto> requests = doctorService.getPendingPlanRequests(category);
@@ -102,6 +145,14 @@ DoctorController {
 
         return ResponseEntity.ok(response);
     }
+    /**
+     * Retrieves detailed information for a patient by ID.
+     *
+     * @param id the ID of the patient
+     * @return ApiResponse containing patient details
+     */
+
+
 
     @GetMapping("patient-details/{id}")
     public ResponseEntity<ApiResponse<PatientDocDto>> getPatientById(@PathVariable int id){
@@ -110,7 +161,12 @@ DoctorController {
         return ResponseEntity.ok(response);
     }
 
-
+    /**
+     * Accepts a plan request.
+     *
+     * @param requestAcceptDto the request acceptance payload
+     * @return ApiResponse containing the accepted request details
+     */
 
     @PatchMapping("/plan-requests/accept")
     public ResponseEntity<ApiResponse<RequestDto>> acceptPlanRequest(@RequestBody RequestAcceptDto requestAcceptDto) {
@@ -120,7 +176,11 @@ DoctorController {
 
         return ResponseEntity.ok(response);
     }
-
+    /**
+     * Retrieves all wellness plans.
+     *
+     * @return ApiResponse containing a list of wellness plans
+     */
     @GetMapping("/wellness-plans")
     public ResponseEntity<ApiResponse<List<WellnessPlanResponse>>> getAllPlan(){
         List<WellnessPlanResponse> wellnessPlanResponse = doctorService.getAllPlan();

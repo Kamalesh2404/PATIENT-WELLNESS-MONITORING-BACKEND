@@ -1,20 +1,20 @@
 package com.cts.pwms_Backend.controller;
 
-import com.cts.pwms_Backend.dto.ApiResponse;
 import com.cts.pwms_Backend.dto.TaskStatusRequestDto;
 import com.cts.pwms_Backend.dto.TaskStatusResponseDto;
-
-import com.cts.pwms_Backend.enums.TaskStatus;
-import com.cts.pwms_Backend.serviceImplementation.TrackerServiceImpl;
-
 import com.cts.pwms_Backend.service.TrackerService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
+/**
+ * Controller for task status update endpoints for patient wellness plan tasks.
+ * <p>
+ * Handles API requests for updating the status of tasks in a wellness plan.
+ * </p>
+ *
+ * @author Kusuma Kumari Konduru
+ */
 @RestController
 @RequestMapping("/api/v1/task")
 public class TaskStatusController {
@@ -22,10 +22,16 @@ public class TaskStatusController {
     @Autowired
     private TrackerService trackerService;
 
-
+    /**
+     * Updates the status of a tracker (task) for a given tracker ID.
+     *
+     * @param trackerId the ID of the tracker
+     * @param taskStatusRequestDto the status update request payload
+     * @return TaskStatusResponseDto containing the updated status
+     */
     @PatchMapping("/update-status/{trackerId}")
     public ResponseEntity<TaskStatusResponseDto> updateStatus(@PathVariable int trackerId,
-            @RequestBody TaskStatusRequestDto taskStatusRequestDto) {
+                                                              @RequestBody TaskStatusRequestDto taskStatusRequestDto) {
         TaskStatusResponseDto response = trackerService.updateTrackerStatus(trackerId, taskStatusRequestDto.taskStatus());
 
         return ResponseEntity.ok(response);
@@ -34,10 +40,3 @@ public class TaskStatusController {
 
 
 }
-
-
-
-
-
-
-
