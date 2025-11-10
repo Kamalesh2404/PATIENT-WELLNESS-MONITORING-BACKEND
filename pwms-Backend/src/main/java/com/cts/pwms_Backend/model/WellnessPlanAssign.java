@@ -2,13 +2,16 @@ package com.cts.pwms_Backend.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Entity
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class WellnessPlanAssign extends Auditable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
