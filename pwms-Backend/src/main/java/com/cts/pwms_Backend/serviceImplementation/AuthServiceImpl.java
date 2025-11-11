@@ -42,16 +42,6 @@ public class AuthServiceImpl implements AuthService {
         return doctorDao.findAll();
     }
 
-    public List<Doctor> getAllDoctorDetails() {
-
-        return doctorDao.findAll();
-    }
-
-    public List<Patient> getAllPatient() {
-        return patientDao.findAll();
-
-
-    }
 
     public List<Patient> getAllPatientDetails() {
 
