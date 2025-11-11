@@ -3,6 +3,7 @@ package com.cts.pwms_Backend.controller;
 import com.cts.pwms_Backend.dto.TaskStatusRequestDto;
 import com.cts.pwms_Backend.dto.TaskStatusResponseDto;
 import com.cts.pwms_Backend.service.TrackerService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +32,7 @@ public class TaskStatusController {
      */
     @PatchMapping("/update-status/{trackerId}")
     public ResponseEntity<TaskStatusResponseDto> updateStatus(@PathVariable int trackerId,
-                                                              @RequestBody TaskStatusRequestDto taskStatusRequestDto) {
+                                                            @Valid @RequestBody TaskStatusRequestDto taskStatusRequestDto) {
         TaskStatusResponseDto response = trackerService.updateTrackerStatus(trackerId, taskStatusRequestDto.taskStatus());
 
         return ResponseEntity.ok(response);

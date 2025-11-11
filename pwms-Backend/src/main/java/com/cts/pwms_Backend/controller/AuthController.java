@@ -108,7 +108,7 @@ public class AuthController {
 
      */
     @PatchMapping("/changepassword")
-    public String changePassword(@RequestBody ChangePasswordRequestDto changePasswordRequestDto) {
+    public String changePassword(@Valid @RequestBody ChangePasswordRequestDto changePasswordRequestDto) {
         return authService.changePassword(changePasswordRequestDto);
     }
 

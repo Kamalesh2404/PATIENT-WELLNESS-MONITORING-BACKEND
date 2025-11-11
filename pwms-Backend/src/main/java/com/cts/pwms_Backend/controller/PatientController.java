@@ -4,6 +4,7 @@ import com.cts.pwms_Backend.dto.*;
 
 import com.cts.pwms_Backend.service.PatientService;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.http.HttpStatus;
@@ -59,7 +60,7 @@ public class PatientController {
      * @return ApiResponse containing the updated patient profile
      */
     @PatchMapping("/profile/edit")
-    private ResponseEntity<ApiResponse<PatientDto>> editProfile(@RequestBody PatientEditProfileRequestDto requestDto){
+    private ResponseEntity<ApiResponse<PatientDto>> editProfile(@Valid @RequestBody PatientEditProfileRequestDto requestDto){
         PatientDto patientData = patientService.editProfile(requestDto.id(),requestDto.medicalHistory(), requestDto.mobile());
         ApiResponse<PatientDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
@@ -74,7 +75,7 @@ public class PatientController {
      */
     @PostMapping("/request-plan")
     public ResponseEntity<ApiResponse<RequestDto>> createPlanRequest(
-            @RequestBody CreateRequestDto requestDto) {
+           @Valid @RequestBody CreateRequestDto requestDto) {
         RequestDto newRequest = patientService.createPlanRequest(requestDto);
         ApiResponse<RequestDto> response = new ApiResponse<>(true, "Plan request created successfully!", newRequest);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
