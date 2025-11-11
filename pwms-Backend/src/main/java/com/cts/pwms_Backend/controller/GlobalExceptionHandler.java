@@ -114,14 +114,14 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+
+
     /**
      * Handles bad credentials exceptions.
      *
      * @param ex the exception
      * @return ErrorResponse with UNAUTHORIZED status and generic message
      */
-
-
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleBadCredentialsException(BadCredentialsException ex) {
         ErrorResponse errorResponse = new ErrorResponse(
@@ -155,14 +155,30 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
     }
+
+    /**
+     * Handles Plan name exist exception.
+     *
+     * @param ex the exception
+     * @return ErrorResponse with BAD_REQUEST status and exception message
+     */
+    @ExceptionHandler(PlanNameAlreadyExistException.class)
+    public ResponseEntity<ErrorResponse> handlePlanNameAlreadyExistException(PlanNameAlreadyExistException ex) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                ex.getMessage(),
+                HttpStatus.BAD_REQUEST.value(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+
     /**
      * Handles all other unhandled exceptions globally.
      *
      * @param ex the exception
      * @return ErrorResponse with INTERNAL_SERVER_ERROR status and generic message
      */
-
-
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGlobalException(Exception ex) {
         log.error("An unhandled exception occurred: {}", ex.getMessage(), ex);

@@ -39,6 +39,7 @@ public class PatientController {
     }
 
     /**
+     * @author Aryan Goel
      * Retrieves unaccepted plan requests for a patient.
      *
      * @param id the ID of the patient
@@ -65,6 +66,7 @@ public class PatientController {
     }
 
     /**
+     * @author Aryan Goel
      * Creates a new plan request for a patient.
      *
      * @param requestDto the plan request payload

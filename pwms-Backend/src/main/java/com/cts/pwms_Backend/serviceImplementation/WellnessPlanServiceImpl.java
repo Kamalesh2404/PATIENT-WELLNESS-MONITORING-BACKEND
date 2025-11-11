@@ -6,6 +6,7 @@ import com.cts.pwms_Backend.dto.CreateAndAssignWellnessPlanRequestDto;
 import com.cts.pwms_Backend.dto.WellnessPlanDto;
 import com.cts.pwms_Backend.enums.TaskStatus;
 import com.cts.pwms_Backend.exception.EntityNotFoundException;
+import com.cts.pwms_Backend.exception.PlanNameAlreadyExistException;
 import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.service.NotificationService;
 import com.cts.pwms_Backend.service.WellnessPlanService;
@@ -46,6 +47,9 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
         Patient patient = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId()).orElseThrow(()-> new EntityNotFoundException("Patient not found with the given ID"));
         Doctor doctor = patient.getDoctor();
         String planName = createAndAssignWellnessPlanRequestDto.planName();
+        if(wellnessPlanDao.existsByPlanNameIgnoringCase(planName)){
+            throw new PlanNameAlreadyExistException("A plan is already exists with name : "+planName);
+        }
         int days = createAndAssignWellnessPlanRequestDto.days();
         WellnessPlan newPlan = new WellnessPlan();
         newPlan.setPlanName(planName);

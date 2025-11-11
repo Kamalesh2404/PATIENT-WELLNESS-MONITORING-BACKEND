@@ -73,9 +73,10 @@ public class DoctorServiceImpl implements DoctorService {
         checkPatientOpt.orElseThrow(() ->
                 new EntityNotFoundException(ErrorConstant.PATIENT_NOT_FOUND_EXCEPTION));
         String description = "A new wellness plan has been created and assigned to you.";
-        notificationService.createPatientNotification(createAndAssignWellnessPlanRequestDto.patientId(), description);
 
         WellnessPlan createdPlan = wellnessPlanService.createAndAssignWellnessPlan(createAndAssignWellnessPlanRequestDto);
+
+        notificationService.createPatientNotification(createAndAssignWellnessPlanRequestDto.patientId(), description);
 
         return new CreateAndAssignWellnessPlanResponseDto(createdPlan.getDays());
 

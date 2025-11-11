@@ -55,7 +55,6 @@ class AuthServiceImplTest {
 
     @BeforeEach
     void setup() {
-        // no-op, leave for clarity
     }
 
     @Test

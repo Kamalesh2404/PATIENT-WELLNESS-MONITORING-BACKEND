@@ -17,7 +17,6 @@ import java.util.List;
  * Handles API requests for user authentication and registration, and delegates business logic to the AuthService.
  * </p>
  *
- * @author Kusuma Kumari Konduru
  */
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -101,6 +100,7 @@ public class AuthController {
     }
 
     /**
+     * @author Aryan Goel
      * Changes the password for a user (doctor or patient).
      *
      * @param changePasswordRequestDto the change password request payload

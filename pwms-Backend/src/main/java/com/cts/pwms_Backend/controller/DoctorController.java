@@ -118,6 +118,7 @@ DoctorController {
     private WellnessPlanServiceImpl wellnessPlanService;
 
     /**
+     * @author Aryan Goel
      * Retrieves dashboard data for a doctor.
      *
      * @param doctorId the ID of the doctor
@@ -133,6 +134,7 @@ DoctorController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
     /**
+     * @author Aryan Goel
      * Retrieves pending plan requests for a given category.
      *
      * @param category the category of plan requests
@@ -145,15 +147,13 @@ DoctorController {
 
         return ResponseEntity.ok(response);
     }
+
     /**
      * Retrieves detailed information for a patient by ID.
      *
      * @param id the ID of the patient
      * @return ApiResponse containing patient details
      */
-
-
-
     @GetMapping("patient-details/{id}")
     public ResponseEntity<ApiResponse<PatientDocDto>> getPatientById(@PathVariable int id){
         PatientDocDto patientDto = doctorService.getPatientById(id);
@@ -162,6 +162,7 @@ DoctorController {
     }
 
     /**
+     * @author Aryan Goel
      * Accepts a plan request.
      *
      * @param requestAcceptDto the request acceptance payload
@@ -176,6 +177,7 @@ DoctorController {
 
         return ResponseEntity.ok(response);
     }
+
     /**
      * Retrieves all wellness plans.
      *
