@@ -26,45 +26,46 @@ public class PatientServiceImpl implements PatientService {
 
     @Autowired
     private PatientDao patientDao;
-
     @Autowired
     private TrackerDao trackerDao;
-
     @Autowired
     private DoctorDao doctorDao;
-
     @Autowired
     private RequestDao requestDao;
-
     @Autowired
     private WellnessPlanAssignDao wellnessPlanAssignDao;
-
     @Autowired
     private WellnessPlanTaskDao wellnessPlanTaskDao;
-
     @Autowired
     private WellnessPlanServiceImpl wellnessPlanService;
-
     @Autowired
     private NotificationService notificationService;
 
 
     public PatientDto editProfile(int id, String s, Long mobile) {
+        log.debug("editProfile called patientId={} newMobile={}", id, mobile);
 
         if (patientDao.findByMobile(mobile).isPresent()){
+            log.warn("editProfile duplicate mobile exists as patient patientId={} mobile={}", id, mobile);
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
         }
 
         if (doctorDao.findByMobile(mobile).isPresent()){
+            log.warn("editProfile duplicate mobile exists as doctor patientId={} mobile={}", id, mobile);
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
         }
         Patient patient = patientDao.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("No patient with id of " + id));
+                .orElseThrow(() -> {
+                    log.warn("editProfile patient not found patientId={}", id);
+                    return new EntityNotFoundException("No patient with id of " + id);
+                });
 
         patient.setMedicalHistory(s);
         patient.setMobile(mobile);
         Patient patient1 = patientDao.save(patient);
         notificationService.createPatientNotification(patient1.getId(),"Profile updated successfully");
+        log.info("editProfile success patientId={} newMobile={}", patient1.getId(), mobile);
+
         return new PatientDto(
                 patient1.getId(),
                 patient1.getFname(),
@@ -73,14 +74,17 @@ public class PatientServiceImpl implements PatientService {
                 patient1.getMobile(),
                 patient1.getMedicalHistory()
         );
-
-
     }
+
     public RequestDto getUnacceptedRequests(int id){
+        log.debug("getUnacceptedRequests called patientId={}", id);
         List<Request> requests = requestDao.findByPatientId(id);
         if (requests.isEmpty()){
+            log.warn("getUnacceptedRequests none found patientId={}", id);
             throw new EntityNotFoundException("No pending requests found for the patient");
         }
+        Request first = requests.getFirst();
+        log.info("getUnacceptedRequests success patientId={} requestId={}", id, first.getId());
         return RequestDto.builder()
                 .patientId(requests.getFirst().getPatient().getId())
                 .id(requests.getFirst().getId())
@@ -91,11 +95,19 @@ public class PatientServiceImpl implements PatientService {
     }
 
     public PatientDashboardDto getPatientDashboardDetails(int id) {
-        Patient patient = patientDao.findById(id).orElseThrow(()->new EntityNotFoundException("Patient not found with provided ID"));
+        log.debug("getPatientDashboardDetails called patientId={}", id);
+        Patient patient = patientDao.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("getPatientDashboardDetails patient not found patientId={}", id);
+                    return new EntityNotFoundException("Patient not found with provided ID");
+                });
+
         Doctor doctor = patient.getDoctor();
-        if (doctor == null){
+        if (doctor == null) {
+            log.info("getPatientDashboardDetails success patientId={} doctorAssigned=false", id);
             return new PatientDashboardDto(null, null, null);
         }
+
         DoctorDto doctorDto = DoctorDto.builder()
                 .fname(doctor.getFname())
                 .lname(doctor.getLname())
@@ -103,14 +115,19 @@ public class PatientServiceImpl implements PatientService {
                 .mobile(doctor.getMobile())
                 .totalExperience(doctor.getTotalExperience())
                 .build();
+
         WellnessPlanAssign wellnessPlanAssign = wellnessPlanAssignDao.findByPatientId(id);
         if (wellnessPlanAssign == null) {
+            log.info("getPatientDashboardDetails success patientId={} wellnessPlanAssigned=false", id);
             return new PatientDashboardDto(doctorDto, null, null);
         }
+
         WellnessPlan wellnessPlan = wellnessPlanAssign.getWellnessPlan();
         if (wellnessPlan == null) {
+            log.warn("getPatientDashboardDetails wellnessPlan null patientId={} assignId={}", id, wellnessPlanAssign.getId());
             return new PatientDashboardDto(doctorDto, null, null);
         }
+
         WellnessPlanDto wellnessPlanDto = wellnessPlanService.get2DArrayWellnessPlanById(wellnessPlan.getId());
 
         LocalDate date = wellnessPlanAssign.getAssignedDate();
@@ -139,14 +156,22 @@ public class PatientServiceImpl implements PatientService {
             trackerDTOList.add(trackerDto);
         }
 
+        log.info("getPatientDashboardDetails success patientId={} doctorId={} tasksToday={}",
+                id, doctor.getId(), trackerDTOList.size());
+
         // Return the full DTO
         return new PatientDashboardDto(doctorDto, wellnessPlanDto, trackerDTOList);
     }
 
     @Override
     public RequestDto createPlanRequest(CreateRequestDto requestDto) {
+        log.debug("createPlanRequest called patientId={} category={}", requestDto.getPatientId(), requestDto.getCategory());
         Patient patient = patientDao.findById(requestDto.getPatientId())
-                .orElseThrow(() -> new EntityNotFoundException("No patient with ID: " + requestDto.getPatientId()));
+                .orElseThrow(() -> {
+                    log.warn("createPlanRequest patient not found patientId={}", requestDto.getPatientId());
+                    return new EntityNotFoundException("No patient with ID: " + requestDto.getPatientId());
+                });
+
         Request newRequest = Request.builder()
                 .requestDescription(requestDto.getRequestDescription())
                 .category(requestDto.getCategory())
@@ -155,6 +180,8 @@ public class PatientServiceImpl implements PatientService {
                 .build();
         Request savedRequest = requestDao.save(newRequest);
         notificationService.createPatientNotification(patient.getId(),"New request created.");
+        log.info("createPlanRequest success requestId={} patientId={}", savedRequest.getId(), patient.getId());
+
         return RequestDto.builder()
                 .patientId(savedRequest.getPatient().getId())
                 .isAccepted(savedRequest.isAccepted())
@@ -164,4 +191,3 @@ public class PatientServiceImpl implements PatientService {
                 .build();
     }
 }
-

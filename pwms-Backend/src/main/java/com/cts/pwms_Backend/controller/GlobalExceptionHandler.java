@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.time.LocalDateTime;
+
 /**
  * Global exception handler for the application.
  * <p>
@@ -22,7 +23,6 @@ import java.time.LocalDateTime;
  * @author Kusuma Kumari Konduru
  * @since November 10, 2025
  */
-
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -34,10 +34,9 @@ public class GlobalExceptionHandler {
      * @param ex the exception
      * @return ErrorResponse with NOT_FOUND status
      */
-
-
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFoundException(EntityNotFoundException ex) {
+        log.warn("EntityNotFoundException: {}", ex.getMessage());
         ErrorResponse errorResponse = new ErrorResponse(
                 ex.getMessage(),
                 HttpStatus.NOT_FOUND.value(),
@@ -52,10 +51,9 @@ public class GlobalExceptionHandler {
      * @param ex the exception
      * @return ErrorResponse with UNAUTHORIZED status
      */
-
-
     @ExceptionHandler(UsernameNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleUsernameNotFoundException(UsernameNotFoundException ex) {
+        log.warn("UsernameNotFoundException: {}", ex.getMessage());
         ErrorResponse errorResponse = new ErrorResponse(
                 ex.getMessage(),
                 HttpStatus.UNAUTHORIZED.value(),
@@ -63,16 +61,16 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+
     /**
      * Handles internal authentication service exceptions.
      *
      * @param ex the exception
      * @return ErrorResponse with UNAUTHORIZED status
      */
-
-
     @ExceptionHandler(InternalAuthenticationServiceException.class)
     public ResponseEntity<ErrorResponse> handleInternalAuthenticationServiceException(InternalAuthenticationServiceException ex) {
+        log.error("InternalAuthenticationServiceException: {}", ex.getMessage());
         ErrorResponse errorResponse = new ErrorResponse(
                 ex.getMessage(),
                 HttpStatus.UNAUTHORIZED.value(),
@@ -80,16 +78,16 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+
     /**
      * Handles mobile number already exists exceptions.
      *
      * @param ex the exception
      * @return ErrorResponse with CONFLICT status
      */
-
-
     @ExceptionHandler(MobileNumberAlreadyExistException.class)
     public ResponseEntity<ErrorResponse> handleMobileNumberExist(MobileNumberAlreadyExistException ex) {
+        log.warn("MobileNumberAlreadyExistException: {}", ex.getMessage());
         ErrorResponse errorResponse = new ErrorResponse(
                 ex.getMessage(),
                 HttpStatus.CONFLICT.value(),
@@ -97,16 +95,16 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse);
     }
+
     /**
      * Handles invalid credentials exceptions.
      *
      * @param ex the exception
      * @return ErrorResponse with UNAUTHORIZED status
      */
-
-
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleInvalidCredentialsException(InvalidCredentialsException ex) {
+        log.warn("InvalidCredentialsException: {}", ex.getMessage());
         ErrorResponse errorResponse = new ErrorResponse(
                 ex.getMessage(),
                 HttpStatus.UNAUTHORIZED.value(),
@@ -114,7 +112,6 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
-
 
     /**
      * Handles bad credentials exceptions.
@@ -124,6 +121,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleBadCredentialsException(BadCredentialsException ex) {
+        log.warn("BadCredentialsException: {}", ex.getMessage());
         ErrorResponse errorResponse = new ErrorResponse(
                 "Invalid Username or Password",
                 HttpStatus.UNAUTHORIZED.value(),
@@ -131,14 +129,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
     }
+
     /**
      * Handles validation errors for method arguments.
      *
      * @param ex the exception
      * @return ErrorResponse with BAD_REQUEST status and validation message
      */
-
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationErrors(MethodArgumentNotValidException ex) {
         String errorMessage = ex.getBindingResult()
@@ -147,7 +144,7 @@ public class GlobalExceptionHandler {
                 .map(error -> error.getField() + ": " + error.getDefaultMessage())
                 .findFirst()
                 .orElse("Validation error");
-
+        log.warn("Validation error: {}", errorMessage);
         ErrorResponse errorResponse = new ErrorResponse(
                 errorMessage,
                 HttpStatus.BAD_REQUEST.value(),
@@ -164,6 +161,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(PlanNameAlreadyExistException.class)
     public ResponseEntity<ErrorResponse> handlePlanNameAlreadyExistException(PlanNameAlreadyExistException ex) {
+        log.warn("PlanNameAlreadyExistException: {}", ex.getMessage());
         ErrorResponse errorResponse = new ErrorResponse(
                 ex.getMessage(),
                 HttpStatus.BAD_REQUEST.value(),
@@ -171,7 +169,6 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
     }
-
 
     /**
      * Handles all other unhandled exceptions globally.

@@ -11,6 +11,7 @@ import com.cts.pwms_Backend.model.*;
 import com.cts.pwms_Backend.service.NotificationService;
 import com.cts.pwms_Backend.service.WellnessPlanService;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,33 +24,44 @@ import java.util.stream.Collectors;
 
 
 @Service
+@Slf4j
 public class WellnessPlanServiceImpl implements WellnessPlanService {
 
     @Autowired
     private WellnessPlanTaskDao wellnessPlanTaskDao;
-
     @Autowired
     private TrackerDao trackerDao;
-
     @Autowired
     private WellnessPlanDao wellnessPlanDao;
     @Autowired
     private PatientDao patientDao;
-
     @Autowired
     private NotificationService notificationService;
-
     @Autowired
     private WellnessPlanAssignDao wellnessPlanAssignDao;
 
     @Override
     public WellnessPlan createAndAssignWellnessPlan(CreateAndAssignWellnessPlanRequestDto createAndAssignWellnessPlanRequestDto){
-        Patient patient = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId()).orElseThrow(()-> new EntityNotFoundException("Patient not found with the given ID"));
+        log.debug("createAndAssignWellnessPlan called patientId={} planName={} days={}",
+                createAndAssignWellnessPlanRequestDto.patientId(), createAndAssignWellnessPlanRequestDto.planName(), createAndAssignWellnessPlanRequestDto.days());
+
+        Patient patient = patientDao.findById(createAndAssignWellnessPlanRequestDto.patientId()).orElseThrow(() -> {
+            log.warn("createAndAssignWellnessPlan patient not found patientId={}", createAndAssignWellnessPlanRequestDto.patientId());
+            return new EntityNotFoundException("Patient not found with the given ID");
+        });
+
         Doctor doctor = patient.getDoctor();
+        if (doctor == null) {
+            log.warn("createAndAssignWellnessPlan doctor null for patientId={}", createAndAssignWellnessPlanRequestDto.patientId());
+            throw new EntityNotFoundException("Patient does not have an assigned doctor");
+        }
+
         String planName = createAndAssignWellnessPlanRequestDto.planName();
         if(wellnessPlanDao.existsByPlanNameIgnoringCase(planName)){
+            log.warn("createAndAssignWellnessPlan duplicate planName='{}'", planName);
             throw new PlanNameAlreadyExistException("A plan is already exists with name : "+planName);
         }
+
         int days = createAndAssignWellnessPlanRequestDto.days();
         WellnessPlan newPlan = new WellnessPlan();
         newPlan.setPlanName(planName);
@@ -62,7 +74,7 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
         assign.setPatient(patient);
         assign.setDoctor(doctor);
         WellnessPlanAssign assigned = wellnessPlanAssignDao.save(assign);
-        notificationService.createDoctorNotification(doctor.getId(), "You assigned a new plan to Patient : "+patient.getFname());
+        notificationService.createDoctorNotification(doctor.getId(), "You assigned a new plan to Patient : " + patient.getFname());
 
         String[][] tasks = createAndAssignWellnessPlanRequestDto.tasks();
 
@@ -88,12 +100,28 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
             }
         }
 
+        log.info("createAndAssignWellnessPlan success planId={} patientId={} doctorId={}",
+                createdNewPlan.getId(), patient.getId(), doctor.getId());
         return createdNewPlan;
     }
 
 
     @Override
     public WellnessPlanAssign assignWellnessPlan(WellnessPlan wellnessPlanToAssign, Patient patient){
+
+        log.debug("assignWellnessPlan called planId={} patientId={}",
+                wellnessPlanToAssign != null ? wellnessPlanToAssign.getId() : null,
+                patient != null ? patient.getId() : null);
+
+        if (wellnessPlanToAssign == null) {
+            log.warn("assignWellnessPlan null wellnessPlan");
+            throw new IllegalArgumentException("Wellness plan must not be null");
+        }
+        if (patient == null) {
+            log.warn("assignWellnessPlan null patient");
+            throw new IllegalArgumentException("Patient must not be null");
+        }
+
         WellnessPlanAssign wellnessPlanAssignRecord = new WellnessPlanAssign();
         wellnessPlanAssignRecord.setAssignedDate(LocalDate.now());
         wellnessPlanAssignRecord.setWellnessPlan(wellnessPlanToAssign);
@@ -107,18 +135,25 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
             newTracker.setWellnessPlanTask(task);
             trackerDao.save(newTracker);
         }
+
+        log.info("assignWellnessPlan success assignId={} patientId={} planId={}",
+                assign.getId(), patient.getId(), wellnessPlanToAssign.getId());
         return assign;
     };
 
     @Transactional
     @Override
     public WellnessPlanDto get2DArrayWellnessPlanById(int wellnessPlanId) {
-        WellnessPlan plan = wellnessPlanDao.findById(wellnessPlanId)
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "Wellness Plan not found with ID: " + wellnessPlanId
-                ));
+        log.debug("get2DArrayWellnessPlanById called planId={}", wellnessPlanId);
+        WellnessPlan plan = wellnessPlanDao.findById(wellnessPlanId).orElseThrow(() -> {
+            log.warn("get2DArrayWellnessPlanById plan not found planId={}", wellnessPlanId);
+            return new EntityNotFoundException("Wellness plan not found with ID: " + wellnessPlanId);
+        });
 
         List<WellnessPlanTask> allTasks = plan.getWellnessPlanTasks();
+        if (allTasks == null || allTasks.isEmpty()) {
+            log.warn("get2DArrayWellnessPlanById no tasks planId={}", wellnessPlanId);
+        }
 
         Map<Integer, List<WellnessPlanTask>> tasksByDay = allTasks.stream()
                 .collect(Collectors.groupingBy(WellnessPlanTask::getDayNumber));
@@ -145,6 +180,9 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
 
         String[][] tasks2DArray = tasks2DList.toArray(new String[0][]);
 
+        log.info("get2DArrayWellnessPlanById success planId={} days={} dayRows={}",
+                plan.getId(), plan.getDays(), tasks2DArray.length);
+
         return new WellnessPlanDto(
                 plan.getId(),
                 plan.getPlanName(),
@@ -157,12 +195,18 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
     @Transactional
     @Override
     public String[][] get2DArrayTaskStatusById(int assignId) {
-        WellnessPlanAssign assignment = wellnessPlanAssignDao.findById(assignId)
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "Wellness Plan Assignment not found with ID: " + assignId
-                ));
+        log.debug("get2DArrayTaskStatusById called assignId={}", assignId);
+        WellnessPlanAssign assignment = wellnessPlanAssignDao.findById(assignId).orElseThrow(() -> {
+            log.warn("get2DArrayTaskStatusById assignment not found assignId={}", assignId);
+            return new EntityNotFoundException("Wellness plan assignment not found with ID: " + assignId);
+        });
 
         WellnessPlan plan = assignment.getWellnessPlan();
+        if (plan == null) {
+            log.warn("get2DArrayTaskStatusById plan null assignId={}", assignId);
+            throw new EntityNotFoundException("Assigned wellness plan is missing");
+        }
+
         List<Tracker> trackers = assignment.getTrackers();
         List<WellnessPlanTask> allTasks = plan.getWellnessPlanTasks();
 
@@ -201,6 +245,11 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
                 })
                 .collect(Collectors.toList());
 
-        return status2DList.toArray(new String[0][]);
+        String[][] status2DArray = status2DList.toArray(new String[0][]);
+
+        log.info("get2DArrayTaskStatusById success assignId={} dayRows={} planId={}",
+                assignId, status2DArray.length, plan.getId());
+
+        return status2DArray;
     }
 }

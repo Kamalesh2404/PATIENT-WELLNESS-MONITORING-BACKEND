@@ -14,6 +14,7 @@ import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.service.AuthService;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -27,6 +28,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AuthServiceImpl implements AuthService {
 
 
@@ -39,24 +41,30 @@ public class AuthServiceImpl implements AuthService {
 
     public List<Doctor> getAllDoctors() {
 
-        return doctorDao.findAll();
+        log.debug("getAllDoctors called");
+        List<Doctor> list = doctorDao.findAll();
+        log.info("getAllDoctors success count={}", list.size());
+        return list;
     }
-
 
     public List<Patient> getAllPatientDetails() {
 
-        return patientDao.findAll();
+        log.debug("getAllPatientDetails called");
+        List<Patient> list = patientDao.findAll();
+        log.info("getAllPatientDetails success count={}", list.size());
+        return list;
     }
 
     @Override
-
     public DoctorSignUpResponseDto registerDoctor(DoctorSignUpRequestDto req) {
-
+        log.debug("registerDoctor called mobile={}", req.mobile());
         if (patientDao.findByMobile(req.mobile()).isPresent()){
+            log.warn("registerDoctor duplicate mobile exists as patient mobile={}", req.mobile());
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
         }
 
         if (doctorDao.findByMobile(req.mobile()).isPresent()){
+            log.warn("registerDoctor duplicate mobile exists as doctor mobile={}", req.mobile());
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
         }
 
@@ -70,6 +78,7 @@ public class AuthServiceImpl implements AuthService {
                 .build();
         Doctor savedDoctor = doctorDao.save(dt);
 
+        log.info("registerDoctor success doctorId={}", savedDoctor.getId());
         return DoctorSignUpResponseDto.builder()
                 .doctorId(savedDoctor.getId())
                 .fname(savedDoctor.getFname())
@@ -77,9 +86,7 @@ public class AuthServiceImpl implements AuthService {
                 .totalExperience(savedDoctor.getTotalExperience())
                 .department(savedDoctor.getDepartment())
                 .mobile((savedDoctor.getMobile()))
-
                 .build();
-
     }
 
     public DoctorLoginResponseDto loginDoctor(DoctorLoginRequestDto request) {
@@ -93,25 +100,26 @@ public class AuthServiceImpl implements AuthService {
 
 
         if (doctorOpt.isEmpty()) {
+            log.warn("loginDoctor invalid mobile mobile={}", request.mobile());
             throw new InvalidCredentialsException("Invalid Mobile");
         } else if (!passwordEncoder.matches(request.password(), doctorOpt.get().getPassword())) {
+            log.warn("loginDoctor invalid password mobile={}", request.mobile());
             throw new InvalidCredentialsException("Invalid Password");
         }
 
 
         doctorOpt.orElseThrow(() -> new EntityNotFoundException("Doctor not found with mobile: " + request.mobile()));
-
         Doctor doctor = doctorOpt.get();
+
         CustomUserDetails userDetails = new CustomUserDetails(
                 doctor.getMobile().toString(),
                 doctor.getPassword(),
                 "ROLE_DOCTOR"
         );
 
-
         String jwtToken = jwtService.generateToken(Map.of("id", doctor.getId()), userDetails);
 
-
+        log.info("loginDoctor success doctorId={}", doctor.getId());
         return DoctorLoginResponseDto.builder()
                 .doctorId(doctor.getId())
                 .mobile(doctor.getMobile())
@@ -126,11 +134,14 @@ public class AuthServiceImpl implements AuthService {
 
     public PatientSignUpResponseDto registerPatient(PatientSignUpRequestDto requests) {
 
+        log.debug("registerPatient called mobile={}", requests.mobile());
         if (patientDao.findByMobile(requests.mobile()).isPresent()){
+            log.warn("registerPatient duplicate mobile exists as patient mobile={}", requests.mobile());
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
         }
 
         if (doctorDao.findByMobile(requests.mobile()).isPresent()){
+            log.warn("registerPatient duplicate mobile exists as doctor mobile={}", requests.mobile());
             throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
         }
 
@@ -144,6 +155,7 @@ public class AuthServiceImpl implements AuthService {
                 .build();
         Patient savePatient = patientDao.save(pt);
 
+        log.info("registerPatient success patientId={}", savePatient.getId());
         return PatientSignUpResponseDto.builder()
                 .patientId(savePatient.getId())
                 .fname(savePatient.getFname())
@@ -155,6 +167,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     public PatientLoginResponseDto loginPatient(PatientLoginRequestDto request) {
+        log.debug("loginPatient attempt mobile={}", request.mobile());
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.mobile().toString(),
@@ -164,8 +177,10 @@ public class AuthServiceImpl implements AuthService {
         Optional<Patient> patientOpt = patientDao.findByMobile(request.mobile());
 
         if (patientOpt.isEmpty()) {
+            log.warn("loginPatient invalid mobile mobile={}", request.mobile());
             throw new InvalidCredentialsException("Invalid Mobile");
         } else if (!passwordEncoder.matches(request.password(), patientOpt.get().getPassword())) {
+            log.warn("loginPatient invalid password mobile={}", request.mobile());
             throw new InvalidCredentialsException("Invalid Password");
         }
 
@@ -180,6 +195,7 @@ public class AuthServiceImpl implements AuthService {
         );
         String jwtToken = jwtService.generateToken(Map.of("id", patient.getId()), userDetails);
 
+        log.info("loginPatient success patientId={}", patient.getId());
         return PatientLoginResponseDto.builder()
                 .patientId(patient.getId())
                 .mobile(patient.getMobile())
@@ -194,19 +210,22 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public String changePassword(ChangePasswordRequestDto passwordChangeRequestDto) {
+        log.debug("changePassword called isDoctor={} mobile={}",
+                passwordChangeRequestDto.isDoctor(), passwordChangeRequestDto.mobile());
         String newPasswordEncoded = passwordEncoder.encode(passwordChangeRequestDto.newPassword());
         if (passwordChangeRequestDto.isDoctor()) {
             Doctor doctor = doctorDao.findByMobile(passwordChangeRequestDto.mobile())
                     .orElseThrow(() -> new EntityNotFoundException("Doctor not found with mobile: " + passwordChangeRequestDto.mobile()));
             doctor.setPassword(newPasswordEncoded);
             doctorDao.save(doctor);
-            return "Password changed successfully";
         } else {
             Patient patient = patientDao.findByMobile(passwordChangeRequestDto.mobile())
                     .orElseThrow(() -> new EntityNotFoundException("Patient not found with mobile: " + passwordChangeRequestDto.mobile()));
             patient.setPassword(newPasswordEncoded);
             patientDao.save(patient);
-            return "Password changed successfully";
         }
+        log.info("changePassword success isDoctor={} mobile={}",
+                passwordChangeRequestDto.isDoctor(), passwordChangeRequestDto.mobile());
+        return "Password changed successfully";
     }
 }

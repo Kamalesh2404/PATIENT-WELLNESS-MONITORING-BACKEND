@@ -5,6 +5,7 @@ import com.cts.pwms_Backend.dto.*;
 import com.cts.pwms_Backend.service.PatientService;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.http.HttpStatus;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/api/v1/patient")
+@Slf4j
 public class PatientController {
 
     @Autowired
@@ -34,7 +36,13 @@ public class PatientController {
      */
     @GetMapping("{id}/dashboard")
     private ResponseEntity<ApiResponse<PatientDashboardDto>> getPatientDashboardDetails(@PathVariable int id){
+        log.debug("getPatientDashboardDetails called patientId={}", id);
         PatientDashboardDto patientData = patientService.getPatientDashboardDetails(id);
+        if (patientData == null) {
+            log.warn("getPatientDashboardDetails null patientId={}", id);
+        } else {
+            log.info("getPatientDashboardDetails success patientId={}", id);
+        }
         ApiResponse<PatientDashboardDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
@@ -48,7 +56,13 @@ public class PatientController {
      */
     @GetMapping("/getUnacceptedRequests/{id}")
     private ResponseEntity<ApiResponse<RequestDto>> getUnacceptedRequests(@PathVariable int id){
+        log.debug("getUnacceptedRequests called patientId={}", id);
         RequestDto patientData = patientService.getUnacceptedRequests(id);
+        if (patientData == null) {
+            log.warn("getUnacceptedRequests null patientId={}", id);
+        } else {
+            log.info("getUnacceptedRequests success patientId={}", id);
+        }
         ApiResponse<RequestDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
@@ -61,7 +75,13 @@ public class PatientController {
      */
     @PatchMapping("/profile/edit")
     private ResponseEntity<ApiResponse<PatientDto>> editProfile(@Valid @RequestBody PatientEditProfileRequestDto requestDto){
-        PatientDto patientData = patientService.editProfile(requestDto.id(),requestDto.medicalHistory(), requestDto.mobile());
+        log.debug("editProfile called patientId={}", requestDto.id());
+        PatientDto patientData = patientService.editProfile(requestDto.id(), requestDto.medicalHistory(), requestDto.mobile());
+        if (patientData == null) {
+            log.warn("editProfile null patientId={}", requestDto.id());
+        } else {
+            log.info("editProfile success patientId={}", requestDto.id());
+        }
         ApiResponse<PatientDto> response = new ApiResponse<>(true, "Data fetched successfully!", patientData);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
@@ -75,8 +95,15 @@ public class PatientController {
      */
     @PostMapping("/request-plan")
     public ResponseEntity<ApiResponse<RequestDto>> createPlanRequest(
-           @Valid @RequestBody CreateRequestDto requestDto) {
+            @Valid @RequestBody CreateRequestDto requestDto) {
+
+        log.debug("createPlanRequest called");
         RequestDto newRequest = patientService.createPlanRequest(requestDto);
+        if (newRequest == null) {
+            log.warn("createPlanRequest result null");
+        } else {
+            log.info("createPlanRequest success");
+        }
         ApiResponse<RequestDto> response = new ApiResponse<>(true, "Plan request created successfully!", newRequest);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }

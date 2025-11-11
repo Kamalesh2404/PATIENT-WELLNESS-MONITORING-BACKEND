@@ -6,6 +6,7 @@ import com.cts.pwms_Backend.model.Patient;
 import com.cts.pwms_Backend.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +22,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
+@Slf4j
 public class AuthController {
 
     private final AuthService authService;
@@ -33,7 +35,9 @@ public class AuthController {
      */
     @PostMapping("/doctor-register")
     public ResponseEntity<ApiResponse<DoctorSignUpResponseDto>> registerDoctor(@Valid @RequestBody DoctorSignUpRequestDto doctorSingUpRequestDto) {
+        log.debug("registerDoctor called");
         DoctorSignUpResponseDto doctorSignUpResponseDto = authService.registerDoctor(doctorSingUpRequestDto);
+        log.info("registerDoctor success");
         ApiResponse<DoctorSignUpResponseDto> response = new ApiResponse<>(true, "Doctor Register Successfully", doctorSignUpResponseDto);
         return ResponseEntity.ok(response);
     }
@@ -45,7 +49,14 @@ public class AuthController {
      */
     @GetMapping("/doctor-all")
     public ResponseEntity<ApiResponse<List<Doctor>>> getAllDoctors() {
-        ApiResponse<List<Doctor>> response = new ApiResponse<>(true, "Doctor details fetched Successfully", authService.getAllDoctors());
+        log.debug("getAllDoctors called");
+        List<Doctor> doctors = authService.getAllDoctors();
+        ApiResponse<List<Doctor>> response = new ApiResponse<>(true, "Doctor details fetched Successfully", doctors);
+        if (doctors == null || doctors.isEmpty()) {
+            log.warn("getAllDoctors empty result");
+        } else {
+            log.info("getAllDoctors success count={}", doctors.size());
+        }
         return ResponseEntity.ok().body(response);
     }
 
@@ -57,7 +68,9 @@ public class AuthController {
      */
     @PostMapping("/login-doctor")
     public ResponseEntity<ApiResponse<DoctorLoginResponseDto>> loginDoctor(@Valid @RequestBody DoctorLoginRequestDto doctorLoginRequestDto) {
+        log.debug("loginDoctor called");
         DoctorLoginResponseDto doctorLoginResponseDto = authService.loginDoctor(doctorLoginRequestDto);
+        log.info("loginDoctor success");
         ApiResponse<DoctorLoginResponseDto> response = new ApiResponse<>(true, "Doctor Login Successfully", doctorLoginResponseDto);
         return ResponseEntity.ok(response);
     }
@@ -70,7 +83,9 @@ public class AuthController {
      */
     @PostMapping("/register-patient")
     public ResponseEntity<ApiResponse<PatientSignUpResponseDto>> registerPatient(@Valid @RequestBody PatientSignUpRequestDto patientSingUpRequestDto) {
+        log.debug("registerPatient called");
         PatientSignUpResponseDto patientSignUpResponseDto = authService.registerPatient(patientSingUpRequestDto);
+        log.info("registerPatient success");
         ApiResponse<PatientSignUpResponseDto> response = new ApiResponse<>(true, "Patient Register Successfully", patientSignUpResponseDto);
         return ResponseEntity.ok(response);
     }
@@ -83,7 +98,9 @@ public class AuthController {
      */
     @PostMapping("/login-patient")
     public ResponseEntity<ApiResponse<PatientLoginResponseDto>> loginPatient(@Valid @RequestBody PatientLoginRequestDto patientLoginRequestDto) {
+        log.debug("loginPatient called");
         PatientLoginResponseDto patientLoginResponseDto = authService.loginPatient(patientLoginRequestDto);
+        log.info("loginPatient success");
         ApiResponse<PatientLoginResponseDto> response = new ApiResponse<>(true, " Patient Login Successfully", patientLoginResponseDto);
         return ResponseEntity.ok(response);
     }
@@ -95,7 +112,14 @@ public class AuthController {
      */
     @GetMapping("/patient-details")
     public ResponseEntity<ApiResponse<List<Patient>>> getAllPatientDetails() {
-        ApiResponse<List<Patient>> response = new ApiResponse<>(true, "Patient Details Fetched  Successfully", authService.getAllPatientDetails());
+        log.debug("getAllPatientDetails called");
+        List<Patient> patients = authService.getAllPatientDetails();
+        if (patients == null || patients.isEmpty()) {
+            log.warn("getAllPatientDetails empty result");
+        } else {
+            log.info("getAllPatientDetails success count={}", patients.size());
+        }
+        ApiResponse<List<Patient>> response = new ApiResponse<>(true, "Patient Details Fetched  Successfully", patients);
         return ResponseEntity.ok().body(response);
     }
 
@@ -109,7 +133,10 @@ public class AuthController {
      */
     @PatchMapping("/changepassword")
     public String changePassword(@Valid @RequestBody ChangePasswordRequestDto changePasswordRequestDto) {
-        return authService.changePassword(changePasswordRequestDto);
+        log.debug("changePassword called");
+        String result = authService.changePassword(changePasswordRequestDto);
+        log.info("changePassword success");
+        return result;
     }
 
 }

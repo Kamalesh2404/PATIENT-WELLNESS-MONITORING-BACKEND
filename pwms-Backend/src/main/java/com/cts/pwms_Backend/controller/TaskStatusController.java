@@ -3,7 +3,10 @@ package com.cts.pwms_Backend.controller;
 import com.cts.pwms_Backend.dto.TaskStatusRequestDto;
 import com.cts.pwms_Backend.dto.TaskStatusResponseDto;
 import com.cts.pwms_Backend.service.TrackerService;
+
 import jakarta.validation.Valid;
+
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/api/v1/task")
+@Slf4j
 public class TaskStatusController {
 
     @Autowired
@@ -31,13 +35,22 @@ public class TaskStatusController {
      * @return TaskStatusResponseDto containing the updated status
      */
     @PatchMapping("/update-status/{trackerId}")
-    public ResponseEntity<TaskStatusResponseDto> updateStatus(@PathVariable int trackerId,
-                                                            @Valid @RequestBody TaskStatusRequestDto taskStatusRequestDto) {
+    public ResponseEntity<TaskStatusResponseDto> updateStatus(@PathVariable int trackerId, @Valid @RequestBody TaskStatusRequestDto taskStatusRequestDto) {
+
+
+        log.debug("updateStatus called trackerId={} requestedStatus={}", trackerId, taskStatusRequestDto.taskStatus());
+
         TaskStatusResponseDto response = trackerService.updateTrackerStatus(trackerId, taskStatusRequestDto.taskStatus());
+
+        if (response == null) {
+            log.warn("updateStatus null response trackerId={} requestedStatus={}", trackerId, taskStatusRequestDto.taskStatus());
+        } else {
+            log.info("updateStatus success trackerId={} requestedStatus={} message='{}'",
+                    trackerId,
+                    taskStatusRequestDto.taskStatus(),
+                    response.message());
+        }
 
         return ResponseEntity.ok(response);
     }
-
-
-
 }
