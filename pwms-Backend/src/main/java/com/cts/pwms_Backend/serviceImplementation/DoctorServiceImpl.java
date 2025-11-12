@@ -52,19 +52,23 @@ public class DoctorServiceImpl implements DoctorService {
 
         log.debug("editProfile called doctorId={} newMobile={}", id, mobile);
         log.warn("editProfile duplicate mobile exists as patient doctorId={} mobile={}", id, mobile);
-        if (patientDao.findByMobile(mobile).isPresent()) {
-            throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
-        }
-
-        if (doctorDao.findByMobile(mobile).isPresent()) {
-            log.warn("editProfile duplicate mobile exists as doctor doctorId={} mobile={}", id, mobile);
-            throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
-        }
-
         Doctor doctor = doctorDao.findById(id).orElseThrow(() -> {
             log.warn("editProfile doctor not found doctorId={}", id);
             return new EntityNotFoundException("Doctor not found with ID: " + id);
         });
+
+        if (!(doctor.getMobile().equals(mobile))) {
+            if (patientDao.findByMobile(mobile).isPresent()) {
+                throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
+            }
+
+            if (doctorDao.findByMobile(mobile).isPresent()) {
+                log.warn("editProfile duplicate mobile exists as doctor doctorId={} mobile={}", id, mobile);
+                throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
+            }
+        }
+
+
         doctor.setMobile(mobile);
         doctor = doctorDao.save(doctor);
         notificationService.createDoctorNotification(doctor.getId(), "Profile data successfully changed.");

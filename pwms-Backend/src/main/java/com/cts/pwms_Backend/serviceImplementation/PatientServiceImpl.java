@@ -45,25 +45,27 @@ public class PatientServiceImpl implements PatientService {
     public PatientDto editProfile(int id, String s, Long mobile) {
         log.debug("editProfile called patientId={} newMobile={}", id, mobile);
 
-        if (patientDao.findByMobile(mobile).isPresent()){
-            log.warn("editProfile duplicate mobile exists as patient patientId={} mobile={}", id, mobile);
-            throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
-        }
-
-        if (doctorDao.findByMobile(mobile).isPresent()){
-            log.warn("editProfile duplicate mobile exists as doctor patientId={} mobile={}", id, mobile);
-            throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
-        }
         Patient patient = patientDao.findById(id)
                 .orElseThrow(() -> {
                     log.warn("editProfile patient not found patientId={}", id);
                     return new EntityNotFoundException("No patient with id of " + id);
                 });
+        if (!(patient.getMobile().equals(mobile))) {
+            if (patientDao.findByMobile(mobile).isPresent()) {
+                log.warn("editProfile duplicate mobile exists as patient patientId={} mobile={}", id, mobile);
+                throw new MobileNumberAlreadyExistException("Mobile number already exists as a patient");
+            }
+
+            if (doctorDao.findByMobile(mobile).isPresent()) {
+                log.warn("editProfile duplicate mobile exists as doctor patientId={} mobile={}", id, mobile);
+                throw new MobileNumberAlreadyExistException("Mobile number already exists as a doctor");
+            }
+        }
 
         patient.setMedicalHistory(s);
         patient.setMobile(mobile);
         Patient patient1 = patientDao.save(patient);
-        notificationService.createPatientNotification(patient1.getId(),"Profile updated successfully");
+        notificationService.createPatientNotification(patient1.getId(), "Profile updated successfully");
         log.info("editProfile success patientId={} newMobile={}", patient1.getId(), mobile);
 
         return new PatientDto(
@@ -76,10 +78,10 @@ public class PatientServiceImpl implements PatientService {
         );
     }
 
-    public RequestDto getUnacceptedRequests(int id){
+    public RequestDto getUnacceptedRequests(int id) {
         log.debug("getUnacceptedRequests called patientId={}", id);
-        List<Request> requests = requestDao.findByPatientId(id);
-        if (requests.isEmpty()){
+        List<Request> requests = requestDao.findByPatientIdAndIsAcceptedFalse(id);
+        if (requests.isEmpty()) {
             log.warn("getUnacceptedRequests none found patientId={}", id);
             throw new EntityNotFoundException("No pending requests found for the patient");
         }
@@ -127,7 +129,18 @@ public class PatientServiceImpl implements PatientService {
             log.warn("getPatientDashboardDetails wellnessPlan null patientId={} assignId={}", id, wellnessPlanAssign.getId());
             return new PatientDashboardDto(doctorDto, null, null);
         }
-
+        LocalDate assignedDate = wellnessPlanAssign.getAssignedDate();
+        long durationInDays = wellnessPlanAssign.getWellnessPlan().getDays();
+        LocalDate expiryDate = assignedDate.plusDays(durationInDays);
+        LocalDate todayDate = LocalDate.now();
+        System.out.println(expiryDate);
+        System.out.println(todayDate);
+        if (expiryDate.isBefore(todayDate) || expiryDate.isEqual(todayDate)) {
+            wellnessPlanService.unassignWellnessPlan(wellnessPlanAssign.getId());
+            patient.setDoctor(null);
+            patientDao.save(patient);
+            return new PatientDashboardDto(null, null, null);
+        }
         WellnessPlanDto wellnessPlanDto = wellnessPlanService.get2DArrayWellnessPlanById(wellnessPlan.getId());
 
         LocalDate date = wellnessPlanAssign.getAssignedDate();
@@ -139,7 +152,7 @@ public class PatientServiceImpl implements PatientService {
         List<TrackerDTO> trackerDTOList = new ArrayList<>();
 
         for (WellnessPlanTask task : tasksForToday) {
-            Tracker tracker = trackerDao.findByWellnessPlanAssignIdAndWellnessPlanTaskId(wellnessPlanAssign.getId(),task.getId());
+            Tracker tracker = trackerDao.findByWellnessPlanAssignIdAndWellnessPlanTaskId(wellnessPlanAssign.getId(), task.getId());
             TaskStatus taskStatus;
             if (tracker == null) {
                 taskStatus = TaskStatus.Not_Started;
@@ -179,7 +192,7 @@ public class PatientServiceImpl implements PatientService {
                 .patient(patient)
                 .build();
         Request savedRequest = requestDao.save(newRequest);
-        notificationService.createPatientNotification(patient.getId(),"New request created.");
+        notificationService.createPatientNotification(patient.getId(), "New request created.");
         log.info("createPlanRequest success requestId={} patientId={}", savedRequest.getId(), patient.getId());
 
         return RequestDto.builder()

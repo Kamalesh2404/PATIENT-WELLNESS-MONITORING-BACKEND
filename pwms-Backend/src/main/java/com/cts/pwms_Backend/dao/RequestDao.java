@@ -10,6 +10,8 @@ import java.util.Optional;
 public interface RequestDao extends JpaRepository<Request, Integer> {
     List<Request> findByPatientId(int patientId);
 
+    List<Request> findByPatientIdAndIsAcceptedFalse(int patientId);
+
     List<Request> findByCategoryAndIsAcceptedFalse(Category category);
 
     Optional<Request> findByIdAndIsAcceptedFalse(int id);

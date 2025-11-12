@@ -191,6 +191,11 @@ public class WellnessPlanServiceImpl implements WellnessPlanService {
         );
     }
 
+    @Transactional
+    public void unassignWellnessPlan(int wellnessPlanAssignId) {
+        trackerDao.deleteByWellnessPlanAssignId(wellnessPlanAssignId);
+        wellnessPlanAssignDao.deleteById(wellnessPlanAssignId);
+    }
 
     @Transactional
     @Override

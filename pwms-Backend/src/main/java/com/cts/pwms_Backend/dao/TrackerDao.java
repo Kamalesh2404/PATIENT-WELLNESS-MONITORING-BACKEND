@@ -15,4 +15,6 @@ import java.util.Optional;
     Optional<Tracker> findById(int trackerId);
 
     Tracker findByWellnessPlanTaskId(Integer id);
+
+    void deleteByWellnessPlanAssignId(int assignId);
 }
